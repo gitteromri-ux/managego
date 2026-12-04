@@ -1,0 +1,55 @@
+:root {
+  --mg-cream: #F6F3EC;
+  --mg-white: #FFFFFF;
+  --mg-travertine: #EAE5DA;
+  --mg-ink: #0E1512;
+  --mg-ink-soft: #56605A;
+  --mg-line: #DAD5C8;
+  --mg-brass: #A67C3D;
+  --mg-brass-light: #E2C792;
+  --mg-brass-deep: #7A5A1E;
+  --mg-paid: #1F6B4A;
+  --mg-due: #8A5A00;
+  --mg-overdue: #A3291F;
+  --mg-font-display: "Instrument Serif", "Frank Ruhl Libre", Georgia, serif;
+  --mg-font-text: "Inter", "Heebo", system-ui, sans-serif;
+  --mg-size-display-xl: 112px;
+  --mg-size-display-l: 76px;
+  --mg-size-display-m: 40px;
+  --mg-size-lead: 28px;
+  --mg-size-body: 22px;
+  --mg-size-label: 20px;
+  --mg-size-min: 20px;
+  --mg-weight-max: 500;
+  --mg-space-1: 8px;
+  --mg-space-2: 16px;
+  --mg-space-3: 24px;
+  --mg-space-4: 32px;
+  --mg-space-5: 48px;
+  --mg-space-6: 64px;
+  --mg-space-7: 96px;
+  --mg-space-8: 128px;
+  --mg-space-9: 192px;
+  --mg-radius-none: 0px;
+  --mg-radius-sm: 6px;
+  --mg-radius-md: 10px;
+  --mg-radius-lg: 20px;
+  --mg-shadow-lift: 0 24px 60px -30px rgba(14, 21, 18, 0.25);
+  --mg-shadow-glow-brass: 0 12px 30px -12px rgba(166, 124, 61, 0.8);
+  --mg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --mg-duration-fast: 200ms;
+  --mg-duration-base: 300ms;
+  --mg-duration-reveal: 600ms;
+  --mg-duration-signature: 1000ms;
+  --mg-max-width: 1180px;
+}
+@media (max-width: 899px) {
+  :root {
+    --mg-size-display-xl: 48px;
+    --mg-size-display-l: 38px;
+    --mg-size-display-m: 28px;
+    --mg-size-lead: 22px;
+    --mg-size-body: 20px;
+    --mg-size-label: 20px;
+  }
+}
