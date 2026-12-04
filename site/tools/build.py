@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Build the ManageGo preview pages. Shared head, nav and footer live here once.
+"""Build the ManageGo preview pages on Brand Book v2. Shared head, nav and footer live here once.
 Run: python3 site/tools/build.py   (writes site/*.html)
 
 Facts allowed on the site (verified on managego.com or in the audit):
 from $1 per unit a month, $200 monthly minimum, rated 4.8 on Capterra,
 built in Brooklyn since 2008, next-business-day funding, integrates with Yardi and Rent Manager.
+
+Renders come from the brand book (brand/img). A fold with no matching render is text only.
 """
 from pathlib import Path
 from html import escape
@@ -21,28 +23,26 @@ NAV = [
 ]
 
 ALT = {
-    'tower': 'A model tower of travertine floors on an ink enamel plinth, capped with a brushed gold crown, lit by a low raking light.',
-    'tower-dusk': 'The travertine tower at dusk on a dark backdrop, its floors glowing softly from within.',
-    'units': 'Rows of brushed gold cubes set into a travertine tray, every unit in line.',
-    'ledger': 'A closed ledger bound in ink enamel, its gilded page edges catching a low light.',
-    'ledger-open': 'An open ledger with ruled columns and an emerald ribbon, on ink enamel boards.',
-    'key': 'A brass house key with an emerald enamel tag, lying on a cream surface.',
-    'keyring': 'Three brass house keys on one ring, one with an emerald enamel tag.',
-    'lintel': 'An emerald glass lintel resting on two travertine pillars engraved Yardi and Rent Manager.',
-    'cornerstone': 'A travertine cornerstone engraved with the year 2008.',
-    'unit': 'One brushed gold cube on a travertine plinth.',
-    'lock': 'A brushed brass padlock, closed, on a cream surface.',
+    'lintel': 'A brass lintel resting on three travertine pillars, on a travertine base, against a dark ground.',
+    'payments': 'A brass mail slot set in a travertine wall, with an envelope coming through it.',
+    'accounting': 'A dark leather ledger with brass corners and clasp, lying on travertine.',
+    'maintenance': 'A brass tap with a white porcelain handle set in a travertine block, a drop of water at the spout.',
+    'leasing': 'A brass house key on a ring with a green glass fob, lying on travertine.',
+    'resident': 'A small travertine house with a brass door and a softly lit green window.',
+    'ai': 'A travertine tower banded in brass, its windows softly lit, seen from below.',
 }
-INK = {'ledger', 'tower-dusk'}
 
 
-def media(name, *, seq=True, priority=False):
-    cls = 'media media--ink' if name in INK else 'media'
-    data = f' data-seq="assets/renders/seq/{name}" data-frames="12"' if seq else ''
-    load = ' fetchpriority="high"' if priority else ' loading="lazy"'
-    return (f'<figure class="{cls}"{data}>'
-            f'<img src="assets/renders/{name}.webp" width="1500" height="1200" alt="{escape(ALT[name])}"{load} decoding="async">'
+def media(name, *, priority=False):
+    # Eager loading on purpose: every render is under 90 KB and must show even when a page is
+    # captured or printed without being scrolled.
+    pr = ' fetchpriority="high"' if priority else ''
+    return (f'<figure class="media">'
+            f'<img src="brand/img/{name}.webp" width="1100" height="1366" alt="{escape(ALT[name])}"{pr} decoding="async">'
             f'</figure>')
+
+
+LOGO = '<img src="brand/logo/managego-logo.svg" width="160" height="30" alt="ManageGo">'
 
 
 def head(title, desc):
@@ -54,10 +54,12 @@ def head(title, desc):
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(desc)}">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#F5EFE4">
-  <link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/host-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css">
+  <meta name="theme-color" content="#F6F3EC">
+  <link rel="icon" href="brand/logo/managego-app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="brand/tokens/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <script>
     (function () {{
@@ -84,7 +86,7 @@ def nav(current):
   <aside class="preview-note" aria-label="Preview notice"><p>Design preview, not the live website.</p></aside>
   <header class="nav">
     <div class="wrap nav__inner">
-      <a class="wordmark" href="index.html" aria-label="ManageGo home">ManageGo</a>
+      <a class="logo" href="index.html">{LOGO}</a>
       <nav class="nav__links" aria-label="Main">
         {links}
       </nav>
@@ -110,7 +112,7 @@ FOOT = f'''  </main>
     <div class="wrap">
       <div class="footer__grid">
         <div class="footer__brand">
-          <a class="wordmark" href="index.html" aria-label="ManageGo home">ManageGo</a>
+          <a class="logo" href="index.html">{LOGO}</a>
           <p>Rent payments, maintenance and accounting on top of the system you already use. Built in Brooklyn since 2008.</p>
         </div>
         <nav aria-label="Platform">
@@ -148,50 +150,68 @@ FOOT = f'''  </main>
 '''
 
 
-def hero(h1, lead, obj, *, actions=None, seq=False):
+def hero(h1, lead, obj, *, actions=None, xl=False):
     actions = actions or f'<a class="button" href="{DEMO}">Book a demo</a>'
+    cls = 'h1 h1--xl' if xl else 'h1'
     return f'''
     <section class="hero" aria-labelledby="page-title">
       <div class="wrap hero__grid">
-        <h1 class="h1" id="page-title">{h1}</h1>
-        <div class="hero__copy reveal">
+        <div class="hero__copy">
+          <h1 class="{cls}" id="page-title">{h1}</h1>
           <p class="lead">{lead}</p>
           <div class="hero__actions">{actions}</div>
         </div>
-        <div class="hero__media">{media(obj, seq=seq, priority=True)}</div>
+        <div class="hero__media">{media(obj, priority=True)}</div>
       </div>
     </section>'''
 
 
 def scene(fid, h2, body, obj, *, ink=False, flip=False, link=None, extra=''):
     cls = 'fold scene' + (' fold--ink' if ink else '') + (' scene--flip' if flip else '')
-    link_html = f'<p><a class="textlink" href="{link[0]}">{link[1]}</a></p>' if link else ''
+    link_html = f'\n          <p><a class="textlink" href="{link[0]}">{link[1]}</a></p>' if link else ''
     return f'''
     <section class="{cls}" aria-labelledby="{fid}">
       <div class="wrap scene__grid">
         <div class="scene__copy reveal">
           <h2 class="h2" id="{fid}">{h2}</h2>
-          <p class="body">{body}</p>{extra}
-          {link_html}
+          <p class="body">{body}</p>{extra}{link_html}
         </div>
         <div class="scene__media">{media(obj)}</div>
       </div>
     </section>'''
 
 
-def closing(fid='closing-title', h2='See it on your buildings.',
-            body='Book a demo and the ManageGo team will walk you through it on the system you already use.'):
-    return scene(fid, h2, body, 'tower-dusk', ink=True, flip=True,
+def statement(fid, h2, body, *, link=None, extra=''):
+    """A text-only fold, used where no brand render fits."""
+    link_html = f'\n            <p><a class="textlink" href="{link[0]}">{link[1]}</a></p>' if link else ''
+    extra_html = f'\n          <div class="statement__extra">{extra}\n          </div>' if extra else ''
+    return f'''
+    <section class="fold" aria-labelledby="{fid}">
+      <div class="wrap">
+        <div class="statement reveal">
+          <h2 class="h2" id="{fid}">{h2}</h2>
+          <div class="statement__body">
+            <p class="body">{body}</p>{link_html}
+          </div>{extra_html}
+        </div>
+      </div>
+    </section>'''
+
+
+def closing(obj='leasing'):
+    return scene('closing-title', 'See it on your buildings.',
+                 'Book a demo and the ManageGo team will walk you through it on the system you already use.',
+                 obj, ink=True, flip=True,
                  extra=f'\n          <p><a class="button" href="{DEMO}">Book a demo</a></p>')
 
 
 FACTS = '''
-          <dl class="facts">
-            <div><dt>4.8</dt><dd>rating on Capterra</dd></div>
-            <div><dt>Since 2008</dt><dd>built in Brooklyn, New York</dd></div>
-            <div><dt>Next business day</dt><dd>funding</dd></div>
-            <div><dt>From $1</dt><dd>per unit a month, with a $200 monthly minimum</dd></div>
-          </dl>'''
+            <dl class="facts">
+              <div><dt>4.8</dt><dd>rating on Capterra</dd></div>
+              <div><dt>Since 2008</dt><dd>built in Brooklyn, New York</dd></div>
+              <div><dt>Next business day</dt><dd>funding</dd></div>
+              <div><dt>From $1</dt><dd>per unit a month, with a $200 monthly minimum</dd></div>
+            </dl>'''
 
 
 CALC = '''
@@ -207,13 +227,12 @@ CALC = '''
 
 def text_fold(fid, h2, inner, *, lead=None, paper=False):
     cls = 'fold' + (' fold--paper' if paper else '')
-    lead_html = f'<p class="lead">{lead}</p>' if lead else ''
+    lead_html = f'\n          <p class="lead">{lead}</p>' if lead else ''
     return f'''
     <section class="{cls}" aria-labelledby="{fid}">
       <div class="wrap">
         <div class="section-head reveal">
-          <h2 class="h2" id="{fid}">{h2}</h2>
-          {lead_html}
+          <h2 class="h2" id="{fid}">{h2}</h2>{lead_html}
         </div>{inner}
       </div>
     </section>'''
@@ -226,15 +245,15 @@ PAGES['index.html'] = dict(
     desc='Design preview of the ManageGo website. Rent payments, maintenance and accounting on top of the property management system you already use.',
     body=hero('Rent that <em class="accent">just works.</em>',
               'ManageGo runs rent payments, maintenance and accounting on top of the property management system you already use.',
-              'tower', actions=f'<a class="button" href="{DEMO}">Book a demo</a><a class="textlink" href="platform.html">See the platform</a>')
-    + scene('f-units', 'Every unit, in line.', 'Payments, requests and the books for every unit come together in one place, so your whole team works from the same picture.', 'units', flip=True, link=('platform.html', 'How the platform fits together'))
-    + scene('f-pay', 'Every payment, one ledger.', 'Residents pay rent online and every payment lands in one ledger, with next-business-day funding.', 'ledger', ink=True, link=('payments.html', 'Payments'))
-    + scene('f-maint', 'Repairs, handed to the right person.', 'A resident sends a request. Your team sees what is needed, who is on it and when it is done.', 'key', flip=True, link=('maintenance.html', 'Maintenance'))
-    + scene('f-books', 'Books that stay in step.', 'Rent, charges and payments are recorded as they happen, so the books reflect what actually happened in the building.', 'ledger-open', link=('accounting.html', 'Accounting'))
-    + scene('f-int', 'Keep Yardi. Keep Rent Manager.', 'ManageGo integrates with Yardi and Rent Manager, so it works on top of the system you already run instead of replacing it.', 'lintel', flip=True, link=('integrations.html', 'Integrations'))
-    + scene('f-who', 'One set of keys for the whole building.', 'Property managers, owners and tenants each get what they need from the same system.', 'keyring', link=('who-its-for.html', 'Who it’s for'))
-    + scene('f-facts', 'Built in Brooklyn since 2008.', 'A few things we can say for certain.', 'cornerstone', flip=True, extra=FACTS, link=('about.html', 'About ManageGo'))
-    + scene('f-price', 'From $1 per unit.', 'Per month, with a $200 monthly minimum.', 'unit', link=('pricing.html', 'See pricing'))
+              'lintel', xl=True, actions=f'<a class="button" href="{DEMO}">Book a demo</a><a class="textlink" href="platform.html">See the platform</a>')
+    + scene('f-platform', 'Every building, one platform.', 'Payments, requests and the books for every building come together in one place, so your whole team works from the same picture.', 'ai', flip=True, link=('platform.html', 'How the platform fits together'))
+    + scene('f-pay', 'Every payment, one ledger.', 'Residents pay rent online and every payment lands in one ledger, with next-business-day funding.', 'payments', ink=True, link=('payments.html', 'Payments'))
+    + scene('f-maint', 'Repairs, handed to the right person.', 'A resident sends a request. Your team sees what is needed, who is on it and when it is done.', 'maintenance', flip=True, link=('maintenance.html', 'Maintenance'))
+    + scene('f-books', 'Books that stay in step.', 'Rent, charges and payments are recorded as they happen, so the books reflect what actually happened in the building.', 'accounting', link=('accounting.html', 'Accounting'))
+    + statement('f-int', 'Keep Yardi. Keep Rent Manager.', 'ManageGo integrates with Yardi and Rent Manager, so it works on top of the system you already run instead of replacing it.', link=('integrations.html', 'Integrations'))
+    + scene('f-who', 'Made for everyone in the building.', 'Property managers, owners and tenants each get what they need from the same system.', 'resident', flip=True, link=('who-its-for.html', 'Who it’s for'))
+    + statement('f-facts', 'Built in Brooklyn since 2008.', 'A few things we can say for certain.', link=('about.html', 'About ManageGo'), extra=FACTS)
+    + statement('f-price', 'From $1 per unit.', 'Per month, with a $200 monthly minimum.', link=('pricing.html', 'See pricing'))
     + closing(),
 )
 
@@ -242,7 +261,7 @@ PAGES['platform.html'] = dict(
     title='Platform: ManageGo (design preview)',
     desc='Payments, maintenance and accounting in one place, on top of Yardi or Rent Manager.',
     body=hero('One platform on top of <em class="accent">your system.</em>',
-              'Payments, maintenance and accounting in one place, working with Yardi or Rent Manager.', 'units')
+              'Payments, maintenance and accounting in one place, working with Yardi or Rent Manager.', 'ai')
     + text_fold('p-parts', 'Four parts, one picture.', '''
         <ul class="list reveal">
           <li><a class="list__title" href="payments.html">Payments</a><p>Residents pay rent online. Funding arrives the next business day.</p></li>
@@ -258,13 +277,9 @@ PAGES['payments.html'] = dict(
     title='Payments: ManageGo (design preview)',
     desc='Online rent payments with next-business-day funding.',
     body=hero('Every payment, <em class="accent">one ledger.</em>',
-              'Residents pay rent online. Every payment lands in one place, with next-business-day funding.', 'ledger')
-    + text_fold('pay-fund', 'Next-business-day funding.', '''
-        <dl class="facts reveal">
-          <div><dt>Next business day</dt><dd>funding</dd></div>
-          <div><dt>Yardi and Rent Manager</dt><dd>integrations, so payments work with the system you already run</dd></div>
-        </dl>''', lead='Rent collected through ManageGo is funded the next business day.')
-    + scene('pay-units', 'Every unit accounted for.', 'Each payment belongs to a unit, so you can see at a glance who has paid.', 'units', flip=True, link=('accounting.html', 'Accounting'))
+              'Residents pay rent online. Every payment lands in one place, with next-business-day funding.', 'payments')
+    + statement('pay-fund', 'Next-business-day funding.', 'Rent collected through ManageGo is funded the next business day, and payments work with Yardi and Rent Manager.', link=('integrations.html', 'Integrations'))
+    + scene('pay-units', 'Every unit accounted for.', 'Each payment belongs to a unit, so you can see at a glance who has paid.', 'resident', flip=True, link=('accounting.html', 'Accounting'))
     + closing(),
 )
 
@@ -272,14 +287,14 @@ PAGES['maintenance.html'] = dict(
     title='Maintenance: ManageGo (design preview)',
     desc='Maintenance requests that reach the right person.',
     body=hero('Repairs, handed to <em class="accent">the right person.</em>',
-              'Residents send a request. Your team sees what is needed, who is on it and when it is done.', 'key')
+              'Residents send a request. Your team sees what is needed, who is on it and when it is done.', 'maintenance')
     + text_fold('m-flow', 'How a request moves.', '''
         <ol class="steps reveal">
           <li><h3>Request</h3><p>A resident describes the problem.</p></li>
           <li><h3>Assign</h3><p>The request goes to the person who will fix it.</p></li>
           <li><h3>Done</h3><p>The work is closed out and everyone can see it.</p></li>
         </ol>''', lead='An illustration of the flow. Your demo will show it with your own buildings.')
-    + scene('m-keys', 'Everyone in the loop.', 'Residents, staff and managers each see the part of the request that matters to them.', 'keyring', flip=True, link=('who-its-for.html', 'Who it’s for'))
+    + scene('m-loop', 'Everyone in the loop.', 'Residents, staff and managers each see the part of the request that matters to them.', 'resident', flip=True, link=('who-its-for.html', 'Who it’s for'))
     + closing(),
 )
 
@@ -287,8 +302,8 @@ PAGES['accounting.html'] = dict(
     title='Accounting: ManageGo (design preview)',
     desc='Rent, charges and payments recorded in one ledger.',
     body=hero('Books that <em class="accent">stay in step.</em>',
-              'Rent, charges and payments are recorded as they happen, in one ledger.', 'ledger-open')
-    + scene('a-units', 'Every unit, in line.', 'Charges and payments sit with the unit they belong to, so the books read the way the building works.', 'units', flip=True)
+              'Rent, charges and payments are recorded as they happen, in one ledger.', 'accounting')
+    + scene('a-units', 'Every unit, in line.', 'Charges and payments sit with the unit they belong to, so the books read the way the building works.', 'resident', flip=True)
     + text_fold('a-sys', 'Alongside your system.', '''
         <ul class="list reveal">
           <li><span class="list__title">Yardi</span><p>ManageGo integrates with Yardi.</p></li>
@@ -307,30 +322,29 @@ PAGES['integrations.html'] = dict(
           <li><span class="list__title">Yardi</span><p>Keep Yardi as your system of record and run payments, maintenance and accounting through ManageGo.</p></li>
           <li><span class="list__title">Rent Manager</span><p>Keep Rent Manager as your system of record and run payments, maintenance and accounting through ManageGo.</p></li>
         </ul>''', lead='Using a different system? Ask in your demo.')
-    + scene('i-top', 'The layer on top.', 'Your system stays the foundation. ManageGo sits on top of it, the way a lintel sits on its pillars.', 'tower', flip=True, link=('platform.html', 'The platform'))
+    + scene('i-top', 'The layer on top.', 'Your system stays the foundation. ManageGo sits on top of it, the way a lintel sits on its pillars.', 'ai', flip=True, link=('platform.html', 'The platform'))
     + closing(),
 )
 
 PAGES['who-its-for.html'] = dict(
     title='Who it’s for: ManageGo (design preview)',
     desc='ManageGo for property managers, owners and tenants.',
-    body=hero('One set of keys for <em class="accent">the whole building.</em>',
-              'Property managers, owners and tenants each get what they need from the same system.', 'keyring')
-    + scene('w-pm', 'Property managers', 'Rent, repairs and the books in one place, on top of Yardi or Rent Manager.', 'tower', flip=True, link=('platform.html', 'The platform'))
-    + scene('w-own', 'Owners', 'A ledger you can read, with next-business-day funding.', 'ledger-open', link=('accounting.html', 'Accounting'))
-    + scene('w-ten', 'Tenants', 'Pay rent online and send a repair request without a phone call.', 'key', flip=True, link=('maintenance.html', 'Maintenance'))
-    + closing(),
+    body=hero('Made for everyone in <em class="accent">the building.</em>',
+              'Property managers, owners and tenants each get what they need from the same system.', 'resident')
+    + scene('w-pm', 'Property managers', 'Rent, repairs and the books in one place, on top of Yardi or Rent Manager.', 'ai', flip=True, link=('platform.html', 'The platform'))
+    + scene('w-own', 'Owners', 'A ledger you can read, with next-business-day funding.', 'accounting', link=('accounting.html', 'Accounting'))
+    + scene('w-ten', 'Tenants', 'Pay rent online and send a repair request without a phone call.', 'leasing', flip=True, link=('maintenance.html', 'Maintenance'))
+    + closing('lintel'),
 )
 
 PAGES['pricing.html'] = dict(
     title='Pricing: ManageGo (design preview)',
     desc='From $1 per unit a month, with a $200 monthly minimum.',
     body=hero('From $1 <em class="accent">per unit.</em>',
-              'Per month, with a $200 monthly minimum.', 'unit',
+              'Per month, with a $200 monthly minimum.', 'resident',
               actions=f'<a class="button" href="{DEMO}">Book a demo</a><a class="textlink" href="#calc-title">Try the illustration</a>')
     + text_fold('calc-title', 'See the starting price for your portfolio.', CALC, lead='Move the slider to your portfolio size. It is an illustration, not a quote.')
-    + text_fold('pr-quote', 'Want an exact number?', '''
-        <p class="reveal"><a class="button" href="book-a-demo.html">Book a demo</a></p>''', lead='Your quote depends on your portfolio. The ManageGo team will walk you through it in a demo.')
+    + statement('pr-quote', 'Want an exact number?', 'Your quote depends on your portfolio. The ManageGo team will walk you through it in a demo.', link=(DEMO, 'Book a demo'))
     + closing(),
 )
 
@@ -338,9 +352,9 @@ PAGES['about.html'] = dict(
     title='About: ManageGo (design preview)',
     desc='ManageGo has been built in Brooklyn, New York, since 2008.',
     body=hero('Built in Brooklyn <em class="accent">since 2008.</em>',
-              'ManageGo has been built in Brooklyn, New York, since 2008.', 'cornerstone')
-    + text_fold('ab-facts', 'What we can say for certain.', '\n        <div class="reveal">' + FACTS + '\n        </div>')
-    + scene('ab-top', 'On top of the system you already run.', 'ManageGo integrates with Yardi and Rent Manager, and adds payments, maintenance and accounting on top.', 'lintel', flip=True, link=('integrations.html', 'Integrations'))
+              'ManageGo has been built in Brooklyn, New York, since 2008.', 'lintel')
+    + statement('ab-facts', 'What we can say for certain.', 'These are the facts this preview is allowed to state. Everything else waits for ManageGo to confirm it.', extra=FACTS)
+    + scene('ab-top', 'On top of the system you already run.', 'ManageGo integrates with Yardi and Rent Manager, and adds payments, maintenance and accounting on top.', 'ai', flip=True, link=('integrations.html', 'Integrations'))
     + closing(),
 )
 
@@ -348,7 +362,7 @@ PAGES['security.html'] = dict(
     title='Security: ManageGo (design preview)',
     desc='Questions to bring to your ManageGo demo about security.',
     body=hero('Ask us about <em class="accent">security.</em>',
-              'Security details will be published here once ManageGo confirms them. Until then, bring your questions to a demo.', 'lock')
+              'Security details will be published here once ManageGo confirms them. Until then, bring your questions to a demo.', 'leasing')
     + text_fold('s-q', 'Questions to bring to your demo.', '''
         <ul class="list reveal">
           <li><span class="list__title">Payment data</span><p>How is resident payment information handled?</p></li>
@@ -356,14 +370,15 @@ PAGES['security.html'] = dict(
           <li><span class="list__title">Funding</span><p>How does money move from residents to our bank account?</p></li>
           <li><span class="list__title">Your system</span><p>How does ManageGo connect to Yardi or Rent Manager?</p></li>
         </ul>''')
-    + closing(),
+    + closing('lintel'),
 )
 
 PAGES['resources.html'] = dict(
     title='Resources: ManageGo (design preview)',
     desc='Help, answers and the full feature list from ManageGo.',
     body=hero('Answers, <em class="accent">in one place.</em>',
-              'Help and reference material from ManageGo.', 'ledger-open')
+              'Help and reference material from ManageGo.', 'accounting',
+              actions='<a class="button" href="#r-links">Start here</a>')
     + text_fold('r-links', 'Start here.', '''
         <ul class="list reveal">
           <li><a class="list__title" href="https://www.managego.com/faq">Frequently asked questions</a><p>Answers from the ManageGo team, on managego.com.</p></li>
@@ -377,15 +392,13 @@ PAGES['resources.html'] = dict(
 PAGES['book-a-demo.html'] = dict(
     title='Book a demo: ManageGo (design preview)',
     desc='Book a ManageGo demo. Design preview: this form does not send.',
-    body=f'''
-    <section class="hero hero--compact" aria-labelledby="page-title">
-      <div class="wrap">
-        <h1 class="h1" id="page-title">See it on <em class="accent">your buildings.</em></h1>
-      </div>
-    </section>
+    body=hero('See it on <em class="accent">your buildings.</em>',
+              'Tell us about your portfolio and the ManageGo team will walk you through ManageGo on the system you already use.', 'leasing',
+              actions='<a class="button" href="#demo-form">Request a demo</a>')
+    + f'''
     <section class="fold" aria-label="Demo request">
       <div class="wrap form__grid">
-        <form class="form" data-preview-form novalidate>
+        <form class="form" id="demo-form" data-preview-form novalidate>
           <p class="form__note">Design preview: this form shows the layout only and does not send anything.</p>
           <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -403,8 +416,8 @@ PAGES['book-a-demo.html'] = dict(
           <p class="form__status" role="status" tabindex="-1" hidden></p>
         </form>
         <div class="form__aside">
-          {media('tower', seq=False)}
           <p class="body">ManageGo runs rent payments, maintenance and accounting on top of Yardi or Rent Manager. From $1 per unit a month, with a $200 monthly minimum.</p>
+          {FACTS}
         </div>
       </div>
     </section>''',

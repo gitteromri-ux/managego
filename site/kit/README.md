@@ -41,7 +41,4 @@ kit/render.html?object=tower&w=1500&h=1200&t=1&post=1
 - `post=1` adds ambient occlusion and depth of field.
 - After `window.__kitReady` resolves, `window.__kitRender(t)` returns a PNG data URL.
 
-The site uses pre-rendered output only. There is no WebGL at runtime:
-
-- `assets/renders/<name>.webp` is the final still at 1500×1200.
-- `assets/renders/seq/<name>/00.webp` to `11.webp` is a 12-frame sequence at 1000×800. The site scrubs it as the reader scrolls, then swaps to the still.
+The site no longer uses these renders. Since Brand Book v2 it shows the photographic brand renders in `brand/img/`. This kit stays as a tool for quick studies at any size.

@@ -1,5 +1,5 @@
-// ManageGo site behaviour: smooth scroll, one reveal per fold, scroll-scrubbed render
-// sequences, page transitions, the mobile menu, the pricing illustration and the demo form.
+// ManageGo site behaviour: smooth scroll, one reveal per fold, a slow push-in on the renders,
+// page transitions, the mobile menu, the pricing illustration and the demo form.
 const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const conn = navigator.connection || {};
@@ -11,15 +11,8 @@ if (motion) root.classList.add('motion');
 let lenis = null;
 if (motion && window.Lenis) {
   lenis = new window.Lenis({ lerp: 0.085, anchors: { offset: -90 } });
-  if (window.gsap && window.ScrollTrigger) {
-    window.gsap.registerPlugin(window.ScrollTrigger);
-    lenis.on('scroll', window.ScrollTrigger.update);
-    window.gsap.ticker.add((t) => lenis.raf(t * 1000));
-    window.gsap.ticker.lagSmoothing(0);
-  } else {
-    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
-  }
+  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
 }
 window.__mgLenis = lenis;
 
@@ -52,59 +45,26 @@ if (motion && 'IntersectionObserver' in window) {
   reveals.forEach((el) => el.classList.add('is-in'));
 }
 
-/* ---------- Render sequences: layers assemble as you scroll, the still is the payoff ---------- */
-const seqs = [...document.querySelectorAll('.media[data-seq]')];
-if (motion && !lowPower && seqs.length) {
-  const state = new Map();
-  const load = (fig) => {
-    if (state.has(fig)) return;
-    const n = Number(fig.dataset.frames || 12);
-    const base = fig.dataset.seq;
-    const canvas = document.createElement('canvas');
-    canvas.setAttribute('aria-hidden', 'true');
-    fig.appendChild(canvas);
-    const s = { n, frames: new Array(n), loaded: 0, canvas, ctx: canvas.getContext('2d'), last: -1 };
-    state.set(fig, s);
-    for (let i = 0; i < n; i++) {
-      const img = new Image();
-      img.decoding = 'async';
-      img.onload = () => { s.frames[i] = img; s.loaded++; schedule(); };
-      img.src = `${base}/${String(i).padStart(2, '0')}.webp`;
-    }
-  };
-  const near = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } });
-  }, { rootMargin: '120% 0px' });
-  seqs.forEach((f) => near.observe(f));
-
+/* ---------- Renders: a slow push-in as each one comes into view (a still without motion) ---------- */
+const stills = [...document.querySelectorAll('.media img')];
+if (motion && !lowPower && stills.length) {
   let queued = false;
-  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-  function draw() {
+  const draw = () => {
     queued = false;
     const vh = window.innerHeight;
-    state.forEach((s, fig) => {
-      const r = fig.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > vh + 50) return;
-      if (s.loaded < s.n) return;
-      // 0 when the media enters at the bottom, 1 when its centre reaches the middle of the screen.
+    stills.forEach((img) => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      // 0 as the render enters at the bottom of the screen, 1 once its centre reaches the middle.
       const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.5 + r.height * 0.5)));
-      const i = Math.round(p * (s.n - 1));
-      const done = p >= 0.995;
-      fig.classList.toggle('is-scrubbing', !done);
-      if (i === s.last && !done) return;
-      s.last = i;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
-      if (s.canvas.width !== w || s.canvas.height !== h) { s.canvas.width = w; s.canvas.height = h; }
-      const img = s.frames[i];
-      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-      const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
-      s.ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      img.style.setProperty('--p', p.toFixed(3));
     });
-  }
+  };
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   if (lenis) lenis.on('scroll', schedule);
+  schedule();
 }
 
 /* ---------- Page transitions (the wordmark stays put) ---------- */
@@ -163,7 +123,3 @@ if (motion) {
     status.focus();
   });
 })();
-
-if (window.ScrollTrigger) {
-  window.addEventListener('load', () => window.ScrollTrigger.refresh());
-}
