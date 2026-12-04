@@ -501,14 +501,22 @@ async function initStage() {
   const out = document.getElementById('units-out');
   const amount = document.querySelector('.calc__amount');
   const per = document.querySelector('.calc__per');
+  const formula = document.getElementById('calc-formula');
   const money = (n) => '$' + n.toLocaleString('en-US');
+  // Illustration only: units x $1 (starting price), never below the $200 monthly minimum.
+  const PER_UNIT = 1;
+  const MINIMUM = 200;
   function update() {
     const units = Number(range.value);
-    const low = Math.max(200, units * 1);
-    const high = Math.max(200, units * 2);
-    out.textContent = `${units.toLocaleString('en-US')} units`;
-    amount.textContent = low === high ? money(low) : `${money(low)} to ${money(high)}`;
-    per.textContent = low === high ? 'per month, the monthly minimum' : 'per month';
+    const base = units * PER_UNIT;
+    const cost = Math.max(MINIMUM, base);
+    const u = units.toLocaleString('en-US');
+    out.textContent = `${u} units`;
+    amount.textContent = money(cost);
+    per.textContent = base < MINIMUM ? 'per month, the monthly minimum' : 'per month';
+    formula.textContent = base < MINIMUM
+      ? `${u} units × $${PER_UNIT} = ${money(base)}, below the ${money(MINIMUM)} minimum`
+      : `${u} units × $${PER_UNIT} = ${money(base)}`;
     const pct = ((units - range.min) / (range.max - range.min)) * 100;
     range.style.setProperty('--fill', pct + '%');
   }
