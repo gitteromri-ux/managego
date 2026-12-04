@@ -18,5 +18,6 @@ Public project hub. Each folder is one section. Open a folder to read its README
 | [Master plan v2 (PDF)](00-master-plan/ManageGo-Master-Plan.pdf) | Master plan v2 PDF | v2 |
 | [Brand v2 (Claude artifact, private link, may need Omri's login)](https://claude.ai/artifact/ShsSYVVzB6buafBn6ZVvg4) | Brand v2 Claude artifact | v2, private link |
 | [Brand v3 addendum (PDF)](brand/ManageGo-Brand-v3-Addendum.pdf) | Brand v3 addendum PDF | v3 |
+| [Logo kit v3](brand/logo-v3/sheet.png) | Logo kit v3 | v3 |
 
 Site: https://gitteromri-ux.github.io/managego/site/

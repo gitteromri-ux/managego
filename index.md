@@ -14,3 +14,4 @@
 - [Master plan v2 (PDF)](00-master-plan/ManageGo-Master-Plan.pdf)
 - [Brand v2 (Claude artifact, private link, may need Omri's login)](https://claude.ai/artifact/ShsSYVVzB6buafBn6ZVvg4)
 - [Brand v3 addendum (PDF)](brand/ManageGo-Brand-v3-Addendum.pdf)
+- [Logo kit v3](brand/logo-v3/sheet.png)
