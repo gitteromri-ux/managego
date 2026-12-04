@@ -238,4 +238,4 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-.form__aside .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form__aside .facts { grid-template-columns: 1fr; }
