@@ -1,0 +1,8 @@
+/* ManageGo brand v3 foundation addendum: tokens. Overrides brand v2 tokens. */
+:root{
+ --mg-ink:#0A0E0C; --mg-deep:#050A08; --mg-cream:#F6F4EE; --mg-white:#FFFFFF;
+ --mg-emerald:#0B6B4F; --mg-mint:#3DF0A8; --mg-brass:#B58A3E; --mg-travertine:#D8CCB2;
+ --mg-font-display:"Instrument Serif",Georgia,serif; --mg-font-text:"Inter",system-ui,sans-serif;
+ --mg-size-display-xl:184px; --mg-size-display-l:108px; --mg-size-display-m:56px;
+ --mg-size-lead:34px; --mg-size-body:26px; --mg-size-label:21px; --mg-size-min:20px;
+}

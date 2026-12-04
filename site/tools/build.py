@@ -54,13 +54,16 @@ def head(title, desc):
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(desc)}">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#F6F3EC">
+  <meta name="theme-color" content="#050A08">
   <link rel="icon" href="brand/logo/managego-app-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="brand/tokens/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/v3.css">
+  <script type="importmap">{{"imports":{{"three":"./assets/vendor/three.module.min.js"}}}}</script>
+  <script type="module" src="assets/js/hero3d.js"></script>
   <script>
     (function () {{
       var c = document.documentElement.classList; c.add('js');
@@ -74,12 +77,13 @@ def head(title, desc):
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/wow.js"></script>
 </head>'''
 
 
 def nav(current):
     links = '\n        '.join(
-        f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV)
+        ('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == current else '', t)) for h, t in NAV)
     sheet = '\n          '.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
     return f'''<body>
   <a class="skip" href="#main">Skip to content</a>
@@ -181,12 +185,12 @@ def scene(fid, h2, body, obj, *, ink=False, flip=False, link=None, extra=''):
     </section>'''
 
 
-def statement(fid, h2, body, *, link=None, extra=''):
+def statement(fid, h2, body, *, link=None, extra='', tone=''):
     """A text-only fold, used where no brand render fits."""
     link_html = f'\n            <p><a class="textlink" href="{link[0]}">{link[1]}</a></p>' if link else ''
     extra_html = f'\n          <div class="statement__extra">{extra}\n          </div>' if extra else ''
     return f'''
-    <section class="fold" aria-labelledby="{fid}">
+    <section class="fold{tone}" aria-labelledby="{fid}">
       <div class="wrap">
         <div class="statement reveal">
           <h2 class="h2" id="{fid}">{h2}</h2>
@@ -238,22 +242,76 @@ def text_fold(fid, h2, inner, *, lead=None, paper=False):
     </section>'''
 
 
+def hero3d():
+    return f'''
+    <section class="h3d" data-hero3d aria-labelledby="page-title">
+      <div class="h3d__sticky">
+        <canvas aria-hidden="true"></canvas>
+        <div class="h3d__fallback">{media('lintel', priority=True)}</div>
+        <div class="wrap h3d__copy">
+          <h1 id="page-title" class="h3d__h1">Rent that <em>just works.</em></h1>
+          <p class="h3d__lead">ManageGo runs rent payments, maintenance and accounting on top of the property management system you already use.</p>
+          <div class="h3d__actions"><a class="button" href="{DEMO}">Book a demo</a><a class="textlink" href="platform.html">See the platform</a></div>
+        </div>
+        <div class="wrap h3d__beat" aria-hidden="true"><p>On top of the system <em>you already run.</em></p></div>
+        <div class="h3d__scroll" aria-hidden="true">Scroll</div>
+      </div>
+    </section>'''
+
+
+def wow_stack():
+    return '''
+    <section class="wow" aria-labelledby="wow-stack-title">
+      <div class="wow__sticky"><div class="wrap wow__grid">
+        <div>
+          <h2 class="wow__h" id="wow-stack-title">Keep your system. <em>Add the layer.</em></h2>
+          <p class="wow__p">Yardi or Rent Manager stays the foundation. ManageGo sits on top and runs the payments, the repairs and the books.</p>
+        </div>
+        <div class="stack" aria-hidden="true">
+          <div class="stack__scene">
+            <div class="slab slab--base">Yardi or Rent Manager<small>Your system of record</small></div>
+            <div class="slab slab--mid"></div>
+            <div class="slab slab--top">ManageGo<small>Payments. Maintenance. Accounting.</small></div>
+          </div>
+          <div class="chips"><span class="chip">Payments</span><span class="chip">Maintenance</span><span class="chip">Accounting</span></div>
+        </div>
+      </div></div>
+    </section>'''
+
+
+def wow_clock():
+    return '''
+    <section class="wow wow--clock" aria-labelledby="wow-clock-title">
+      <div class="wow__sticky"><div class="wrap">
+        <h2 class="wow__h" id="wow-clock-title" style="max-width:none;font-size:clamp(44px,5.4vw,88px)">Pay by 5pm. <em>Funded by 8am.</em></h2>
+        <div class="clock__t" data-clock aria-hidden="true">5:00<small>PM</small></div>
+        <p class="clock__lab" data-clock-label aria-live="off">Resident pays rent.</p>
+        <div class="track" aria-hidden="true"><div class="track__fill"></div><div class="track__dot"></div></div>
+        <div class="track__marks" aria-hidden="true"><span>5pm</span><span>Next business day</span><span>8am</span></div>
+        <div class="nodes" aria-hidden="true">
+          <div class="node on">Resident pays<small>Online, by 5pm</small></div>
+          <div class="node">ManageGo processes<small>Overnight</small></div>
+          <div class="node">You are funded<small>8am, next business day</small></div>
+        </div>
+      </div></div>
+    </section>'''
+
+
 PAGES = {}
 
 PAGES['index.html'] = dict(
     title='ManageGo: rent that just works (design preview)',
     desc='Design preview of the ManageGo website. Rent payments, maintenance and accounting on top of the property management system you already use.',
-    body=hero('Rent that <em class="accent">just works.</em>',
-              'ManageGo runs rent payments, maintenance and accounting on top of the property management system you already use.',
-              'lintel', xl=True, actions=f'<a class="button" href="{DEMO}">Book a demo</a><a class="textlink" href="platform.html">See the platform</a>')
+    body=hero3d()
+    + wow_stack()
     + scene('f-platform', 'Every building, one platform.', 'Payments, requests and the books for every building come together in one place, so your whole team works from the same picture.', 'ai', flip=True, link=('platform.html', 'How the platform fits together'))
+    + wow_clock()
     + scene('f-pay', 'Every payment, one ledger.', 'Residents pay rent online and every payment lands in one ledger, with next-business-day funding.', 'payments', ink=True, link=('payments.html', 'Payments'))
     + scene('f-maint', 'Repairs, handed to the right person.', 'A resident sends a request. Your team sees what is needed, who is on it and when it is done.', 'maintenance', flip=True, link=('maintenance.html', 'Maintenance'))
     + scene('f-books', 'Books that stay in step.', 'Rent, charges and payments are recorded as they happen, so the books reflect what actually happened in the building.', 'accounting', link=('accounting.html', 'Accounting'))
-    + statement('f-int', 'Keep Yardi. Keep Rent Manager.', 'ManageGo integrates with Yardi and Rent Manager, so it works on top of the system you already run instead of replacing it.', link=('integrations.html', 'Integrations'))
     + scene('f-who', 'Made for everyone in the building.', 'Property managers, owners and tenants each get what they need from the same system.', 'resident', flip=True, link=('who-its-for.html', 'Who it’s for'))
-    + statement('f-facts', 'Built in Brooklyn since 2008.', 'A few things we can say for certain.', link=('about.html', 'About ManageGo'), extra=FACTS)
-    + statement('f-price', 'From $1 per unit.', 'Per month, with a $200 monthly minimum.', link=('pricing.html', 'See pricing'))
+    + statement('f-facts', 'Built in Brooklyn since 2008.', 'A few things we can say for certain.', link=('about.html', 'About ManageGo'), extra=FACTS, tone=' fold--emerald')
+    + statement('f-price', 'From $1 per unit.', 'Per month, with a $200 monthly minimum.', link=('pricing.html', 'See pricing'), tone=' fold--mint')
     + closing(),
 )
 
