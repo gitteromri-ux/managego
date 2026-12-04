@@ -4,330 +4,202 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ManageGo: rent that just works (design preview)</title>
-  <meta name="description" content="Design preview of a redesigned ManageGo website. ManageGo runs rent payments, maintenance, leasing and accounting on top of the property management system you already use.">
+  <meta name="description" content="Design preview of the ManageGo website. Rent payments, maintenance and accounting on top of the property management system you already use.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#F5EFE4">
+  <link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/host-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/newsreader-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/site.css">
-  <script>document.documentElement.classList.add('js');</script>
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
-    }
-  }
+  <script>
+    (function () {
+      var c = document.documentElement.classList; c.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        c.add('is-entering');
+        document.addEventListener('DOMContentLoaded', function () {
+          requestAnimationFrame(function () { requestAnimationFrame(function () { c.remove('is-entering'); }); });
+        });
+      }
+    })();
   </script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
-  <script type="module" src="assets/js/main.js"></script>
+  <script defer src="assets/js/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <aside class="preview-note" aria-label="Preview notice"><p><span class="note-long">Design preview for ManageGo. This is not the live website.</span><span class="note-short">Design preview, not the live site.</span></p></aside>
-
-  <header class="nav" id="top">
-    <div class="nav__inner">
-      <a class="wordmark" href="#top" aria-label="ManageGo, back to top">ManageGo</a>
+  <aside class="preview-note" aria-label="Preview notice"><p>Design preview, not the live website.</p></aside>
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="wordmark" href="index.html" aria-label="ManageGo home">ManageGo</a>
       <nav class="nav__links" aria-label="Main">
-        <a href="#product">Product</a>
-        <a href="#audiences">Who it’s for</a>
-        <a href="#integrations">Integrations</a>
-        <a href="#pricing">Pricing</a>
+        <a href="platform.html">Platform</a>
+        <a href="who-its-for.html">Who it’s for</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="resources.html">Resources</a>
       </nav>
-      <a class="button button--small" href="https://www.managego.com/contact-us">Book a demo</a>
+      <a class="button button--small" href="book-a-demo.html">Book a demo</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet">Menu</button>
+      <div class="nav__sheet" id="nav-sheet" hidden>
+        <nav aria-label="Main, mobile">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="platform.html">Platform</a></li>
+          <li><a href="who-its-for.html">Who it’s for</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+        </nav>
+        <a class="button" href="book-a-demo.html">Book a demo</a>
+      </div>
     </div>
   </header>
-
-  <!-- The 3D tower lives behind the page. It shows through the hero and the closing section. -->
-  <div class="stage" aria-hidden="true">
-    <canvas class="stage__canvas"></canvas>
-    <div class="stage__poster"></div>
-  </div>
-
+  <div class="veil" aria-hidden="true"></div>
   <main id="main">
-
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__inner">
-        <div class="hero__copy">
-          <h1 class="hero__title" id="hero-title">Rent that <em class="accent">just works.</em></h1>
-          <div class="hero__slot">
-            <p class="hero__lead">ManageGo collects rent, routes repairs and keeps the books, on top of the system you already run.</p>
-            <ol class="hero__story" aria-label="How ManageGo fits">
-              <li>Keep the property management system you already use.</li>
-              <li>Every unit lines up: payments, repairs, leases and books.</li>
-              <li>ManageGo is the layer on top that makes rent run.</li>
-            </ol>
-          </div>
-          <div class="hero__actions">
-            <a class="button" href="https://www.managego.com/contact-us">Book a demo</a>
-            <a class="textlink" href="#pricing">See pricing</a>
-          </div>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero__grid">
+        <h1 class="h1" id="page-title">Rent that <em class="accent">just works.</em></h1>
+        <div class="hero__copy reveal">
+          <p class="lead">ManageGo runs rent payments, maintenance and accounting on top of the property management system you already use.</p>
+          <div class="hero__actions"><a class="button" href="book-a-demo.html">Book a demo</a><a class="textlink" href="platform.html">See the platform</a></div>
         </div>
+        <div class="hero__media"><figure class="media"><img src="assets/renders/tower.webp" width="1500" height="1200" alt="A model tower of travertine floors on an ink enamel plinth, capped with a brushed gold crown, lit by a low raking light." fetchpriority="high" decoding="async"></figure></div>
       </div>
     </section>
-
-    <!-- Live product moment -->
-    <section class="moment" id="product" aria-labelledby="moment-title">
-      <div class="wrap">
-        <div class="moment__head">
-          <h2 class="h2" id="moment-title">Repairs start with the right questions.</h2>
-          <p class="lead">AI Maintenance understands a resident’s issue, asks relevant follow-up questions and organizes the details your team receives.</p>
+    <section class="fold scene scene--flip" aria-labelledby="f-units">
+      <div class="wrap scene__grid">
+        <div class="scene__copy reveal">
+          <h2 class="h2" id="f-units">Every unit, in line.</h2>
+          <p class="body">Payments, requests and the books for every unit come together in one place, so your whole team works from the same picture.</p>
+          <p><a class="textlink" href="platform.html">How the platform fits together</a></p>
         </div>
-
-        <figure class="device" aria-labelledby="device-caption">
-          <div class="device__bar">
-            <span class="device__title">Maintenance request</span>
-            <span class="device__live"><span class="dot" aria-hidden="true"></span>AI Maintenance</span>
-          </div>
-          <div class="device__body">
-            <ol class="chat" aria-label="Conversation between a resident and AI Maintenance">
-              <li class="msg msg--resident" data-step="1"><span class="msg__who">Resident</span><p>There’s water under my kitchen sink.</p></li>
-              <li class="msg msg--ai" data-step="2"><span class="msg__who">AI Maintenance</span><p>Thanks for letting us know. Is it dripping right now, or only when the faucet runs?</p></li>
-              <li class="msg msg--resident" data-step="3"><span class="msg__who">Resident</span><p>Dripping now, even with the faucet off.</p></li>
-              <li class="msg msg--ai" data-step="4"><span class="msg__who">AI Maintenance</span><p>Got it. When is a good time for someone to come by?</p></li>
-              <li class="msg msg--resident" data-step="5"><span class="msg__who">Resident</span><p>Tuesday morning works.</p></li>
-              <li class="msg msg--ai" data-step="6"><span class="msg__who">AI Maintenance</span><p>Your request is in. Your building team has the details.</p></li>
-            </ol>
-            <div class="ticket" role="group" aria-labelledby="ticket-title">
-              <p class="ticket__title" id="ticket-title">Ticket for your team</p>
-              <dl class="ticket__fields">
-                <div class="field" data-step="2"><dt>Issue</dt><dd>Leak under kitchen sink</dd></div>
-                <div class="field" data-step="3"><dt>Condition</dt><dd>Active drip, faucet off</dd></div>
-                <div class="field" data-step="3"><dt>Category</dt><dd>Plumbing</dd></div>
-                <div class="field" data-step="5"><dt>Preferred time</dt><dd>Tuesday morning</dd></div>
-                <div class="field" data-step="6"><dt>Assigned to</dt><dd>Maintenance staff</dd></div>
-              </dl>
-            </div>
-          </div>
-          <figcaption class="device__caption" id="device-caption">
-            <span>Illustrative request. Residents can report issues from the app, the website or by email.</span>
-            <button class="replay" type="button" hidden>Replay</button>
-          </figcaption>
-        </figure>
+        <div class="scene__media"><figure class="media" data-seq="assets/renders/seq/units" data-frames="12"><img src="assets/renders/units.webp" width="1500" height="1200" alt="Rows of brushed gold cubes set into a travertine tray, every unit in line." loading="lazy" decoding="async"></figure></div>
       </div>
     </section>
-
-    <!-- Proof strip -->
-    <section class="proof" aria-label="ManageGo at a glance">
-      <div class="wrap">
-        <ul class="proof__list">
-          <li><span class="proof__fig">4.8</span><span class="proof__text">rating on Capterra</span></li>
-          <li><span class="proof__fig">Since 2008</span><span class="proof__text">built in Brooklyn, New York</span></li>
-          <li><span class="proof__fig">Next business day</span><span class="proof__text">funding</span></li>
-          <li><span class="proof__fig">Yardi and Rent Manager</span><span class="proof__text">integrations, so you keep your system</span></li>
-        </ul>
+    <section class="fold scene fold--ink" aria-labelledby="f-pay">
+      <div class="wrap scene__grid">
+        <div class="scene__copy reveal">
+          <h2 class="h2" id="f-pay">Every payment, one ledger.</h2>
+          <p class="body">Residents pay rent online and every payment lands in one ledger, with next-business-day funding.</p>
+          <p><a class="textlink" href="payments.html">Payments</a></p>
+        </div>
+        <div class="scene__media"><figure class="media media--ink" data-seq="assets/renders/seq/ledger" data-frames="12"><img src="assets/renders/ledger.webp" width="1500" height="1200" alt="A closed ledger bound in ink enamel, its gilded page edges catching a low light." loading="lazy" decoding="async"></figure></div>
       </div>
     </section>
-
-    <!-- Three audiences -->
-    <section class="audiences" id="audiences" aria-labelledby="audiences-title">
-      <div class="wrap">
-        <h2 class="h2 audiences__title" id="audiences-title">Built for everyone in the building.</h2>
-        <div class="audiences__grid">
-          <article class="audience">
-            <h3 class="audience__who">Property managers</h3>
-            <p class="audience__line">One place for rent, repairs, leasing and the books.</p>
-            <ul class="facts">
-              <li>Works alongside Yardi and Rent Manager</li>
-              <li>Work orders, checklists and recurring tickets</li>
-              <li>Online applications, screening and e-signed leases</li>
-            </ul>
-          </article>
-          <article class="audience">
-            <h3 class="audience__who">Owners</h3>
-            <p class="audience__line">See where every dollar went, building by building.</p>
-            <ul class="facts">
-              <li>Bank reconciliations built in</li>
-              <li>Rent bills and charges generated automatically</li>
-              <li>Multifamily, condo, co-op, HOA, affordable and student housing</li>
-            </ul>
-          </article>
-          <article class="audience">
-            <h3 class="audience__who">Tenants</h3>
-            <p class="audience__line">Pay rent the way you already pay for everything else.</p>
-            <ul class="facts">
-              <li>Card, ACH, cash at MoneyGram or check</li>
-              <li>Set up autopay once</li>
-              <li>Request repairs from the app, the web or email</li>
-            </ul>
-          </article>
+    <section class="fold scene scene--flip" aria-labelledby="f-maint">
+      <div class="wrap scene__grid">
+        <div class="scene__copy reveal">
+          <h2 class="h2" id="f-maint">Repairs, handed to the right person.</h2>
+          <p class="body">A resident sends a request. Your team sees what is needed, who is on it and when it is done.</p>
+          <p><a class="textlink" href="maintenance.html">Maintenance</a></p>
         </div>
+        <div class="scene__media"><figure class="media" data-seq="assets/renders/seq/key" data-frames="12"><img src="assets/renders/key.webp" width="1500" height="1200" alt="A brass house key with an emerald enamel tag, lying on a cream surface." loading="lazy" decoding="async"></figure></div>
       </div>
     </section>
-
-    <!-- Features as outcomes -->
-    <section class="outcomes" aria-labelledby="outcomes-title">
-      <div class="wrap outcomes__layout">
-        <div class="outcomes__aside">
-          <div class="outcomes__sticky">
-          <h2 class="h2 outcomes__title" id="outcomes-title">What changes when ManageGo runs rent.</h2>
-          <nav class="outcomes__index" aria-label="Outcomes">
-            <a href="#outcome-pay" class="is-active">Payments</a>
-            <a href="#outcome-repairs">Maintenance</a>
-            <a href="#outcome-books">Books</a>
-            <a href="#outcome-leasing">Leasing</a>
-            <a href="#outcome-residents">Residents</a>
-          </nav>
-          </div>
+    <section class="fold scene" aria-labelledby="f-books">
+      <div class="wrap scene__grid">
+        <div class="scene__copy reveal">
+          <h2 class="h2" id="f-books">Books that stay in step.</h2>
+          <p class="body">Rent, charges and payments are recorded as they happen, so the books reflect what actually happened in the building.</p>
+          <p><a class="textlink" href="accounting.html">Accounting</a></p>
         </div>
-        <div class="outcomes__list">
-          <article class="outcome" id="outcome-pay">
-            <h3 class="outcome__title">Every way to pay, one ledger.</h3>
-            <p class="outcome__text">Residents pay by credit or debit card, ACH, cash at MoneyGram or check through LockBox. Recurring payments are set once and run on their own.</p>
-            <p class="outcome__more">Payment plans through Lvble. Security deposits through Obligo.</p>
-          </article>
-          <article class="outcome" id="outcome-repairs">
-            <h3 class="outcome__title">Work orders that find the right person.</h3>
-            <p class="outcome__text">Tickets come in from the app, the web or email and are assigned to staff automatically. Checklists keep every job complete.</p>
-            <p class="outcome__more">Recurring tickets, a task scheduler and printable work orders.</p>
-          </article>
-          <article class="outcome" id="outcome-books">
-            <h3 class="outcome__title">Books that reconcile.</h3>
-            <p class="outcome__text">A dedicated chart of accounts classifies transactions, generates rent bills and charges, and reconciles your bank accounts.</p>
-            <p class="outcome__more">Vendor management and occupant statements included.</p>
-          </article>
-          <article class="outcome" id="outcome-leasing">
-            <h3 class="outcome__title">Leases signed without paper.</h3>
-            <p class="outcome__text">Online applications with credit and background checks become digital leases, signed electronically. Renewals happen online too.</p>
-            <p class="outcome__more">Leasing payments collected in the same flow.</p>
-          </article>
-          <article class="outcome" id="outcome-residents">
-            <h3 class="outcome__title">Residents who can help themselves.</h3>
-            <p class="outcome__text">One app to pay rent, request repairs, find building information and message the management team.</p>
-            <p class="outcome__more">Package tracking through Concierge. A rent-credit option to build payment history.</p>
-          </article>
-        </div>
+        <div class="scene__media"><figure class="media" data-seq="assets/renders/seq/ledger-open" data-frames="12"><img src="assets/renders/ledger-open.webp" width="1500" height="1200" alt="An open ledger with ruled columns and an emerald ribbon, on ink enamel boards." loading="lazy" decoding="async"></figure></div>
       </div>
     </section>
-
-    <!-- Integrations -->
-    <section class="integrations" id="integrations" aria-labelledby="integrations-title">
-      <div class="wrap">
-        <div class="integrations__head">
-          <h2 class="h2" id="integrations-title">Keep your PMS.</h2>
-          <p class="lead">ManageGo works alongside the system you already have. Payments and maintenance tickets flow back into it.</p>
+    <section class="fold scene scene--flip" aria-labelledby="f-int">
+      <div class="wrap scene__grid">
+        <div class="scene__copy reveal">
+          <h2 class="h2" id="f-int">Keep Yardi. Keep Rent Manager.</h2>
+          <p class="body">ManageGo integrates with Yardi and Rent Manager, so it works on top of the system you already run instead of replacing it.</p>
+          <p><a class="textlink" href="integrations.html">Integrations</a></p>
         </div>
-        <div class="flow" data-flow>
-          <svg class="flow__lines" aria-hidden="true" focusable="false"></svg>
-          <div class="flow__col flow__col--left">
-            <p class="flow__label">Your system of record</p>
-            <ul class="flow__items">
-              <li data-node>Yardi</li>
-              <li data-node>Rent Manager</li>
-            </ul>
-          </div>
-          <div class="flow__hub" data-hub>
-            <span>ManageGo</span>
-          </div>
-          <div class="flow__col flow__col--right">
-            <p class="flow__label">Ways residents pay</p>
-            <ul class="flow__items">
-              <li data-node>Credit and debit cards</li>
-              <li data-node>ACH bank transfer</li>
-              <li data-node>Cash at MoneyGram</li>
-              <li data-node>Checks through LockBox</li>
-              <li data-node>Payment plans with Lvble</li>
-            </ul>
-          </div>
-        </div>
+        <div class="scene__media"><figure class="media" data-seq="assets/renders/seq/lintel" data-frames="12"><img src="assets/renders/lintel.webp" width="1500" height="1200" alt="An emerald glass lintel resting on two travertine pillars engraved Yardi and Rent Manager." loading="lazy" decoding="async"></figure></div>
       </div>
     </section>
-
-    <!-- Security and trust -->
-    <section class="trust" aria-labelledby="trust-title">
-      <div class="wrap trust__layout">
-        <h2 class="h2 trust__title" id="trust-title">Every transaction, encrypted end to end.</h2>
-        <dl class="trust__list">
-          <div><dt>Payments post where they belong</dt><dd>Payments sync back to the system your accounting already depends on.</dd></div>
-          <div><dt>Reconciled, not re-keyed</dt><dd>Bank reconciliations are part of ManageGo Books.</dd></div>
-          <div><dt>A team that knows buildings</dt><dd>ManageGo has been built in Brooklyn since 2008.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Case / ROI -->
-    <section class="math" aria-labelledby="math-title">
-      <div class="wrap">
-        <div class="math__layout">
-          <div class="math__copy">
-            <h2 class="h2" id="math-title">The math is short.</h2>
-            <p class="lead">Move the slider to your portfolio size to see the starting price. It is an illustration, not a quote.</p>
-          </div>
-          <form class="calc" aria-label="Illustrative monthly cost" onsubmit="return false">
-            <label class="calc__label" for="units">Units you manage</label>
-            <output class="calc__units" for="units" id="units-out">250 units</output>
-            <input class="calc__range" type="range" id="units" name="units" min="20" max="3000" step="10" value="250" aria-describedby="calc-formula calc-basis">
-            <p class="calc__result" aria-live="polite"><span class="calc__amount">$250</span> <span class="calc__per">per month</span></p>
-            <p class="calc__formula" id="calc-formula">250 units × $1 = $250</p>
-            <p class="calc__basis" id="calc-basis">Illustration only. Monthly cost = units × $1, or the $200 monthly minimum if that is higher. Based on the starting price of $1 per unit a month; your quote may differ.</p>
-          </form>
+    <section class="fold scene" aria-labelledby="f-who">
+      <div class="wrap scene__grid">
+        <div class="scene__copy reveal">
+          <h2 class="h2" id="f-who">One set of keys for the whole building.</h2>
+          <p class="body">Property managers, owners and tenants each get what they need from the same system.</p>
+          <p><a class="textlink" href="who-its-for.html">Who it’s for</a></p>
         </div>
-
-        <div class="steps">
-          <h3 class="h3 steps__title">Getting started.</h3>
-          <ol class="steps__list">
-            <li><span class="steps__n" aria-hidden="true">1</span><p class="steps__name">One-on-one onboarding</p><p>Your team is set up one-on-one by ManageGo.</p></li>
-            <li><span class="steps__n" aria-hidden="true">2</span><p class="steps__name">Training for your staff</p><p>Sessions tailored to how your office already works.</p></li>
-            <li><span class="steps__n" aria-hidden="true">3</span><p class="steps__name">Unlimited support</p><p>Help stays available after you go live.</p></li>
-          </ol>
+        <div class="scene__media"><figure class="media" data-seq="assets/renders/seq/keyring" data-frames="12"><img src="assets/renders/keyring.webp" width="1500" height="1200" alt="Three brass house keys on one ring, one with an emerald enamel tag." loading="lazy" decoding="async"></figure></div>
+      </div>
+    </section>
+    <section class="fold scene scene--flip" aria-labelledby="f-facts">
+      <div class="wrap scene__grid">
+        <div class="scene__copy reveal">
+          <h2 class="h2" id="f-facts">Built in Brooklyn since 2008.</h2>
+          <p class="body">A few things we can say for certain.</p>
+          <dl class="facts">
+            <div><dt>4.8</dt><dd>rating on Capterra</dd></div>
+            <div><dt>Since 2008</dt><dd>built in Brooklyn, New York</dd></div>
+            <div><dt>Next business day</dt><dd>funding</dd></div>
+            <div><dt>From $1</dt><dd>per unit a month, with a $200 monthly minimum</dd></div>
+          </dl>
+          <p><a class="textlink" href="about.html">About ManageGo</a></p>
         </div>
+        <div class="scene__media"><figure class="media" data-seq="assets/renders/seq/cornerstone" data-frames="12"><img src="assets/renders/cornerstone.webp" width="1500" height="1200" alt="A travertine cornerstone engraved with the year 2008." loading="lazy" decoding="async"></figure></div>
       </div>
     </section>
-
-    <!-- Pricing teaser -->
-    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
-      <div class="wrap pricing__inner">
-        <h2 class="pricing__title" id="pricing-title">From $1 per unit.</h2>
-        <p class="lead pricing__lead">Per month, with a $200 monthly minimum.</p>
-        <a class="button" href="https://www.managego.com/pricing">See full pricing</a>
+    <section class="fold scene" aria-labelledby="f-price">
+      <div class="wrap scene__grid">
+        <div class="scene__copy reveal">
+          <h2 class="h2" id="f-price">From $1 per unit.</h2>
+          <p class="body">Per month, with a $200 monthly minimum.</p>
+          <p><a class="textlink" href="pricing.html">See pricing</a></p>
+        </div>
+        <div class="scene__media"><figure class="media" data-seq="assets/renders/seq/unit" data-frames="12"><img src="assets/renders/unit.webp" width="1500" height="1200" alt="One brushed gold cube on a travertine plinth." loading="lazy" decoding="async"></figure></div>
       </div>
     </section>
-
-    <!-- Final CTA: the tower shows through again -->
-    <section class="closing" aria-labelledby="closing-title">
-      <div class="wrap closing__inner">
-        <h2 class="closing__title" id="closing-title">See it on <em class="accent">your buildings.</em></h2>
-        <p class="lead">Book a demo and see how ManageGo fits the system you already use.</p>
-        <a class="button" href="https://www.managego.com/contact-us">Book a demo</a>
+    <section class="fold scene fold--ink scene--flip" aria-labelledby="closing-title">
+      <div class="wrap scene__grid">
+        <div class="scene__copy reveal">
+          <h2 class="h2" id="closing-title">See it on your buildings.</h2>
+          <p class="body">Book a demo and the ManageGo team will walk you through it on the system you already use.</p>
+          <p><a class="button" href="book-a-demo.html">Book a demo</a></p>
+          
+        </div>
+        <div class="scene__media"><figure class="media media--ink" data-seq="assets/renders/seq/tower-dusk" data-frames="12"><img src="assets/renders/tower-dusk.webp" width="1500" height="1200" alt="The travertine tower at dusk on a dark backdrop, its floors glowing softly from within." loading="lazy" decoding="async"></figure></div>
       </div>
     </section>
   </main>
-
   <footer class="footer">
-    <div class="wrap footer__layout">
-      <div class="footer__brand">
-        <p class="wordmark">ManageGo</p>
-        <p>Rent payments, maintenance, leasing and accounting for property managers. Brooklyn, New York.</p>
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="wordmark" href="index.html" aria-label="ManageGo home">ManageGo</a>
+          <p>Rent payments, maintenance and accounting on top of the system you already use. Built in Brooklyn since 2008.</p>
+        </div>
+        <nav aria-label="Platform">
+          <p class="footer__head">Platform</p>
+          <ul>
+            <li><a href="platform.html">Overview</a></li>
+            <li><a href="payments.html">Payments</a></li>
+            <li><a href="maintenance.html">Maintenance</a></li>
+            <li><a href="accounting.html">Accounting</a></li>
+            <li><a href="integrations.html">Integrations</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <p class="footer__head">Company</p>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="who-its-for.html">Who it’s for</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="resources.html">Resources</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get started">
+          <p class="footer__head">Get started</p>
+          <ul>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="book-a-demo.html">Book a demo</a></li>
+          </ul>
+        </nav>
       </div>
-      <nav class="footer__nav" aria-label="Product">
-        <p class="footer__head">Product</p>
-        <ul>
-          <li><a href="https://www.managego.com/solutions/payments">Payments</a></li>
-          <li><a href="https://www.managego.com/solutions/maintenance">Maintenance</a></li>
-          <li><a href="https://www.managego.com/solutions/books">Books</a></li>
-          <li><a href="https://www.managego.com/solutions/resident-experience">Resident experience</a></li>
-          <li><a href="https://www.managego.com/complete-feature-list">All features</a></li>
-        </ul>
-      </nav>
-      <nav class="footer__nav" aria-label="Company">
-        <p class="footer__head">Company</p>
-        <ul>
-          <li><a href="https://www.managego.com/about-us">About</a></li>
-          <li><a href="https://www.managego.com/who-we-serve">Who we serve</a></li>
-          <li><a href="https://www.managego.com/join-our-team">Careers</a></li>
-          <li><a href="https://www.managego.com/faq">FAQ</a></li>
-          <li><a href="https://www.managego.com/contact-us">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="wrap footer__legal">
-      <p>Design preview prepared for ManageGo. Not the live website. Facts are taken from managego.com.</p>
+      <p class="footer__legal">Design preview prepared for ManageGo. Not the live website. Facts are limited to those verified on managego.com and in the ManageGo audit.</p>
     </div>
   </footer>
 </body>

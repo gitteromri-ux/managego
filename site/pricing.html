@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pricing: ManageGo (design preview)</title>
+  <meta name="description" content="From $1 per unit a month, with a $200 monthly minimum.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F5EFE4">
+  <link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/host-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    (function () {
+      var c = document.documentElement.classList; c.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        c.add('is-entering');
+        document.addEventListener('DOMContentLoaded', function () {
+          requestAnimationFrame(function () { requestAnimationFrame(function () { c.remove('is-entering'); }); });
+        });
+      }
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="preview-note" aria-label="Preview notice"><p>Design preview, not the live website.</p></aside>
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="wordmark" href="index.html" aria-label="ManageGo home">ManageGo</a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="platform.html">Platform</a>
+        <a href="who-its-for.html">Who it’s for</a>
+        <a href="pricing.html" aria-current="page">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="resources.html">Resources</a>
+      </nav>
+      <a class="button button--small" href="book-a-demo.html">Book a demo</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet">Menu</button>
+      <div class="nav__sheet" id="nav-sheet" hidden>
+        <nav aria-label="Main, mobile">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="platform.html">Platform</a></li>
+          <li><a href="who-its-for.html">Who it’s for</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+        </nav>
+        <a class="button" href="book-a-demo.html">Book a demo</a>
+      </div>
+    </div>
+  </header>
+  <div class="veil" aria-hidden="true"></div>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero__grid">
+        <h1 class="h1" id="page-title">From $1 <em class="accent">per unit.</em></h1>
+        <div class="hero__copy reveal">
+          <p class="lead">Per month, with a $200 monthly minimum.</p>
+          <div class="hero__actions"><a class="button" href="book-a-demo.html">Book a demo</a><a class="textlink" href="#calc-title">Try the illustration</a></div>
+        </div>
+        <div class="hero__media"><figure class="media"><img src="assets/renders/unit.webp" width="1500" height="1200" alt="One brushed gold cube on a travertine plinth." fetchpriority="high" decoding="async"></figure></div>
+      </div>
+    </section>
+    <section class="fold" aria-labelledby="calc-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="h2" id="calc-title">See the starting price for your portfolio.</h2>
+          <p class="lead">Move the slider to your portfolio size. It is an illustration, not a quote.</p>
+        </div>
+        <form class="calc reveal" aria-label="Illustrative monthly cost" onsubmit="return false">
+          <label class="calc__label" for="units">Units you manage</label>
+          <output class="calc__units" for="units" id="units-out">250 units</output>
+          <input class="calc__range" type="range" id="units" name="units" min="20" max="3000" step="10" value="250" aria-describedby="calc-formula calc-basis">
+          <p class="calc__result" aria-live="polite"><span class="calc__amount">$250</span> <span class="calc__per">per month</span></p>
+          <p class="calc__formula" id="calc-formula">250 units × $1 = $250</p>
+          <p class="calc__basis" id="calc-basis">Illustration only. Monthly cost = units × $1, or the $200 monthly minimum if that is higher. Based on the starting price of $1 per unit a month; your quote may differ.</p>
+        </form>
+      </div>
+    </section>
+    <section class="fold" aria-labelledby="pr-quote">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="h2" id="pr-quote">Want an exact number?</h2>
+          <p class="lead">Your quote depends on your portfolio. The ManageGo team will walk you through it in a demo.</p>
+        </div>
+        <p class="reveal"><a class="button" href="book-a-demo.html">Book a demo</a></p>
+      </div>
+    </section>
+    <section class="fold scene fold--ink scene--flip" aria-labelledby="closing-title">
+      <div class="wrap scene__grid">
+        <div class="scene__copy reveal">
+          <h2 class="h2" id="closing-title">See it on your buildings.</h2>
+          <p class="body">Book a demo and the ManageGo team will walk you through it on the system you already use.</p>
+          <p><a class="button" href="book-a-demo.html">Book a demo</a></p>
+          
+        </div>
+        <div class="scene__media"><figure class="media media--ink" data-seq="assets/renders/seq/tower-dusk" data-frames="12"><img src="assets/renders/tower-dusk.webp" width="1500" height="1200" alt="The travertine tower at dusk on a dark backdrop, its floors glowing softly from within." loading="lazy" decoding="async"></figure></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="wordmark" href="index.html" aria-label="ManageGo home">ManageGo</a>
+          <p>Rent payments, maintenance and accounting on top of the system you already use. Built in Brooklyn since 2008.</p>
+        </div>
+        <nav aria-label="Platform">
+          <p class="footer__head">Platform</p>
+          <ul>
+            <li><a href="platform.html">Overview</a></li>
+            <li><a href="payments.html">Payments</a></li>
+            <li><a href="maintenance.html">Maintenance</a></li>
+            <li><a href="accounting.html">Accounting</a></li>
+            <li><a href="integrations.html">Integrations</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <p class="footer__head">Company</p>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="who-its-for.html">Who it’s for</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="resources.html">Resources</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Get started">
+          <p class="footer__head">Get started</p>
+          <ul>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="book-a-demo.html">Book a demo</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__legal">Design preview prepared for ManageGo. Not the live website. Facts are limited to those verified on managego.com and in the ManageGo audit.</p>
+    </div>
+  </footer>
+</body>
+</html>
