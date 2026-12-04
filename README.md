@@ -18,4 +18,4 @@ Public project hub. Each folder is one section. Open a folder to read its README
 | [Master plan v2 (PDF)](00-master-plan/ManageGo-Master-Plan.pdf) | Master plan v2 PDF | v2 |
 | [Brand v2 (Claude artifact, private link, may need Omri's login)](https://claude.ai/artifact/ShsSYVVzB6buafBn6ZVvg4) | Brand v2 Claude artifact | v2, private link |
 
-Site: https://gitteromri-ux.github.io/managego/ (once Pages is on)
+Site: https://gitteromri-ux.github.io/managego/site/
