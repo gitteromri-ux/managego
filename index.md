@@ -10,3 +10,6 @@
 - [Reference: 07 Claude audit v0 (text, draft)](07-claude-audit-v0/README.md)
 - [Reference: 08 Data: SimilarWeb + Google Ads Transparency](08-data-similarweb-google-ads/README.md)
 - [Reference: 09 Data: Semrush keywords](09-data-semrush/README.md)
+- [Website (preview)](site/)
+- [Master plan v2 (PDF)](00-master-plan/ManageGo-Master-Plan.pdf)
+- [Brand v2 (Claude artifact, private link, may need Omri's login)](https://claude.ai/artifact/ShsSYVVzB6buafBn6ZVvg4)
