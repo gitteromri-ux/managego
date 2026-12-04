@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ManageGo object kit: render</title>
+  <style>
+    @font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; }
+    html, body { margin: 0; background: #F5EFE4; font: 20px/1.5 system-ui, sans-serif; color: #121A2B; }
+    canvas { display: block; max-width: 100%; height: auto; }
+    p { margin: 16px 20px; }
+  </style>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <p>Render one object from the kit. Parameters: object, w, h, t (0 to 1), post (1 or 0). Example: render.html?object=tower&amp;w=1080&amp;h=1350&amp;t=1</p>
+  <canvas id="c"></canvas>
+  <script type="module">
+    import { createKitRenderer, OBJECTS } from './kit.js';
+    const q = new URLSearchParams(location.search);
+    const name = q.get('object') || 'tower';
+    const w = +(q.get('w') || 1500), h = +(q.get('h') || 1200);
+    const kit = await createKitRenderer({ width: w, height: h, post: q.get('post') !== '0', canvasEl: document.getElementById('c') });
+    const scene = kit.load(name);
+    window.__kitRender = (t) => { scene.frame(t, w / h); return kit.canvas.toDataURL('image/png'); };
+    window.__kitObjects = Object.keys(OBJECTS);
+    scene.frame(+(q.get('t') ?? 1), w / h);
+    window.__kitReady = true;
+  </script>
+</body>
+</html>
