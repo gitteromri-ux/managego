@@ -58,15 +58,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .fold { padding-block: var(--section); }
 .fold--ink { background: var(--ink); color: var(--on-ink); }
 .fold--paper { background: var(--paper); }
-.fold + .fold:not(.fold--ink):not(.fold--paper) { padding-top: 0; }
-.fold--ink + .fold, .fold--paper + .fold { padding-top: var(--section); }
+/* Consecutive plain cream folds share one gap; a tinted fold always keeps its own. */
+.fold:not(.fold--ink):not(.fold--paper) + .fold:not(.fold--ink):not(.fold--paper),
+.hero + .fold:not(.fold--ink):not(.fold--paper) { padding-top: 0; }
 
 /* Hero */
-.hero { padding-top: clamp(56px, 8vw, 128px); padding-bottom: var(--section); }
-.hero__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: clamp(40px, 5vw, 72px); align-items: end; }
+.hero { padding-top: clamp(48px, 5vw, 88px); padding-bottom: var(--section); }
+.hero__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: clamp(32px, 3.4vw, 56px); align-items: start; }
 .hero .h1 { grid-column: 1 / -1; }
-.hero__copy { grid-column: 1 / span 4; display: grid; gap: 36px; align-self: end; padding-bottom: 8px; }
-.hero__media { grid-column: 5 / -1; }
+/* The lead and the button sit beside the top of the render, so both are in the first screen. */
+.hero__copy { grid-column: 1 / span 4; display: grid; gap: 36px; align-self: start; padding-top: 4px; }
+.hero__media { grid-column: 6 / -1; }
+.hero--compact { padding-bottom: clamp(40px, 4vw, 64px); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center; }
 
 /* Media: still renders with an optional scroll-scrubbed sequence on top */

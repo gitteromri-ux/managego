@@ -378,7 +378,7 @@ PAGES['book-a-demo.html'] = dict(
     title='Book a demo: ManageGo (design preview)',
     desc='Book a ManageGo demo. Design preview: this form does not send.',
     body=f'''
-    <section class="hero" aria-labelledby="page-title">
+    <section class="hero hero--compact" aria-labelledby="page-title">
       <div class="wrap">
         <h1 class="h1" id="page-title">See it on <em class="accent">your buildings.</em></h1>
       </div>

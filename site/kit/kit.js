@@ -297,17 +297,19 @@ function key(M) {
   const g = new THREE.Group();
   const { k, tagGroup } = makeKey(M);
   k.rotation.x = -Math.PI / 2; k.position.y = 0.1; g.add(k);
+  // The tag rests on top of the bow and falls away from the blade, so the round bow stays readable.
+  if (tagGroup) tagGroup.position.z = 0.1;
   return {
     group: g,
     update(t) {
-      const s = smooth(0.1, 0.8, t);
-      k.rotation.z = (1 - s) * 0.5; k.position.set((1 - s) * 0.6, 0.1 + (1 - s) * 0.9, 0);
-      k.rotation.y = (1 - s) * -0.25 - 0.32;
-      if (tagGroup) tagGroup.rotation.z = (1 - smooth(0.4, 0.95, t)) * 1.1 + 0.55;
+      const s = smooth(0, 0.8, t);
+      k.rotation.z = (1 - s) * 0.35; k.position.set((1 - s) * 0.4, 0.1 + (1 - s) * 0.3, 0);
+      k.rotation.y = (1 - s) * -0.25; // tilt only while it falls; it lands flat so the bow is not cut by the floor
+      if (tagGroup) tagGroup.rotation.z = (1 - smooth(0.4, 0.95, t)) * 1.1 - 0.75;
     },
     camera: {
-      from: { pos: v3(2.0, 0.55, 1.2), target: v3(1.6, 0.1, 0.1), fov: 20 },
-      to: { pos: v3(3.6, 6.4, 7.4), target: v3(0.2, 0.15, -0.15), fov: 22 },
+      from: { pos: v3(2.5, 0.75, 1.6), target: v3(1.7, 0.42, 0.0), fov: 20 },
+      to: { pos: v3(3.4, 6.6, 7.8), target: v3(0.1, 0.15, 0.15), fov: 22 },
     },
   };
 }
