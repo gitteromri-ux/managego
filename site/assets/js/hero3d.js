@@ -43,13 +43,23 @@ function start(renderer) {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x050a08, 24, 44);
   const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  const envScene = new RoomEnvironment();
+  // studio softboxes: bright strips so polished brass catches gold highlights
+  const box = (w, h, x, y, z, ry, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k * .93, k * .78), side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.y = ry; envScene.add(m); };
+  box(14, 2.2, 0, 11, 0, 0, 16); box(1.6, 12, -9, 5, 3, Math.PI / 2, 12); box(1.6, 12, 9, 5, -2, Math.PI / 2, 9); box(10, 1.2, 0, 3, 10, 0, 7);
+  scene.environment = pm.fromScene(envScene, 0.02).texture;
   scene.environmentIntensity = 0.38;
   const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
 
   const tex = travertine();
   const stone = new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: .8, roughness: .62, metalness: 0 });
-  const brass = new THREE.MeshStandardMaterial({ color: 0xf0c060, metalness: 1, roughness: .3, envMapIntensity: 3.2 });
+  // brass: baked gold gradient (does not depend on GPU env-map support) plus light metal response
+  const bc = document.createElement('canvas'); bc.width = 512; bc.height = 64; const bx = bc.getContext('2d');
+  const bg = bx.createLinearGradient(0, 0, 512, 0);
+  [[0, '#8a6226'], [.18, '#c9984a'], [.34, '#f6d98b'], [.5, '#c2923f'], [.68, '#e9c06d'], [.84, '#fff0b8'], [1, '#9a6f2c']].forEach(([o, c]) => bg.addColorStop(o, c));
+  bx.fillStyle = bg; bx.fillRect(0, 0, 512, 64);
+  const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
+  const brass = new THREE.MeshStandardMaterial({ map: bt, color: 0xffffff, metalness: .62, roughness: .28, envMapIntensity: 1.6, emissive: 0x3a2606, emissiveIntensity: .55 });
   const mint = new THREE.MeshStandardMaterial({ color: 0x0b6b4f, emissive: 0x3df0a8, emissiveIntensity: 1.2, roughness: .3 });
   const floorM = new THREE.MeshStandardMaterial({ color: 0x0b120f, roughness: .7, metalness: .2 });
 
