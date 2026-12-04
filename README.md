@@ -10,5 +10,8 @@ Public project hub. Each folder is one section. Open a folder to read its README
 | [04 Website](04-website/) | Website build and notes | pending |
 | [05 Checklists](05-checklists/) | Full audit checklist: upgrades and mistakes | pending |
 | [06 v2](06-v2/) | Second version of everything, after the final audit | pending |
+| [07 Claude audit v0 (text, draft)](07-claude-audit-v0/) | Claude audit v0, text draft | reference, draft |
+| [08 Data: SimilarWeb + Google Ads Transparency](08-data-similarweb-google-ads/) | SimilarWeb traffic and Google Ads Transparency data | reference, draft |
+| [09 Data: Semrush keywords](09-data-semrush/) | Semrush keyword data | reference, draft |
 
 Site: https://gitteromri-ux.github.io/managego/ (once Pages is on)
