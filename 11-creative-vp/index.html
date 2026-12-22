@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ManageGo — VP Creative Strategy & Global Creative Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #050A08;
+    --ink: #0A110E;
+    --panel: #0E1713;
+    --panel-hi: #13201A;
+    --emerald: #0B6B4F;
+    --mint: #3DF0A8;
+    --brass: #B58A3E;
+    --brass-lt: #DFC07C;
+    --trav: #D8CCB2;
+    --paper: #F6F4EE;
+    --ivory: #FAF8F3;
+    --muted: #98A69E;
+    --dark-muted: #4C5852;
+    --line: rgba(216, 204, 178, 0.14);
+    --line-brass: rgba(181, 138, 62, 0.35);
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #020504;
+    color: var(--ivory);
+    font-family: var(--sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* STAGE */
+  #deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 48px 56px 48px;
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(11, 107, 79, 0.24), transparent 65%),
+      radial-gradient(640px 420px at 8% 105%, rgba(181, 138, 62, 0.11), transparent 60%),
+      var(--deep);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.32s ease, transform 0.32s ease;
+    overflow: hidden;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    z-index: 5;
+  }
+
+  .slide.theme-paper {
+    background:
+      radial-gradient(800px 420px at 92% 0%, rgba(11, 107, 79, 0.08), transparent 62%),
+      var(--paper);
+    color: var(--ink);
+  }
+
+  /* TOP CHROME */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .theme-paper .top-bar { border-bottom-color: rgba(10, 17, 14, 0.12); }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-lockup img { height: 22px; width: auto; display: block; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+  .theme-paper .eyebrow { color: var(--emerald); }
+  .slide-num {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--brass-lt);
+    font-variant-numeric: tabular-nums;
+  }
+  .theme-paper .slide-num { color: var(--emerald); }
+
+  /* TYPOGRAPHY — MUCH LARGER, CLEARER, EDITORIAL */
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(54px, 5.8vw, 82px);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    color: var(--ivory);
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(40px, 3.9vw, 56px);
+    line-height: 1.03;
+    letter-spacing: -0.01em;
+    color: var(--ivory);
+  }
+  .theme-paper h2 { color: var(--ink); }
+  h2 em, h1 em {
+    font-style: italic;
+    color: var(--mint);
+  }
+  .theme-paper h2 em { color: var(--emerald); }
+
+  h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(24px, 2.2vw, 31px);
+    line-height: 1.1;
+    color: var(--ivory);
+  }
+  .theme-paper h3 { color: var(--ink); }
+
+  .lead {
+    font-size: 16px;
+    line-height: 1.48;
+    color: var(--trav);
+    max-width: 78ch;
+  }
+  .theme-paper .lead { color: var(--dark-muted); }
+
+  .body-txt { font-size: 14px; line-height: 1.48; color: #D5DDD8; }
+  .theme-paper .body-txt { color: #2D3833; }
+  .small { font-size: 13px; line-height: 1.45; color: #CFD8D3; }
+  .theme-paper .small { color: #36423D; }
+  .tiny { font-size: 11px; line-height: 1.35; color: var(--muted); }
+  .theme-paper .tiny { color: var(--dark-muted); }
+
+  /* LOGO & AWARD PLINTH BAR */
+  .meta-plinths {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .logo-plinth {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--paper);
+    border: 1px solid rgba(181, 138, 62, 0.55);
+    border-radius: 8px;
+    padding: 5px 12px;
+    height: 36px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  .logo-plinth img {
+    height: 22px;
+    max-width: 115px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .logo-plinth.compact { height: 30px; padding: 4px 9px; }
+  .logo-plinth.compact img { height: 18px; max-width: 92px; }
+
+  .award-plinth {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(181, 138, 62, 0.14);
+    border: 1px solid rgba(223, 192, 124, 0.45);
+    border-radius: 8px;
+    padding: 4px 12px 4px 6px;
+    height: 36px;
+  }
+  .award-plinth.mint-style {
+    background: rgba(61, 240, 168, 0.10);
+    border-color: rgba(61, 240, 168, 0.38);
+  }
+  .award-plinth .aw-img-wrap {
+    background: var(--paper);
+    border-radius: 5px;
+    padding: 3px 6px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .award-plinth .aw-img-wrap img {
+    height: 19px;
+    max-width: 68px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .award-plinth span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brass-lt);
+    white-space: nowrap;
+  }
+  .award-plinth.mint-style span { color: var(--mint); }
+  .award-plinth.compact { height: 30px; padding: 3px 9px 3px 5px; gap: 7px; }
+  .award-plinth.compact .aw-img-wrap { height: 22px; padding: 2px 5px; }
+  .award-plinth.compact .aw-img-wrap img { height: 15px; }
+  .award-plinth.compact span { font-size: 10px; }
+
+  /* CARDS & GRIDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; min-height: 0; }
+  .grid-2-ref { display: grid; grid-template-columns: 1.24fr 0.88fr; gap: 26px; flex: 1; min-height: 0; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .card {
+    background: linear-gradient(180deg, rgba(20, 32, 26, 0.88), rgba(11, 18, 15, 0.94));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .theme-paper .card {
+    background: #FFFFFF;
+    border-color: rgba(10, 17, 14, 0.12);
+    box-shadow: 0 6px 24px rgba(5, 10, 8, 0.05);
+  }
+  .card.emerald {
+    background: linear-gradient(160deg, rgba(11, 107, 79, 0.28), rgba(10, 17, 14, 0.92));
+    border-color: rgba(61, 240, 168, 0.34);
+  }
+  .card.brass {
+    background: linear-gradient(160deg, rgba(181, 138, 62, 0.16), rgba(10, 17, 14, 0.94));
+    border-color: var(--line-brass);
+  }
+  .card.dark-on-paper {
+    background: var(--deep);
+    color: var(--ivory);
+    border-color: rgba(181, 138, 62, 0.45);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mint);
+    background: rgba(61, 240, 168, 0.12);
+    border: 1px solid rgba(61, 240, 168, 0.32);
+    margin-bottom: 10px;
+  }
+  .pill.brass {
+    color: var(--brass-lt);
+    background: rgba(181, 138, 62, 0.15);
+    border-color: rgba(223, 192, 124, 0.42);
+  }
+  .theme-paper .pill {
+    color: var(--emerald);
+    background: rgba(11, 107, 79, 0.10);
+    border-color: rgba(11, 107, 79, 0.28);
+  }
+
+  /* KPI METRIC */
+  .kpi {
+    font-family: var(--serif);
+    font-size: clamp(38px, 3.6vw, 54px);
+    line-height: 1;
+    color: var(--mint);
+    letter-spacing: -0.01em;
+  }
+  .theme-paper .kpi { color: var(--emerald); }
+  .kpi.brass { color: var(--brass-lt); }
+  .kpi-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  /* VIDEO FRAME WITH MUTED AUTOPLAY + FLOATING SOUND OPT-IN */
+  .video-shell {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(223, 192, 124, 0.35);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+  .video-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+  }
+  .video-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #000;
+  }
+  .vid-overlay-controls {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+  }
+  .sound-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(61, 240, 168, 0.65);
+    background: rgba(5, 10, 8, 0.82);
+    backdrop-filter: blur(10px);
+    color: var(--mint);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.18s ease;
+  }
+  .sound-btn:hover {
+    background: var(--mint);
+    color: var(--deep);
+    transform: translateY(-1px);
+  }
+  .sound-btn.unmuted {
+    background: var(--mint);
+    color: var(--deep);
+    border-color: var(--mint);
+  }
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(216, 204, 178, 0.35);
+    background: rgba(5, 10, 8, 0.78);
+    backdrop-filter: blur(10px);
+    color: var(--ivory);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .play-btn:hover { border-color: var(--brass-lt); color: var(--brass-lt); }
+
+  .autoplay-badge {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(5, 10, 8, 0.74);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(216, 204, 178, 0.22);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--trav);
+    z-index: 9;
+  }
+  .autoplay-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 8px var(--mint);
+  }
+
+  .video-meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #080E0B;
+    border-top: 1px solid rgba(216, 204, 178, 0.12);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .yt-link {
+    color: var(--brass-lt);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+  }
+  .yt-link:hover { color: var(--mint); text-decoration: underline; }
+
+  /* ENGINE LIST */
+  .engines { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+  .eng {
+    display: grid;
+    grid-template-columns: 86px 1fr;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 2px solid var(--brass);
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+  .eng b {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass-lt);
+    align-self: center;
+  }
+  .eng span { color: #DCE3DF; }
+
+  /* STORYBOARD */
+  .beats { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .beat {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(216, 204, 178, 0.10);
+  }
+  .beat-time {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--mint);
+    padding-top: 2px;
+  }
+  .beat-txt { font-size: 13px; line-height: 1.42; color: #E2E8E4; }
+  .beat-txt strong { color: var(--ivory); }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    padding: 9px 10px;
+    border-bottom: 2px solid rgba(11, 107, 79, 0.25);
+  }
+  td {
+    padding: 11px 10px;
+    font-size: 13px;
+    line-height: 1.42;
+    border-bottom: 1px solid rgba(10, 17, 14, 0.10);
+    vertical-align: top;
+    color: #24302B;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.winner-row td { background: rgba(11, 107, 79, 0.08); font-weight: 600; }
+
+  /* LISTS */
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  ul.clean li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  ul.clean li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 8px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--mint);
+  }
+  .theme-paper ul.clean li::before { background: var(--emerald); }
+  .card.dark-on-paper ul.clean li::before { background: var(--mint); }
+
+  /* FOOTER & GLOBAL NAV */
+  .source-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .theme-paper .source-foot { border-top-color: rgba(10, 17, 14, 0.12); color: var(--dark-muted); }
+  .source-foot a { color: var(--trav); text-decoration: underline; }
+  .theme-paper .source-foot a { color: var(--emerald); }
+
+  #nav-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 44px;
+    background: rgba(4, 8, 6, 0.92);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(216, 204, 178, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    z-index: 100;
+  }
+  #progress {
+    position: fixed;
+    left: 0; bottom: 44px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--emerald), var(--mint), var(--brass-lt));
+    transition: width 0.28s ease;
+    z-index: 101;
+  }
+  .nav-left { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--trav); }
+  .nav-btns { display: flex; align-items: center; gap: 8px; }
+  .nav-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(216, 204, 178, 0.22);
+    color: var(--ivory);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { background: var(--emerald); border-color: var(--mint); }
+  select#slide-jump {
+    background: #0B1410;
+    color: var(--ivory);
+    border: 1px solid rgba(216, 204, 178, 0.25);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-family: var(--sans);
+    cursor: pointer;
+  }
+
+  /* MOBILE / SMALL VIEWPORT RESPONSIVE */
+  @media (max-width: 960px) {
+    .slide { padding: 18px 18px 60px 18px; overflow-y: auto; }
+    .grid-2, .grid-2-ref, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    h1 { font-size: 42px; }
+    h2 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<div id="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide active" data-title="01 · Cover">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/logo-v3-dark.svg" alt="ManageGo" style="height:28px;">
+        <span class="eyebrow">VP Creative Review · Global Award Canon &amp; Concept Pitch</span>
+      </div>
+      <span class="slide-num">01 / 18</span>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; max-width:1160px;">
+      <div class="pill brass" style="width:fit-content;">ManageGo Brand v3 · Zero Celebrities · Zero $2M Super Bowl Budgets</div>
+      <h1 style="margin-bottom:18px;">Keep Your System.<br><em>Break the Category’s Silence.</em></h1>
+      <p class="lead" style="font-size:19px; margin-bottom:32px; max-width:68ch;">
+        First: the <strong>purest creative excellence in the world</strong> across Cannes Titanium, D&amp;AD Black Pencil, Creative B2B, and Property Media Innovation — curated strictly on craft. Then: three unstealable, PR-detonating campaigns built on ManageGo’s verified Brooklyn truth.
+      </p>
+      <div class="grid-3">
+        <div class="card emerald">
+          <span class="eyebrow" style="display:block; margin-bottom:6px;">Act I · Slides 04–09</span>
+          <h3 style="margin-bottom:6px;">Pure Global Excellence</h3>
+          <p class="small">8 verified Cannes Titanium/Grand Prix, D&amp;AD Black Pencil &amp; One Show winners — including 3 property/housing Media Innovations. Every video autoplays live.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="display:block; margin-bottom:6px;">Act II · Slides 02–03 &amp; 10</span>
+          <h3 style="margin-bottom:6px;">The Unowned Wedge</h3>
+          <p class="small">4.8★ Capterra quality trapped behind 0 active Meta ads &amp; $61.76 CPCs — sitting on the only zero-migration overlay in property management.</p>
+        </div>
+        <div class="card brass">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:6px;">Act III · Slides 11–18</span>
+          <h3 style="margin-bottom:6px;">3 Killer Concepts</h3>
+          <p class="small">Three $55K–$110K (EST.) campaigns packed with suspense, deadpan humor, and live NYC media hijacks built for immediate demos &amp; press.</p>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>Prepared for Omri Gitter &amp; ManageGo Leadership · Dec 22, 2026 (Israel Time)</span>
+      <span>Arrows / Space to navigate · All 8 Reference Videos Autoplay (Sound Opt-In)</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE BRUTAL CATEGORY DIAGNOSIS -->
+  <section class="slide" data-title="02 · The Brutal Truth">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Category Diagnosis · Verified Market &amp; Paid Media Audit</span>
+      </div>
+      <span class="slide-num">02 / 18</span>
+    </div>
+    <h2 style="margin-bottom:10px;">4.8★ Product Quality. <em>Zero Paid Visibility.</em></h2>
+    <p class="lead" style="margin-bottom:18px;">ManageGo beats Buildium on Capterra across Ease, Support, and Value — yet runs <strong>zero active Meta ads</strong> while competitors spend into $61.76 CPCs with identical "AI Agent" wallpaper.</p>
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="card emerald">
+        <div class="kpi">4.8★</div>
+        <div class="kpi-lbl">Capterra (26 Reviews)</div>
+        <p class="tiny" style="margin-top:6px;">Beats Buildium (4.5★) on Ease 4.9, Support 4.9, Value 4.8 — but Buildium has <strong>86× more reviews (2,236)</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="kpi brass">0</div>
+        <div class="kpi-lbl">Active US Meta Ads</div>
+        <p class="tiny" style="margin-top:6px;">1 third-party Google ad vs. AppFolio (~2,000 Google / ~250 Meta), Buildium (~500 / ~94), DoorLoop (~300 / ~40).</p>
+      </div>
+      <div class="card">
+        <div class="kpi">$61.76</div>
+        <div class="kpi-lbl">US Head-Term CPC</div>
+        <p class="tiny" style="margin-top:6px;">Semrush US: "property management software" (12.1K/mo). Generic SaaS search ads burn cash on contact.</p>
+      </div>
+      <div class="card brass">
+        <div class="kpi brass">2.1★</div>
+        <div class="kpi-lbl">iOS Tenant App (98)</div>
+        <p class="tiny" style="margin-top:6px;">Honest guardrail: sell strictly B2B to PMs &amp; owners first. Fix resident app UX before tenant-facing ads.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <span class="eyebrow" style="display:block; margin-bottom:8px;">Traffic Reality (SimilarWeb Oct 2026 · Verified)</span>
+        <ul class="clean">
+          <li><strong>289,562 monthly visits (-16.7% MoM)</strong> — but <strong>83.25% is direct</strong> (existing tenants paying rent), only <strong>5.42% organic search</strong>, and <strong>0% paid search</strong>.</li>
+          <li><strong>Zero brand-demand engine:</strong> Prospects who never heard of ManageGo cannot find it until they already know its name.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:8px;">Competitor Sea of Sameness (Verified Dec 2026)</span>
+        <ul class="clean">
+          <li><strong>AppFolio, Buildium &amp; DoorLoop</strong> all force a brutal 3–4 month rip-and-replace migration while chanting identical 2026 AI slogans (<em>"Realm-X"</em>, <em>"Lumina AI"</em>, <em>"Manage Smarter"</em>).</li>
+          <li><strong>Strategic verdict:</strong> Out-spending AppFolio on boring SaaS ads is suicide. Out-creating them on real NYC operator pain is wide open.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>VERIFIED: ManageGo Audit v1 (Dec 4, 2026) · SimilarWeb Oct 2026 · Semrush US (Dec 3–4, 2026) · Capterra · App Store</span>
+      <span>Gaps Not Claimed: Real ARR, Sales Cycle, Card Fee Payer</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: PRODUCT TRUTH & THE 5 NERVES -->
+  <section class="slide theme-paper" data-title="03 · Product Truth & Nerve Map">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3.svg" alt="ManageGo">
+        <span class="eyebrow">Strategic Foundation · ManageGo Verified Truth</span>
+      </div>
+      <span class="slide-num">03 / 18</span>
+    </div>
+    <h2 style="margin-bottom:8px;">The Only Platform That Says: <em>“Keep Your System. Fix the Money.”</em></h2>
+    <p class="lead" style="margin-bottom:16px;">Brooklyn-built since 2008 ($1 / $1.50 / $2 per unit/mo, $200 min). Every major rival demands demolition; ManageGo sits cleanly on top of Yardi, Rent Manager, and Remote Landlord.</p>
+    <div class="grid-2" style="align-items:stretch;">
+      <div class="card dark-on-paper" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="pill" style="color:var(--mint); background:rgba(61,240,168,0.14); border-color:rgba(61,240,168,0.35);">ManageGo’s 4 Unstealable Truths (Verified)</div>
+          <ul class="clean" style="margin-top:6px;">
+            <li><strong>Zero-Migration Overlay:</strong> Integrates directly with <strong>Yardi, Rent Manager &amp; Remote Landlord</strong> in 1–2 weeks — zero accounting rip-out.</li>
+            <li><strong>“Pay by 5pm. Funded by 8am.”</strong> Next-business-day rent funding vs. 5–12 day legacy ACH float.</li>
+            <li><strong>NYC Rules Built In:</strong> DHCR compliance, Housing Court ledger hygiene, and <strong>MoneyGram cash</strong> for unbanked tenants.</li>
+            <li><strong>AI Maintenance + WorkSource:</strong> #1 praised Capterra feature — instant ticket triage &amp; vetted NYC trade dispatch.</li>
+          </ul>
+        </div>
+        <div style="padding-top:12px; border-top:1px solid rgba(216,204,178,0.18); font-family:var(--serif); font-size:22px; color:var(--brass-lt);">
+          “Pillars. A beam. Money on time.” — Brand v3
+        </div>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <span class="eyebrow" style="display:block; margin-bottom:8px;">The 5 Visceral Operator Nerves</span>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="padding:10px 12px; border-radius:9px; background:#F6F4EE; border-left:3px solid var(--emerald);">
+            <strong style="font-size:13.5px; color:var(--ink);">1. 5–12 Day ACH Float Fury</strong>
+            <div class="small">Owners screaming for distributions on the 5th while processors sit on rent float.</div>
+          </div>
+          <div style="padding:10px 12px; border-radius:9px; background:#F6F4EE; border-left:3px solid var(--brass);">
+            <strong style="font-size:13.5px; color:var(--ink);">2. 3–4 Month PMS Migration PTSD</strong>
+            <div class="small">Trapped in 1998 Yardi UX because switching breaks every accounting ledger.</div>
+          </div>
+          <div style="padding:10px 12px; border-radius:9px; background:#F6F4EE; border-left:3px solid var(--emerald);">
+            <strong style="font-size:13.5px; color:var(--ink);">3. 2 AM “Fire, Flood, or Blood” Burnout</strong>
+            <div class="small">No-heat emergencies &amp; burst risers waking principals with zero vendor accountability.</div>
+          </div>
+          <div style="padding:10px 12px; border-radius:9px; background:#F6F4EE; border-left:3px solid var(--brass);">
+            <strong style="font-size:13.5px; color:var(--ink);">4. NYC HPD Class C &amp; Housing Court Terror</strong>
+            <div class="small">24-hour violation clocks &amp; $99K+ DHCR overcharge rulings from sloppy ledgers.</div>
+          </div>
+          <div style="padding:10px 12px; border-radius:9px; background:#F6F4EE; border-left:3px solid var(--emerald);">
+            <strong style="font-size:13.5px; color:var(--ink);">5. Unbanked Cash &amp; Check Reconciliation Hell</strong>
+            <div class="small">Chasing paper checks &amp; money orders across outer-borough rent-stabilized stock.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>VERIFIED: ManageGo Master Plan v3.3 · Exec Summary (Dec 8, 2026) · Brand v3 Addendum · NY Courts (Kings/Bronx 2024–25)</span>
+      <span>ICP: NYC 200+ Unit PMs, Owners &amp; Controllers</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: ACT I-A REF #1 — COINBASE YOUR WAY OUT -->
+  <section class="slide" data-title="04 · Ref 1: Coinbase">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act I-A · Pure Creative Excellence · Craft &amp; Tension</span>
+      </div>
+      <span class="slide-num">04 / 18</span>
+    </div>
+    <div class="meta-plinths">
+      <div class="logo-plinth"><img src="logos/coinbase.svg" alt="Coinbase"></div>
+      <div class="award-plinth"><div class="aw-img-wrap"><img src="logos/dandad.png" alt="D&amp;AD"></div><span>2026 Black Pencil</span></div>
+      <div class="award-plinth"><div class="aw-img-wrap"><img src="logos/cannes_lions.png" alt="Cannes Lions"></div><span>2026 Film Craft Grand Prix · Gold Film</span></div>
+    </div>
+    <h2 style="margin-bottom:14px;">Coinbase — <em>“Your Way Out”</em></h2>
+    <div class="grid-2-ref">
+      <div class="video-shell">
+        <div class="video-stage">
+          <div class="autoplay-badge"><span class="autoplay-dot"></span>Autoplay · Muted</div>
+          <video class="slide-video" muted loop playsinline preload="metadata" poster="posters/01_coinbase_your_way_out.jpg">
+            <source src="videos/01_coinbase_your_way_out.mp4" type="video/mp4">
+          </video>
+          <div class="vid-overlay-controls">
+            <button class="play-btn" type="button" title="Play / Pause">⏸</button>
+            <button class="sound-btn" type="button">🔊 Sound On</button>
+          </div>
+        </div>
+        <div class="video-meta-bar">
+          <span>Isle of Any, NY (2026) · 100% Practical In-Camera · Zero Celebrities</span>
+          <a class="yt-link" href="https://www.youtube.com/watch?v=Jh4PPVFQspA" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card emerald" style="padding:14px 16px;">
+          <span class="eyebrow" style="display:block; margin-bottom:5px;">Why It Is Undeniable Craft</span>
+          <p class="small">Instead of explaining financial rails with talking heads or celebrities, Isle of Any built a practical isometric video-game city <strong>100% in camera</strong> where an ordinary worker breaks out of a rigged financial loop.</p>
+        </div>
+        <div class="card" style="padding:14px 16px;">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:4px;">The 5 Human Engines</span>
+          <div class="engines">
+            <div class="eng"><b>Emotion</b><span>Claustrophobic exhaustion of living inside a financial system built to trap you.</span></div>
+            <div class="eng"><b>Suspense</b><span>Will the character actually shatter the invisible walls of the game?</span></div>
+            <div class="eng"><b>Feeling</b><span>Tactile physical sets and real lighting you feel in your gut.</span></div>
+            <div class="eng"><b>Humor</b><span>Dry visual wit in how robotic everyday financial errands look.</span></div>
+            <div class="eng"><b>Tension</b><span>Rigid institutional choreography colliding with human liberation.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>VERIFIED: <a href="https://www.dandad.org/work/annual-2026/behind-the-work/inside-coinbases-liberating-ad-recreating-video-game-aesthetics-in-real-life" target="_blank">D&amp;AD Annual 2026</a> · <a href="https://www.contagious.com/en/article/cannes-lions-2026-film-craft-winners-10b335c7832b493bbd5431edbb328531" target="_blank">Cannes Lions 2026</a></span>
+      <span>Pure Creative Excellence — Irrespective of Concept Selling</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: ACT I-A REF #2 — AXA THREE WORDS -->
+  <section class="slide" data-title="05 · Ref 2: AXA Three Words">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act I-A · Pure Creative Excellence · Housing &amp; Product-as-Creative</span>
+      </div>
+      <span class="slide-num">05 / 18</span>
+    </div>
+    <div class="meta-plinths">
+      <div class="logo-plinth"><img src="logos/axa.svg" alt="AXA"></div>
+      <div class="award-plinth"><div class="aw-img-wrap"><img src="logos/cannes_lions.png" alt="Cannes Lions"></div><span>2025 Dan Wieden Titanium GP · Direct GP · CBT GP · 2026 Effectiveness GP</span></div>
+    </div>
+    <h2 style="margin-bottom:14px;">AXA — <em>“Three Words”</em></h2>
+    <div class="grid-2-ref">
+      <div class="video-shell">
+        <div class="video-stage">
+          <div class="autoplay-badge"><span class="autoplay-dot"></span>Autoplay · Muted</div>
+          <video class="slide-video" muted loop playsinline preload="metadata" poster="posters/02_axa_three_words.jpg">
+            <source src="videos/02_axa_three_words.mp4" type="video/mp4">
+          </video>
+          <div class="vid-overlay-controls">
+            <button class="play-btn" type="button" title="Play / Pause">⏸</button>
+            <button class="sound-btn" type="button">🔊 Sound On</button>
+          </div>
+        </div>
+        <div class="video-meta-bar">
+          <span>Publicis Conseil, Paris (2025–2026) · 2.5M Home Contracts · Zero Celebrities</span>
+          <a class="yt-link" href="https://www.youtube.com/watch?v=L0cTXQkGAOM" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card emerald" style="padding:14px 16px;">
+          <span class="eyebrow" style="display:block; margin-bottom:5px;">Why It Is Undeniable Craft</span>
+          <p class="small">Four Cannes Grands Prix including Titanium. Because home insurance is mandatory in France, AXA retroactively added <strong>three words</strong> (“and domestic violence”) to <strong>2.5M home policies</strong> — turning dry boilerplate into immediate emergency relocation.</p>
+        </div>
+        <div class="card" style="padding:14px 16px;">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:4px;">The 5 Human Engines</span>
+          <div class="engines">
+            <div class="eng"><b>Emotion</b><span>Life-or-death stakes unlocked inside the driest document on earth.</span></div>
+            <div class="eng"><b>Suspense</b><span>How can a residential insurance clause become an escape route?</span></div>
+            <div class="eng"><b>Feeling</b><span>Zero performative virtue — 100% irreversible product action.</span></div>
+            <div class="eng"><b>Restraint</b><span>Silence and surgical simplicity make three words thunder globally.</span></div>
+            <div class="eng"><b>Tension</b><span>Cold legal bureaucracy transformed into an instant lifeline.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>VERIFIED: <a href="https://www.adweek.com/creativity/axa-and-publicis-conseil-win-prestigious-cannes-titanium-grand-prix/" target="_blank">Adweek (Titanium GP)</a> · <a href="https://financialpromoter.co.uk/news/financial-services-brands-shine-at-cannes-lions-2026" target="_blank">Cannes 2026 Effectiveness GP</a></span>
+      <span>Home &amp; Housing Vertical · 4× Cannes Grand Prix</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: ACT I-A REF #3 — JCDECAUX MEET MARINA PRIETO -->
+  <section class="slide" data-title="06 · Ref 3: JCDecaux">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act I-A · Pure Creative Excellence · Gold Standard of Creative B2B</span>
+      </div>
+      <span class="slide-num">06 / 18</span>
+    </div>
+    <div class="meta-plinths">
+      <div class="logo-plinth"><img src="logos/jcdecaux.png" alt="JCDecaux"></div>
+      <div class="award-plinth"><div class="aw-img-wrap"><img src="logos/cannes_lions.png" alt="Cannes Lions"></div><span>2024 Creative B2B Grand Prix · 6 Cannes Lions Total</span></div>
+    </div>
+    <h2 style="margin-bottom:14px;">JCDecaux — <em>“Meet Marina Prieto”</em></h2>
+    <div class="grid-2-ref">
+      <div class="video-shell">
+        <div class="video-stage">
+          <div class="autoplay-badge"><span class="autoplay-dot"></span>Autoplay · Muted</div>
+          <video class="slide-video" muted loop playsinline preload="metadata" poster="posters/03_jcdecaux_marina_prieto.jpg">
+            <source src="videos/03_jcdecaux_marina_prieto.mp4" type="video/mp4">
+          </video>
+          <div class="vid-overlay-controls">
+            <button class="play-btn" type="button" title="Play / Pause">⏸</button>
+            <button class="sound-btn" type="button">🔊 Sound On</button>
+          </div>
+        </div>
+        <div class="video-meta-bar">
+          <span>DAVID Madrid (2024) · $0 Talent Fee · 300 Unsold Madrid Metro Billboards</span>
+          <a class="yt-link" href="https://www.youtube.com/watch?v=4j2UkSs-cSo" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card emerald" style="padding:14px 16px;">
+          <span class="eyebrow" style="display:block; margin-bottom:5px;">Why It Is Undeniable Craft</span>
+          <p class="small">When skeptical B2B media buyers stopped booking Madrid Metro ads, JCDecaux skipped the sales deck and put an unknown 100-year-old grandma’s 28-follower Instagram on 300 unsold billboards — driving <strong>record B2B bookings</strong>.</p>
+        </div>
+        <div class="card" style="padding:14px 16px;">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:4px;">The 5 Human Engines</span>
+          <div class="engines">
+            <div class="eng"><b>Emotion</b><span>Pure delight watching a 100-year-old grandma conquer a capital city.</span></div>
+            <div class="eng"><b>Suspense</b><span>Weeks of citywide mystery: “Who is Marina Prieto?”</span></div>
+            <div class="eng"><b>Feeling</b><span>Cheeky, undeniable public proof instead of another B2B PDF.</span></div>
+            <div class="eng"><b>Humor</b><span>Tiny blurry family snapshots blown up onto 300 giant lightboxes.</span></div>
+            <div class="eng"><b>Tension</b><span>B2B buyer skepticism dismantled publicly in front of the industry.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>VERIFIED: <a href="https://www.ogilvy.com/rv/ideas/ogilvy-wins-grand-prix-ceraves-michael-cerave-jcdecauxs-meet-marina-prieto" target="_blank">Ogilvy / Cannes B2B GP</a> · <a href="https://www.thedrum.com/awards-case-study/100-year-old-grandmas-instagram-delivered-record-bookings-jcdecaux" target="_blank">The Drum Case Study</a></span>
+      <span>$0 Talent Cost · Unsold Inventory Stunt</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: ACT I-A REFS #4 & #5 — BCP SOS POS & SAMMAKORN -->
+  <section class="slide" data-title="07 · Refs 4 & 5: BCP & Sammakorn">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act I-A · Pure Creative Excellence · Payments Infra &amp; Real-Estate Comedy</span>
+      </div>
+      <span class="slide-num">07 / 18</span>
+    </div>
+    <h2 style="font-size:clamp(34px,3.2vw,46px); margin-bottom:12px;">Zero-Hardware Payments Genius &amp; <em>Lethal Real-Estate Comedy</em></h2>
+    <div class="grid-2" style="align-items:start;">
+      <!-- BCP -->
+      <div class="card" style="padding:14px 16px;">
+        <div class="meta-plinths" style="margin-bottom:8px;">
+          <div class="logo-plinth compact"><img src="logos/bcp.svg" alt="BCP"></div>
+          <div class="award-plinth compact"><div class="aw-img-wrap"><img src="logos/cannes_lions.png" alt="Cannes Lions"></div><span>2026 Creative Data GP · 2× Gold</span></div>
+        </div>
+        <h3 style="margin-bottom:8px;">BCP Bank — <em>“SOS POS”</em></h3>
+        <div class="video-shell" style="margin-bottom:10px;">
+          <div class="video-stage">
+            <div class="autoplay-badge"><span class="autoplay-dot"></span>Autoplay · Muted</div>
+            <video class="slide-video" muted loop playsinline preload="metadata" poster="posters/05_bcp_sos_pos.jpg">
+              <source src="videos/05_bcp_sos_pos.mp4" type="video/mp4">
+            </video>
+            <div class="vid-overlay-controls">
+              <button class="play-btn" type="button">⏸</button>
+              <button class="sound-btn" type="button">🔊 Sound On</button>
+            </div>
+          </div>
+          <div class="video-meta-bar">
+            <span>Circus Grey Lima (2026) · 17,500 Existing Terminals</span>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=zCMPLjjImEc" target="_blank">YouTube ↗</a>
+          </div>
+        </div>
+        <p class="small"><strong>-48% stolen-money reports · $7.8M saved in 4 months · 34M reached.</strong> Plugged an open-source API into existing corner-store POS terminals with zero new hardware.</p>
+      </div>
+      <!-- SAMMAKORN -->
+      <div class="card" style="padding:14px 16px;">
+        <div class="meta-plinths" style="margin-bottom:8px;">
+          <div class="logo-plinth compact"><img src="logos/sammakorn.png" alt="Sammakorn"></div>
+          <div class="award-plinth compact"><div class="aw-img-wrap"><img src="logos/cannes_lions.png" alt="Cannes Lions"></div><span>2024 Gold Film</span></div>
+          <div class="award-plinth compact"><div class="aw-img-wrap"><img src="logos/dandad.png" alt="D&amp;AD"></div><span>Yellow Pencil</span></div>
+        </div>
+        <h3 style="margin-bottom:8px;">Sammakorn — <em>“NOT Sanpakorn”</em></h3>
+        <div class="video-shell" style="margin-bottom:10px;">
+          <div class="video-stage">
+            <div class="autoplay-badge"><span class="autoplay-dot"></span>Autoplay · Muted</div>
+            <video class="slide-video" muted loop playsinline preload="metadata" poster="posters/01_sammakorn.jpg">
+              <source src="videos/01_sammakorn.mp4" type="video/mp4">
+            </video>
+            <div class="vid-overlay-controls">
+              <button class="play-btn" type="button">⏸</button>
+              <button class="sound-btn" type="button">🔊 Sound On</button>
+            </div>
+          </div>
+          <div class="video-meta-bar">
+            <span>Choojai &amp; Friends (2024) · Real Estate · Zero Celebrities</span>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=WNHyu7dZHnY" target="_blank">YouTube ↗</a>
+          </div>
+        </div>
+        <p class="small"><strong>7.6M+ views · +70% brand search lift · +26% new web users.</strong> Turned real-estate confusion with Thailand’s tax department into deadpan comedy gold.</p>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>VERIFIED: <a href="https://www.adobomagazine.com/advertising-awards/cannes-lions-2026-creative-data-circus-grey-lima-grand-prix/" target="_blank">adobo Magazine (Cannes 2026)</a> · <a href="https://campaignbriefasia.com/2024/06/22/leo-burnett-bangkoks-what-the-fast-choojai-and-friends-bangkoks-sammakorn-not-sanpakorn-win-gold-in-the-cannes-film-category/" target="_blank">Campaign Brief Asia (Cannes 2024)</a></span>
+      <span>Zero Celebrities · High-Leverage Craft</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: ACT I-B MEDIA INNOVATION #1 — SUNCORP HAVEN -->
+  <section class="slide" data-title="08 · Media Innovation 1: Suncorp">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act I-B · Property &amp; Housing Media Innovation #1 (Verified)</span>
+      </div>
+      <span class="slide-num">08 / 18</span>
+    </div>
+    <div class="meta-plinths">
+      <div class="logo-plinth"><img src="logos/suncorp.png" alt="Suncorp"></div>
+      <div class="award-plinth mint-style"><div class="aw-img-wrap"><img src="logos/cannes_lions.png" alt="Cannes Lions"></div><span>2026 Dan Wieden Titanium Grand Prix</span></div>
+      <div class="award-plinth mint-style"><div class="aw-img-wrap"><img src="logos/oneshow.png" alt="The One Show"></div><span>2026 Winner</span></div>
+    </div>
+    <h2 style="margin-bottom:14px;">Suncorp — <em>“Haven”</em>: Giving 11M Homes a Voice</h2>
+    <div class="grid-2-ref">
+      <div class="video-shell">
+        <div class="video-stage">
+          <div class="autoplay-badge"><span class="autoplay-dot"></span>Autoplay · Muted</div>
+          <video class="slide-video" muted loop playsinline preload="metadata" poster="posters/04_suncorp_haven.jpg">
+            <source src="videos/04_suncorp_haven.mp4" type="video/mp4">
+          </video>
+          <div class="vid-overlay-controls">
+            <button class="play-btn" type="button">⏸</button>
+            <button class="sound-btn" type="button">🔊 Sound On</button>
+          </div>
+        </div>
+        <div class="video-meta-bar">
+          <span>Leo Australia + OMD Sydney (2026) · Residential Property Data Platform</span>
+          <a class="yt-link" href="https://www.youtube.com/watch?v=NCt-lfGZcis" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card emerald" style="padding:15px 18px;">
+          <span class="eyebrow" style="display:block; margin-bottom:5px;">The Media Innovation Mechanic</span>
+          <p class="small">Modeled live climate &amp; architectural hazard risk for <strong>every single one of Australia’s 11 million homes</strong> — turning address-level property data into personalized OOH, Spotify, YouTube, and interactive resilience tools.</p>
+        </div>
+        <div class="grid-3" style="gap:10px;">
+          <div class="card" style="padding:14px; text-align:center;"><div class="kpi" style="font-size:32px;">#2→#1</div><div class="kpi-lbl">Home Insurance</div></div>
+          <div class="card" style="padding:14px; text-align:center;"><div class="kpi" style="font-size:32px;">11M</div><div class="kpi-lbl">Homes Modeled</div></div>
+          <div class="card" style="padding:14px; text-align:center;"><div class="kpi brass" style="font-size:30px;">Titanium</div><div class="kpi-lbl">Cannes 2026 GP</div></div>
+        </div>
+        <div class="card brass" style="padding:14px 16px;">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:4px;">Why It Won Cannes’ Highest Prize</span>
+          <p class="small">Weaponized real-time, building-specific data to turn a boring utility category into an urgent, unignorable personal alert across every media channel.</p>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>VERIFIED: <a href="https://www.oneclub.org/awards/theoneshow/-award/63842/haven/" target="_blank">The One Club (63842)</a> · <a href="https://www.famouscampaigns.com/2026/06/the-climate-resilience-idea-that-won-cannes-biggest-lion/" target="_blank">Famous Campaigns (2026 Titanium GP)</a></span>
+      <span>Property-Level Real-Time Media Innovation</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: ACT I-B MEDIA INNOVATIONS #2 & #3 — STREETEASY & HEMNET -->
+  <section class="slide" data-title="09 · Media Innovations 2 & 3">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act I-B · Property &amp; Rental Media Innovations #2 &amp; #3 (Verified)</span>
+      </div>
+      <span class="slide-num">09 / 18</span>
+    </div>
+    <h2 style="font-size:clamp(34px,3.2vw,46px); margin-bottom:12px;">Hijacking NYC Commuters &amp; <em>Turning Portal Data Into Physical Media</em></h2>
+    <div class="grid-2" style="align-items:start;">
+      <!-- STREETEASY -->
+      <div class="card" style="padding:14px 16px;">
+        <div class="meta-plinths" style="margin-bottom:8px;">
+          <div class="logo-plinth compact"><img src="logos/streeteasy.png" alt="StreetEasy"></div>
+          <div class="award-plinth compact mint-style"><div class="aw-img-wrap"><img src="logos/oneshow.png" alt="The One Show"></div><span>2025 &amp; 2026 Winner</span></div>
+          <div class="award-plinth compact mint-style"><div class="aw-img-wrap"><img src="logos/dandad.png" alt="D&amp;AD"></div><span>Featured</span></div>
+        </div>
+        <h3 style="margin-bottom:8px;">StreetEasy — <em>“1-833-I-MISS-NYC”</em></h3>
+        <div class="video-shell" style="margin-bottom:10px;">
+          <div class="video-stage">
+            <div class="autoplay-badge"><span class="autoplay-dot"></span>Autoplay · Muted</div>
+            <video class="slide-video" muted loop playsinline preload="metadata" poster="posters/05_streeteasy_media.jpg">
+              <source src="videos/05_streeteasy_media.mp4" type="video/mp4">
+            </video>
+            <div class="vid-overlay-controls">
+              <button class="play-btn" type="button">⏸</button>
+              <button class="sound-btn" type="button">🔊 Sound On</button>
+            </div>
+          </div>
+          <div class="video-meta-bar">
+            <span>Mother NY (2025) · NYC Rental Marketplace</span>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=9phqfmi6q-k" target="_blank">YouTube ↗</a>
+          </div>
+        </div>
+        <p class="small"><strong>8.5M earned impressions · 1,200+ raw voicemails · +14% sentiment.</strong> Hijacked suburban Metro-North commuter lines with a live confession hotline turned into citywide OOH &amp; social ads.</p>
+      </div>
+      <!-- HEMNET -->
+      <div class="card" style="padding:14px 16px;">
+        <div class="meta-plinths" style="margin-bottom:8px;">
+          <div class="logo-plinth compact"><img src="logos/hemnet.png" alt="Hemnet"></div>
+          <div class="award-plinth compact mint-style"><div class="aw-img-wrap"><img src="logos/cannes_lions.png" alt="Cannes Lions"></div><span>Silver (Media: Data)</span></div>
+          <div class="award-plinth compact mint-style"><div class="aw-img-wrap"><img src="logos/oneshow.png" alt="The One Show"></div><span>Winner</span></div>
+        </div>
+        <h3 style="margin-bottom:8px;">Hemnet — <em>“The House of Clicks”</em></h3>
+        <div class="video-shell" style="margin-bottom:10px;">
+          <div class="video-stage">
+            <div class="autoplay-badge"><span class="autoplay-dot"></span>Autoplay · Muted</div>
+            <video class="slide-video" muted loop playsinline preload="metadata" poster="posters/06_hemnet_media.jpg">
+              <source src="videos/06_hemnet_media.mp4" type="video/mp4">
+            </video>
+            <div class="vid-overlay-controls">
+              <button class="play-btn" type="button">⏸</button>
+              <button class="sound-btn" type="button">🔊 Sound On</button>
+            </div>
+          </div>
+          <div class="video-meta-bar">
+            <span>Prime Stockholm · Sweden’s #1 Property Portal</span>
+            <a class="yt-link" href="https://www.youtube.com/watch?v=4VbRCrYv9PY" target="_blank">YouTube ↗</a>
+          </div>
+        </div>
+        <p class="small"><strong>200M+ clicks analyzed · 218M global reach · 460K visits from 187 countries.</strong> Turned proprietary real-estate search data into a physical crowdsourced house &amp; global PR engine.</p>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>VERIFIED: <a href="https://www.oneclub.org/awards/theoneshow/-award/63795/never-become-a-former-new-yorker/" target="_blank">The One Club (StreetEasy 63795)</a> · <a href="https://www.oneclub.org/awards/theoneshow/-award/23298/the-house-of-clicks/" target="_blank">The One Club (Hemnet 23298)</a></span>
+      <span>3 Verified Property/Housing Media Innovations Delivered</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: ACT II — CREATIVE TRANSLATION MATRIX -->
+  <section class="slide theme-paper" data-title="10 · Act II: Translation">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3.svg" alt="ManageGo">
+        <span class="eyebrow">Act II · Applying World-Class Laws to ManageGo’s Truth</span>
+      </div>
+      <span class="slide-num">10 / 18</span>
+    </div>
+    <h2 style="margin-bottom:8px;">What Global Excellence Proves <em>for ManageGo</em></h2>
+    <p class="lead" style="margin-bottom:14px;">We studied the absolute pinnacle of Cannes Titanium, D&amp;AD Black Pencil, B2B, and Property Media Innovation — then translated those exact laws onto ManageGo’s unowned wedges.</p>
+    <div class="card" style="padding:14px 18px;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:23%;">Global Award Canon</th>
+            <th style="width:25%;">Proven Creative Law</th>
+            <th style="width:26%;">ManageGo Verified Truth</th>
+            <th style="width:26%;">Act III Pitch Concept</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Coinbase “Your Way Out”</strong><br><span class="tiny">D&amp;AD Black Pencil · Cannes Craft GP</span></td>
+            <td>Turn trapped financial systems into tactile, visceral tension — zero celebrities.</td>
+            <td><strong>“Pay by 5pm. Funded by 8am.”</strong> vs. legacy processors sitting on 5–12 day ACH float.</td>
+            <td><strong>Concept 1: “The 5-Day Hostage”</strong> — suspense film + Live NYC Rent Float Ticker.</td>
+          </tr>
+          <tr>
+            <td><strong>BCP “SOS POS” + JCDecaux</strong><br><span class="tiny">Cannes Data GP &amp; B2B GP</span></td>
+            <td>Overlay smarter rails on legacy infra + stage public B2B proof instead of PDFs.</td>
+            <td><strong>“Keep your system. Fix the money.”</strong> Works on Yardi, Rent Manager &amp; Remote Landlord.</td>
+            <td><strong>Concept 2: “Don’t Divorce Yardi”</strong> — commuter hotline + Brass Lintel direct mail.</td>
+          </tr>
+          <tr>
+            <td><strong>AXA + Suncorp “Haven”</strong><br><span class="tiny">2× Cannes Dan Wieden Titanium GPs</span></td>
+            <td>Weaponize live building/contract data to solve acute residential crises automatically.</td>
+            <td><strong>AI Maintenance + WorkSource</strong> (#1 Capterra) + NYC DHCR / HPD Class C readiness.</td>
+            <td><strong>Concept 3: “Fire, Flood, or Blood”</strong> — 2:14 AM thriller + NOAA/HPD freeze DOOH.</td>
+          </tr>
+          <tr>
+            <td><strong>StreetEasy + Hemnet + Sammakorn</strong><br><span class="tiny">One Show · Cannes Gold &amp; Silver</span></td>
+            <td>Hijack commuter lines with real voices, turn data into PR, &amp; wield deadpan humor.</td>
+            <td>Brooklyn-built since 2008; NYC 200+ unit PMs commute on LIRR &amp; Metro-North.</td>
+            <td><strong>1-888-NO-MIGRATE Hotline</strong> + <strong>NYC Rent &amp; Repair Reality Index</strong> PR engine.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="source-foot">
+      <span>Every concept obeys Brand v3 (“Pillars. A beam. Money on time.”), zero celebrities, and $55K–$110K realistic budgets (ESTIMATE).</span>
+      <span>Act III: The 3 Killer Concepts →</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: CONCEPT 1A -->
+  <section class="slide" data-title="11 · Concept 1: The 5-Day Hostage">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act III · Concept 01 · Storyboard &amp; Emotional Architecture</span>
+      </div>
+      <span class="slide-num">11 / 18</span>
+    </div>
+    <div class="pill brass" style="width:fit-content;">Concept 1 · Nerve: 5–12 Day ACH Float Fury · Truth: “Pay by 5pm. Funded by 8am.”</div>
+    <h2 style="margin-bottom:14px;">“The 5-Day Hostage”</h2>
+    <div class="grid-2-ref">
+      <div class="card">
+        <span class="eyebrow" style="display:block; margin-bottom:6px;">60-Second Dark-Comedic Suspense Film (Zero Celebrities)</span>
+        <div class="beats">
+          <div class="beat"><div class="beat-time">0:00–0:10</div><div class="beat-txt"><strong>COLD OPEN:</strong> Brooklyn PM office, 6th of the month. A building owner slams a laptop shut: <em>“Tenants paid on the 1st. Where is my $180,000?”</em></div></div>
+          <div class="beat"><div class="beat-time">0:10–0:28</div><div class="beat-txt"><strong>THE CUT:</strong> Smash-cut to a velvet intermediary-bank VIP lounge. A neatly bound stack of rent cash sits in a leather armchair sipping espresso while a banker whispers: <em>“Three more days of float, sweetheart.”</em></div></div>
+          <div class="beat"><div class="beat-time">0:28–0:44</div><div class="beat-txt"><strong>ESCALATION:</strong> Back in Brooklyn — contractor unpaid, mortgage draft pending, PM sweating through a Yardi spreadsheet. Cut back: the rent stack gets a hot-towel shave.</div></div>
+          <div class="beat"><div class="beat-time">0:44–0:54</div><div class="beat-txt"><strong>THE TURN:</strong> PM switches payments to ManageGo (keeps Yardi untouched). Alarm blares in the VIP lounge. The rent stack vanishes in a snap.</div></div>
+          <div class="beat"><div class="beat-time">0:54–1:00</div><div class="beat-txt"><strong>LOCKUP:</strong> Clock flips <strong>5:00 PM → 8:00 AM</strong>. Green ledger clears. Super: <em>“Pay by 5pm. Funded by 8am. Stop letting banks vacation on your rent.”</em></div></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card emerald">
+          <span class="eyebrow" style="display:block; margin-bottom:4px;">Why It Hits Like a Brick</span>
+          <p class="small">Every controller &amp; landlord knows legacy ACH processors make millions sitting on their rent float — nobody in property tech has the guts to call it a hostage crisis out loud.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:4px;">The 5 Human Engines</span>
+          <div class="engines">
+            <div class="eng"><b>Emotion</b><span>Righteous rage at being treated like an interest-free loan.</span></div>
+            <div class="eng"><b>Suspense</b><span>Will the $180K clear before the building mortgage bounces?</span></div>
+            <div class="eng"><b>Feeling</b><span>Cathartic relief when 8:00 AM hits and the money lands.</span></div>
+            <div class="eng"><b>Humor</b><span>Absurd deadpan luxury lounge for “pending ACH funds.”</span></div>
+            <div class="eng"><b>Tension</b><span>Real Brooklyn cashflow stress vs. smug bank float.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>Verified ManageGo Claim: Next-business-day funding (“Pay by 5pm. Funded by 8am.”)</span>
+      <span>Concept 1 Media &amp; Budget Next →</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: CONCEPT 1B -->
+  <section class="slide" data-title="12 · Concept 1: Media & Budget">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act III · Concept 01 · Media Innovation, Paid Hooks &amp; Budget</span>
+      </div>
+      <span class="slide-num">12 / 18</span>
+    </div>
+    <h2 style="margin-bottom:14px;">Media Detonator: <em>The Live NYC Rent Float Ticker</em></h2>
+    <div class="grid-2">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card emerald">
+          <span class="eyebrow" style="display:block; margin-bottom:6px;">Rent-Week Physical Hijack (1st–7th of Month)</span>
+          <p class="body-txt">A matte-black Brand v3 LED truck parked outside Midtown/Brooklyn PM hubs, REBNY &amp; IREM meetups during rent week, ticking up estimated NYC rent trapped in 5-day ACH float in real time — with a giant QR to the <strong>ManageGo Float Calculator</strong> (enter units → see exact cash held hostage).</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:8px;">3-Second Paid Social Hooks (Meta / YouTube / LinkedIn)</span>
+          <ul class="clean">
+            <li><strong>Hook A:</strong> “Your tenants paid on the 1st. Here’s what your processor is doing with your $180K on the 4th.”</li>
+            <li><strong>Hook B:</strong> “5pm → 8am. Why does your current software need 5 business days to move a number?”</li>
+            <li><strong>Hook C:</strong> “Keep Yardi. Fire the 5-day float.”</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card brass">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:4px;">Realistic Production Budget (ESTIMATE)</span>
+          <div class="kpi brass" style="margin:6px 0;">$75K – $110K</div>
+          <ul class="clean">
+            <li><strong>$45K–$65K:</strong> 2-day Brooklyn + lounge shoot, non-celebrity cast, 60s + 3×15s + 3×6s cuts.</li>
+            <li><strong>$15K–$22K:</strong> 7-day NYC Rent Float LED truck + live Float Calculator landing page.</li>
+            <li><strong>$15K–$23K:</strong> Rent-week NYC geo-fenced LinkedIn / Meta / YouTube retargeting flight.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="display:block; margin-bottom:6px;">PR &amp; Conversion Engine</span>
+          <p class="small">Pitch <em>The Real Deal</em>, <em>Commercial Observer</em>, and <em>Crain’s NY</em> with the live Float Index. Every calculator submission feeds ManageGo sales with exact unit count &amp; PMS stack.</p>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>All production budgets &amp; media flights labeled ESTIMATE · Zero celebrity fees</span>
+      <span>Concept 2 (VP #1 Pick) Next →</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: CONCEPT 2A -->
+  <section class="slide" data-title="13 · Concept 2: Don't Divorce Yardi">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act III · Concept 02 · VP Creative #1 Recommendation</span>
+      </div>
+      <span class="slide-num">13 / 18</span>
+    </div>
+    <div class="pill" style="width:fit-content;">VP #1 Greenlight Pick · Unstealable Zero-Migration Wedge</div>
+    <h2 style="margin-bottom:14px;">“Don’t Divorce Yardi. <em>Stop Letting It Touch Your Money.”</em></h2>
+    <div class="grid-2-ref">
+      <div class="card">
+        <span class="eyebrow" style="display:block; margin-bottom:6px;">6-Part Anonymous Voicemail Documentary Series (Zero Celebrities)</span>
+        <div class="beats">
+          <div class="beat"><div class="beat-time">0:00–0:10</div><div class="beat-txt"><strong>COLD OPEN:</strong> Static shot of a glowing 1998-style green accounting terminal in a quiet Brooklyn office. Real anonymous voicemail plays: <em>“I spent $90,000 and 4 months migrating software. My controller quit.”</em></div></div>
+          <div class="beat"><div class="beat-time">0:10–0:26</div><div class="beat-txt"><strong>CONFESSIONS:</strong> Rapid-cut empty conference rooms, coffee-stained ledgers, blinking cursors — real PM voices confessing why they stay trapped in legacy PMS software.</div></div>
+          <div class="beat"><div class="beat-time">0:26–0:42</div><div class="beat-txt"><strong>THE REVEAL:</strong> Architectural close-up: a solid-brass <strong>ManageGo lintel beam</strong> lowers cleanly onto three carved stone pillars labeled <em>Yardi</em>, <em>Rent Manager</em>, and <em>Remote Landlord</em> — zero demolition.</div></div>
+          <div class="beat"><div class="beat-time">0:42–0:54</div><div class="beat-txt"><strong>THE PROOF:</strong> Rent clears overnight. MoneyGram cash posts automatically. Accounting ledger stays untouched.</div></div>
+          <div class="beat"><div class="beat-time">0:54–1:00</div><div class="beat-txt"><strong>LOCKUP:</strong> <em>“Keep your system. Fix the money. Go live in 1–2 weeks.”</em> + hotline <strong>1-888-NO-MIGRATE</strong>.</div></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card emerald">
+          <span class="eyebrow" style="display:block; margin-bottom:4px;">Why Competitors Cannot Copy This</span>
+          <p class="small"><strong>AppFolio, Buildium, and DoorLoop cannot run this ad</strong> — their entire business model requires ripping out Yardi. ManageGo owns this territory 100% uncontested.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:4px;">The 5 Human Engines</span>
+          <div class="engines">
+            <div class="eng"><b>Emotion</b><span>Deep empathy for controllers scarred by botched migrations.</span></div>
+            <div class="eng"><b>Suspense</b><span>Real, unfiltered anonymous voices confessing taboo industry pain.</span></div>
+            <div class="eng"><b>Feeling</b><span>Grown-up architectural calm — zero hype, pure relief.</span></div>
+            <div class="eng"><b>Humor</b><span>Deadpan couples-therapy framing for toxic software marriages.</span></div>
+            <div class="eng"><b>Tension</b><span>Fear of 4-month chaos vs. 1–2 week zero-migration upgrade.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>Verified ManageGo Truth: Direct overlay on Yardi, Rent Manager &amp; Remote Landlord (Master Plan v3.3)</span>
+      <span>Concept 2 Media &amp; Budget Next →</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: CONCEPT 2B -->
+  <section class="slide" data-title="14 · Concept 2: Media & Budget">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act III · Concept 02 · Media Innovation, Direct Mail &amp; Budget</span>
+      </div>
+      <span class="slide-num">14 / 18</span>
+    </div>
+    <h2 style="margin-bottom:14px;">Media Detonator: <em>1-888-NO-MIGRATE + Brass Lintel ABM</em></h2>
+    <div class="grid-2">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card emerald">
+          <span class="eyebrow" style="display:block; margin-bottom:6px;">NYC Commuter Hotline (StreetEasy / JCDecaux Proof Mechanic)</span>
+          <p class="body-txt">Run high-contrast LIRR &amp; Metro-North commuter placements: <em>“Trapped in a bad software marriage? Vent anonymously: <strong>1-888-NO-MIGRATE</strong>.”</em> Every week, turn the sharpest real voicemails into 15-second paid social &amp; YouTube ads.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:6px;">500 Machined Brass Lintel Direct-Mail Kits</span>
+          <p class="body-txt">Mail 500 NYC 200+ unit principals a heavy, machined <strong>solid-brass ManageGo lintel paperweight</strong> resting on a mock 1998 Yardi green-bar ledger sheet. Note: <em>“Don’t tear down your building. Just put a better beam on top.”</em></p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card brass">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:4px;">Realistic Production Budget (ESTIMATE)</span>
+          <div class="kpi brass" style="margin:6px 0;">$55K – $85K</div>
+          <ul class="clean">
+            <li><strong>$22K–$35K:</strong> 6-part voicemail documentary shoot + brass macro hero visual + 18 paid cuts.</li>
+            <li><strong>$15K–$22K:</strong> 500 machined Brass Lintel ABM kits + custom ledger packaging.</li>
+            <li><strong>$18K–$28K:</strong> 1-888-NO-MIGRATE hotline + LIRR/Metro-North commuter &amp; LinkedIn ABM flight.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="display:block; margin-bottom:6px;">Why This Wins Day One</span>
+          <p class="small">Lowest budget, fastest launch (30 days), zero dependency on weather or the 2.1★ tenant app, and directly converts high-ACV 200+ unit Yardi/Rent Manager operators.</p>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>All production budgets &amp; media flights labeled ESTIMATE · Zero celebrity fees</span>
+      <span>Concept 3 Next →</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 15: CONCEPT 3A -->
+  <section class="slide" data-title="15 · Concept 3: Fire, Flood, or Blood">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act III · Concept 03 · Winter Hero Film &amp; Storyboard</span>
+      </div>
+      <span class="slide-num">15 / 18</span>
+    </div>
+    <div class="pill brass" style="width:fit-content;">Concept 3 · Nerve: 2 AM Burnout &amp; HPD Class C Fear · Truth: AI Maintenance + WorkSource</div>
+    <h2 style="margin-bottom:14px;">“Fire, Flood, or Blood”</h2>
+    <div class="grid-2-ref">
+      <div class="card">
+        <span class="eyebrow" style="display:block; margin-bottom:6px;">60-Second Midnight Thriller-to-Relief Film (Zero Celebrities)</span>
+        <div class="beats">
+          <div class="beat"><div class="beat-time">0:00–0:14</div><div class="beat-txt"><strong>2:14 AM, BROOKLYN:</strong> A24-style thriller tension. Boiler riser bursts in a pre-war basement. Steam hisses. Tenant texts a panicked photo. Red HPD Class C <strong>24-hour violation clock</strong> ticks on screen.</div></div>
+          <div class="beat"><div class="beat-time">0:14–0:30</div><div class="beat-txt"><strong>CORTISOL MONTAGE:</strong> Voices of nightmare pasts: <em>“No heat in 4B!”</em> <em>“Housing Court at 9 AM!”</em> <em>“Plumber went to voicemail!”</em> Camera tracks slowly toward the sleeping property manager’s nightstand phone.</div></div>
+          <div class="beat"><div class="beat-time">0:30–0:44</div><div class="beat-txt"><strong>THE TWIST:</strong> The nightstand phone <strong>never even lights up</strong>. Cut to ManageGo silently triaging the photo, dispatching a vetted WorkSource master plumber, and logging timestamped HPD compliance proof.</div></div>
+          <div class="beat"><div class="beat-time">0:44–0:54</div><div class="beat-txt"><strong>7:05 AM:</strong> PM wakes rested, checks coffee and one emerald summary card: <em>“Boiler riser fixed · WorkSource invoice approved · HPD log filed.”</em></div></div>
+          <div class="beat"><div class="beat-time">0:54–1:00</div><div class="beat-txt"><strong>LOCKUP:</strong> <em>“Sleep through the 2 AM panic. ManageGo AI Maintenance + WorkSource.”</em></div></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card emerald">
+          <span class="eyebrow" style="display:block; margin-bottom:4px;">Grounded in Verified Product Strength</span>
+          <p class="small">Maintenance &amp; WorkSource are ManageGo’s <strong>#1 praised Capterra feature</strong>. Pairing it with real NYC HPD Class C 24-hour winter urgency turns an operations feature into visceral cinema.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:4px;">The 5 Human Engines</span>
+          <div class="engines">
+            <div class="eng"><b>Emotion</b><span>The bone-deep exhaustion of never being off the clock.</span></div>
+            <div class="eng"><b>Suspense</b><span>2:14 AM ticking clock — will the boiler disaster wreck morning court?</span></div>
+            <div class="eng"><b>Feeling</b><span>Unbelievable 7 AM quiet when the phone never buzzed once.</span></div>
+            <div class="eng"><b>Humor</b><span>Veteran PM dark gallows rule: “Don’t call unless it’s fire, flood, or blood.”</span></div>
+            <div class="eng"><b>Tension</b><span>Sub-zero Brooklyn pipes vs. silent automated WorkSource dispatch.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>Verified ManageGo Strength: AI Maintenance + WorkSource (#1 Capterra feature) · NYC HPD Class C 24-hr rule</span>
+      <span>Concept 3 Media &amp; Budget Next →</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: CONCEPT 3B -->
+  <section class="slide" data-title="16 · Concept 3: Media & Budget">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Act III · Concept 03 · Weather-Triggered DOOH &amp; PR Engine</span>
+      </div>
+      <span class="slide-num">16 / 18</span>
+    </div>
+    <h2 style="margin-bottom:14px;">Media Detonator: <em>Freeze-Activated NYC DOOH</em></h2>
+    <div class="grid-2">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card emerald">
+          <span class="eyebrow" style="display:block; margin-bottom:6px;">Suncorp-Inspired Live Building-Data Trigger</span>
+          <p class="body-txt">Connect NYC programmatic DOOH &amp; paid social directly to <strong>NOAA temperature feeds (&lt;32°F)</strong> + public <strong>NYC Open Data HPD heat complaints</strong>. Within 15 minutes of a borough freeze spike, hyper-local Bronx, Brooklyn, Queens &amp; Manhattan ads fire automatically: <em>“142 HPD heat tickets in Brooklyn since midnight. Did your PM sleep?”</em></p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:6px;">Hemnet-Inspired PR Asset: NYC Rent &amp; Repair Reality Index</span>
+          <p class="body-txt">Publish an annual data report using anonymized ManageGo + public NYC HPD data ranking the fastest-resolving boroughs &amp; costliest winter repairs — engineered for <em>The Real Deal</em>, <em>Gothamist</em>, and <em>Crain’s NY</em>.</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card brass">
+          <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:4px;">Realistic Production Budget (ESTIMATE)</span>
+          <div class="kpi brass" style="margin:6px 0;">$70K – $105K</div>
+          <ul class="clean">
+            <li><strong>$40K–$60K:</strong> 2-night Brooklyn basement/bedroom thriller shoot + borough-localized social cuts.</li>
+            <li><strong>$15K–$25K:</strong> NOAA/HPD API-triggered winter DOOH &amp; geo-fenced NYC paid flight.</li>
+            <li><strong>$15K–$20K:</strong> NYC Rent &amp; Repair Reality Index data design &amp; trade PR push.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="display:block; margin-bottom:6px;">Mandatory Pre-Flight Guardrail</span>
+          <p class="small">Hold Concept 3 for the <strong>winter freeze flight AFTER fixing the 2.1★ iOS Tenant App</strong> — because maintenance creative invites residents and PMs alike to check the App Store immediately.</p>
+        </div>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>All production budgets &amp; media flights labeled ESTIMATE · Zero celebrity fees</span>
+      <span>Head-to-Head Scorecard Next →</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 17: SCORECARD & VP RECOMMENDATION -->
+  <section class="slide theme-paper" data-title="17 · Scorecard & VP Call">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3.svg" alt="ManageGo">
+        <span class="eyebrow">Executive Decision · Head-to-Head Scorecard</span>
+      </div>
+      <span class="slide-num">17 / 18</span>
+    </div>
+    <h2 style="margin-bottom:12px;">Blunt VP Call: <em>Greenlight Concept 2 First, Stack Concept 1 Second.</em></h2>
+    <div class="card" style="padding:12px 16px; margin-bottom:16px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>PR Buzz</th>
+            <th>Demo Conv.</th>
+            <th>Budget Eff.</th>
+            <th>Speed</th>
+            <th>Disruption</th>
+            <th>Est. Budget</th>
+            <th>VP Sequencing Call</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="winner-row">
+            <td><strong>#2 “Don’t Divorce Yardi”</strong></td>
+            <td>9.5 / 10</td>
+            <td>9.5 / 10</td>
+            <td>9.5 / 10</td>
+            <td>9.0 / 10</td>
+            <td>10 / 10</td>
+            <td>$55K–$85K</td>
+            <td><strong>LAUNCH FIRST (Days 1–30).</strong> Unstealable wedge.</td>
+          </tr>
+          <tr>
+            <td><strong>#1 “The 5-Day Hostage”</strong></td>
+            <td>9.5 / 10</td>
+            <td>9.0 / 10</td>
+            <td>8.0 / 10</td>
+            <td>8.0 / 10</td>
+            <td>9.0 / 10</td>
+            <td>$75K–$110K</td>
+            <td><strong>LAUNCH SECOND (Rent Week, Month 2).</strong> Kills float.</td>
+          </tr>
+          <tr>
+            <td><strong>#3 “Fire, Flood, or Blood”</strong></td>
+            <td>8.5 / 10</td>
+            <td>8.0 / 10</td>
+            <td>7.5 / 10</td>
+            <td>7.5 / 10</td>
+            <td>8.5 / 10</td>
+            <td>$70K–$105K</td>
+            <td><strong>WINTER FLIGHT</strong> (After 2.1★ Tenant App fix).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-2">
+      <div class="card dark-on-paper">
+        <div class="pill" style="color:var(--mint); background:rgba(61,240,168,0.14); border-color:rgba(61,240,168,0.38);">Why Concept 2 Wins Day One</div>
+        <ul class="clean">
+          <li><strong>Zero competitor can copy it:</strong> AppFolio, Buildium &amp; DoorLoop all force rip-and-replace migration.</li>
+          <li><strong>Matches Master Plan’s #1 lane:</strong> <em>“Keep your system. Fix the money.”</em> aimed at NYC 200+ unit Yardi/Rent Manager principals.</li>
+          <li><strong>Lowest cost, fastest self-feeding engine:</strong> 1-888-NO-MIGRATE + 500 Brass Lintel kits generate immediate demos &amp; press.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(181,62,62,0.32); background:#FFF9F8;">
+        <div class="pill" style="color:#9E2A2B; background:rgba(158,42,43,0.10); border-color:rgba(158,42,43,0.30);">Mandatory Pre-Flight Guardrails</div>
+        <ul class="clean">
+          <li><strong>Fix the 2.1★ iOS Tenant App in parallel</strong> — zero resident-facing ads until App Store clears 4.0★.</li>
+          <li><strong>Unify homepage numbers &amp; claims</strong> (500K units vs 9K/14K properties) and confirm card/ACH fee payer before launch.</li>
+          <li><strong>Run a Capterra review sprint</strong> (26 → 100+ verified reviews) so buyers who Google ManageGo see undeniable proof.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="source-foot">
+      <span>Scores &amp; budgets are VP Creative strategic ESTIMATE grounded in verified Master Plan v3.3 &amp; Audit v1 data</span>
+      <span>30-Day Execution Sprint Next →</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 18: 30-DAY EXECUTION SPRINT -->
+  <section class="slide" data-title="18 · 30-Day Sprint & Gate">
+    <div class="top-bar">
+      <div class="brand-lockup">
+        <img src="brand/mark-v3-dark.svg" alt="ManageGo">
+        <span class="eyebrow">Execution Plan · 30-Day Launch &amp; Decision Gate</span>
+      </div>
+      <span class="slide-num">18 / 18</span>
+    </div>
+    <h2 style="margin-bottom:14px;">From Approved Concept to <em>Live NYC Buzz in 30 Days</em></h2>
+    <div class="grid-3" style="margin-bottom:18px;">
+      <div class="card">
+        <span class="eyebrow" style="display:block; margin-bottom:6px;">Week 1 · Days 1–7</span>
+        <h3 style="margin-bottom:8px;">Lock Script &amp; Hotline</h3>
+        <ul class="clean">
+          <li>Lock final script, casting &amp; Brooklyn office locations for Concept 2.</li>
+          <li>Provision <strong>1-888-NO-MIGRATE</strong> + order 500 machined Brass Lintel kits.</li>
+          <li>Unify homepage stats &amp; launch 26 → 100+ Capterra review sprint.</li>
+        </ul>
+      </div>
+      <div class="card emerald">
+        <span class="eyebrow" style="display:block; margin-bottom:6px;">Weeks 2–3 · Days 8–21</span>
+        <h3 style="margin-bottom:8px;">Shoot &amp; Assemble</h3>
+        <ul class="clean">
+          <li>2-day lean Brooklyn production (6 voicemail films + macro Brass Lintel hero).</li>
+          <li>Cut 18 paid-social hooks (Meta, YouTube, LinkedIn) + Yardi landing page.</li>
+          <li>Pack &amp; ship 500 Brass Lintel boxes to NYC 200+ unit principals &amp; controllers.</li>
+        </ul>
+      </div>
+      <div class="card brass">
+        <span class="eyebrow" style="color:var(--brass-lt); display:block; margin-bottom:6px;">Week 4 · Days 22–30</span>
+        <h3 style="margin-bottom:8px;">Detonate &amp; Scale</h3>
+        <ul class="clean">
+          <li>Launch LIRR/Metro-North commuter flight + NYC LinkedIn/Meta ABM blitz.</li>
+          <li>Seed best anonymous voicemails weekly to <em>The Real Deal</em> &amp; paid social.</li>
+          <li>Prep Month 2 Rent-Week launch of <strong>Concept 1 (“The 5-Day Hostage”)</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card emerald" style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 24px;">
+      <div>
+        <span class="eyebrow" style="display:block; margin-bottom:4px;">Decision Gate for Omri &amp; ManageGo Leadership</span>
+        <div style="font-family:var(--serif); font-size:28px; color:var(--ivory);">1. Greenlight Concept #2 for full script &amp; shot list? &nbsp;&nbsp; 2. Share this live link ahead of the Ohad call?</div>
+      </div>
+      <img src="brand/logo-v3-dark.svg" alt="ManageGo" style="height:30px; flex-shrink:0;">
+    </div>
+    <div class="source-foot">
+      <span>Zero live spend until explicit approval · Verified local + GitHub Pages edition</span>
+      <span>ManageGo VP Creative · End of Deck</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- PROGRESS BAR & NAV -->
+<div id="progress"></div>
+<div id="nav-bar">
+  <div class="nav-left">
+    <strong style="color:var(--mint); letter-spacing:0.08em;">MANAGEGO</strong>
+    <select id="slide-jump" aria-label="Jump to slide"></select>
+  </div>
+  <div class="nav-btns">
+    <button class="nav-btn" id="prev-btn" type="button">← Prev</button>
+    <button class="nav-btn" id="next-btn" type="button">Next →</button>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progress = document.getElementById('progress');
+  const jump = document.getElementById('slide-jump');
+  let cur = 0;
+
+  // Populate slide jumper
+  slides.forEach((s, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = s.dataset.title || `Slide ${i + 1}`;
+    jump.appendChild(opt);
+  });
+
+  // Wire sound opt-in and play/pause buttons for every video
+  document.querySelectorAll('.video-stage').forEach(stage => {
+    const video = stage.querySelector('video');
+    const soundBtn = stage.querySelector('.sound-btn');
+    const playBtn = stage.querySelector('.play-btn');
+    const badge = stage.querySelector('.autoplay-badge');
+
+    if (soundBtn && video) {
+      soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Mute all other videos first
+        document.querySelectorAll('video.slide-video').forEach(other => {
+          if (other !== video) {
+            other.muted = true;
+            const ob = other.closest('.video-stage')?.querySelector('.sound-btn');
+            if (ob) { ob.textContent = '🔊 Sound On'; ob.classList.remove('unmuted'); }
+          }
+        });
+        video.muted = !video.muted;
+        if (video.paused) video.play().catch(() => {});
+        if (!video.muted) {
+          soundBtn.textContent = '🔇 Mute';
+          soundBtn.classList.add('unmuted');
+          if (badge) badge.innerHTML = '<span class="autoplay-dot"></span>Playing · Sound On';
+        } else {
+          soundBtn.textContent = '🔊 Sound On';
+          soundBtn.classList.remove('unmuted');
+          if (badge) badge.innerHTML = '<span class="autoplay-dot"></span>Autoplay · Muted';
+        }
+      });
+    }
+
+    if (playBtn && video) {
+      playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (video.paused) {
+          video.play().catch(() => {});
+          playBtn.textContent = '⏸';
+        } else {
+          video.pause();
+          playBtn.textContent = '▶';
+        }
+      });
+    }
+  });
+
+  function syncVideos(activeIdx) {
+    slides.forEach((s, idx) => {
+      s.querySelectorAll('video.slide-video').forEach(v => {
+        const stage = v.closest('.video-stage');
+        const soundBtn = stage?.querySelector('.sound-btn');
+        const playBtn = stage?.querySelector('.play-btn');
+        const badge = stage?.querySelector('.autoplay-badge');
+        if (idx === activeIdx) {
+          v.muted = true;
+          if (soundBtn) { soundBtn.textContent = '🔊 Sound On'; soundBtn.classList.remove('unmuted'); }
+          if (badge) badge.innerHTML = '<span class="autoplay-dot"></span>Autoplay · Muted';
+          const p = v.play();
+          if (p && p.then) {
+            p.then(() => { if (playBtn) playBtn.textContent = '⏸'; }).catch(() => { if (playBtn) playBtn.textContent = '▶'; });
+          }
+        } else {
+          v.pause();
+          try { v.currentTime = 0; } catch (_) {}
+          v.muted = true;
+          if (soundBtn) { soundBtn.textContent = '🔊 Sound On'; soundBtn.classList.remove('unmuted'); }
+          if (playBtn) playBtn.textContent = '▶';
+        }
+      });
+    });
+  }
+
+  function go(idx) {
+    cur = Math.max(0, Math.min(slides.length - 1, idx));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    progress.style.width = (((cur + 1) / slides.length) * 100) + '%';
+    jump.value = cur;
+    if (history.replaceState) history.replaceState(null, '', '#slide-' + (cur + 1));
+    syncVideos(cur);
+  }
+
+  document.getElementById('prev-btn').addEventListener('click', () => go(cur - 1));
+  document.getElementById('next-btn').addEventListener('click', () => go(cur + 1));
+  jump.addEventListener('change', (e) => go(parseInt(e.target.value, 10)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Home') { e.preventDefault(); go(0); }
+    if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+
+  // Touch swipe for mobile Chrome
+  let touchX = null;
+  document.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 55) go(dx < 0 ? cur + 1 : cur - 1);
+    touchX = null;
+  }, { passive: true });
+
+  // Respect hash deep link (#slide-4)
+  const m = location.hash.match(/slide-(\d+)/);
+  go(m ? parseInt(m[1], 10) - 1 : 0);
+</script>
+</body>
+</html>
