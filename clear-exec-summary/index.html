@@ -278,16 +278,207 @@ header .toc+.glance{margin-top:20px}
  .proof,.toc{grid-template-columns:1fr 1fr}
 }
 
+/* ---------- mockup kit: studio sets, browser chrome, phone, book, poster ---------- */
+.set{position:relative;border-radius:28px;border:1px solid var(--line);overflow:hidden;margin:28px 0 0;
+ padding:clamp(40px,6vw,92px) clamp(18px,5vw,76px) clamp(64px,8vw,120px);
+ background:radial-gradient(62% 48% at 50% 0%,rgba(61,99,255,.36),transparent 70%),radial-gradient(70% 28% at 50% 100%,rgba(169,194,255,.14),transparent 72%),linear-gradient(180deg,#080B16 0%,#05060A 58%,#0A0E1C 100%)}
+.set::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 80%);border-top:1px solid rgba(255,255,255,.07);pointer-events:none}
+.set>*{position:relative}
+.set.em{background:radial-gradient(62% 48% at 50% 0%,rgba(11,107,79,.62),transparent 70%),radial-gradient(70% 28% at 50% 100%,rgba(61,240,168,.12),transparent 72%),linear-gradient(180deg,#07100C 0%,#050A08 58%,#0A1510 100%);border-color:rgba(255,255,255,.13)}
+.set.sig{background:radial-gradient(62% 48% at 50% 0%,rgba(255,74,31,.36),transparent 70%),radial-gradient(70% 28% at 50% 100%,rgba(255,245,238,.10),transparent 72%),linear-gradient(180deg,#120D0B 0%,#0B0908 58%,#17100D 100%);border-color:rgba(255,255,255,.13)}
+.nums{font-weight:700;font-size:clamp(19px,1.9vw,24px);color:#fff;margin:22px 0 0;letter-spacing:-.01em}
+.cap{color:var(--mut);font-size:17px;margin-top:6px;max-width:900px}
+
+.br{display:block;margin:0;border-radius:14px;background:#12151F;border:1px solid rgba(255,255,255,.17);overflow:hidden;text-decoration:none;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 70px 90px -44px rgba(0,0,0,.96),0 26px 40px -24px rgba(0,0,0,.85),0 0 130px -34px var(--glow,rgba(61,99,255,.6))}
+.br-top{display:flex;align-items:center;gap:8px;padding:11px 14px;background:linear-gradient(#1E2231,#141824);border-bottom:1px solid rgba(255,255,255,.08)}
+.br-top i{flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:#3C4259}
+.br-top span{flex:0 1 420px;margin-left:10px;background:#0A0D16;border-radius:8px;padding:5px 14px;font:500 15px/1.3 Geist,system-ui,sans-serif;color:#97A1B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br img{display:block;width:100%;height:auto}
+.br.mini .br-top{padding:8px 10px}.br.mini .br-top i{flex-basis:8px;width:8px;height:8px}
+.set .br,.set .ph{-webkit-box-reflect:below 3px linear-gradient(transparent 76%,rgba(255,255,255,.13))}
+
+.ph{--pw:250px;display:block;margin:0;position:relative;width:var(--pw);height:calc(var(--pw)*2.12);border-radius:calc(var(--pw)*.165);padding:calc(var(--pw)*.034);flex:none;
+ background:linear-gradient(145deg,#6A6F7C 0%,#191A20 20%,#34363F 50%,#0B0C10 80%,#555963 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 0 3px #07080B,0 70px 90px -40px rgba(0,0,0,.96),0 30px 40px -26px rgba(0,0,0,.9),0 0 90px -30px var(--glow,rgba(61,99,255,.55))}
+.ph::before{content:"";position:absolute;right:-3px;top:27%;width:3px;height:13%;border-radius:0 2px 2px 0;background:linear-gradient(#6A6F7C,#1B1C22)}
+.ph::after{content:"";position:absolute;left:-3px;top:21%;width:3px;height:7%;border-radius:2px 0 0 2px;background:linear-gradient(#6A6F7C,#1B1C22);box-shadow:0 calc(var(--pw)*.2) 0 #3a3d46}
+.ph-s{position:relative;width:100%;height:100%;border-radius:calc(var(--pw)*.132);overflow:hidden;background:var(--sb,#000);padding-top:calc(var(--pw)*.125)}
+.ph-s>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.ph-s::before{content:"";position:absolute;top:calc(var(--pw)*.036);left:50%;transform:translateX(-50%);width:31%;height:calc(var(--pw)*.062);border-radius:99px;background:#000;z-index:2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.ph-s::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,transparent 26%,transparent 72%,rgba(255,255,255,.06) 100%);pointer-events:none;z-index:3}
+/* built phone screens (concept) */
+.scr{height:100%;display:flex;flex-direction:column;padding:8% 7% 9%;background:radial-gradient(120% 60% at 50% 0,color-mix(in srgb,var(--h,#3D63FF) 70%,transparent),transparent 70%),var(--g,#05060A);color:#fff;font-family:var(--body,Geist,sans-serif)}
+.scr-t{font:400 calc(var(--pw)*.3)/1 "Instrument Serif",serif;text-align:center;letter-spacing:-.03em;margin-top:6%}
+.scr-d{text-align:center;font-size:15px;color:rgba(255,255,255,.75);margin-top:2px}
+.scr-n{margin-top:auto;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:13px 13px 14px;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.scr-n .ic{width:34px;height:34px;border-radius:9px;overflow:hidden;display:block}.scr-n .ic svg,.scr-n .ic img{width:34px;height:34px;display:block;border-radius:9px}
+.scr-n b{display:block;font-size:15px;line-height:1.2}.scr-n span{display:block;font-size:15px;line-height:1.28;color:rgba(255,255,255,.86);margin-top:3px}
+.scr-n+.scr-n{margin-top:9px}
+
+/* browser + phone composite */
+.duo{position:relative;max-width:1120px;margin:0 auto;perspective:2600px}
+.duo .br{width:84%;transform:rotateY(8deg) rotateX(1.5deg);transform-origin:0 50%}
+.duo .ph{position:absolute;right:1%;bottom:-6%;transform:rotateY(-14deg) rotateX(1.5deg);z-index:2}
+.duo .site{border:0;border-radius:0;min-height:clamp(260px,34vw,460px)}
+
+/* coverflow of pages */
+.cover{display:flex;justify-content:center;align-items:center;perspective:1900px;padding:10px 0}
+.cover .br{flex:0 0 36%;margin:0 -8.5%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cover .br:nth-child(1){transform:rotateY(44deg) scale(.7);z-index:1}
+.cover .br:nth-child(2){transform:rotateY(32deg) scale(.85);z-index:2}
+.cover .br:nth-child(3){z-index:3}
+.cover .br:nth-child(4){transform:rotateY(-32deg) scale(.85);z-index:2}
+.cover .br:nth-child(5){transform:rotateY(-44deg) scale(.7);z-index:1}
+.cover .br:hover{transform:scale(1.04);z-index:5}
+
+/* page index */
+.pages{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.pg{display:block;text-decoration:none;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 12px 18px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.pg:hover{transform:translateY(-6px);border-color:var(--ice)}
+.pg .br{box-shadow:none;border-radius:10px}
+.pg b{display:block;font:400 28px/1.05 "Instrument Serif",serif;margin:16px 6px 0}
+.pg span{display:block;color:var(--mut);font-size:16px;line-height:1.35;margin:6px 6px 0}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,44px);align-items:start}
+.ba h4{font:400 clamp(30px,3vw,42px)/1.05 "Instrument Serif",serif;margin:0 0 16px}
+.ba h4 i{font-style:italic;color:var(--ice)}
+.ba .br.old{--glow:rgba(255,255,255,.12);filter:saturate(.8)}
+
+/* live embed */
+.live .br{-webkit-box-reflect:none}
+.live iframe{display:block;width:100%;height:min(74vh,720px);border:0;background:#050A08}
+
+/* document stack */
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px;perspective:1800px;margin-top:8px}
+.doc{display:block;text-decoration:none;color:#fff;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.doc figure{margin:0;border-radius:6px;overflow:hidden;background:#0c1020;border:1px solid rgba(255,255,255,.16);transform:rotateX(14deg) rotateZ(var(--r,-2deg));transform-origin:50% 100%;
+ box-shadow:0 2px 0 #cfd4e4,0 4px 0 #9aa2ba,0 6px 0 #6b7390,0 40px 50px -24px rgba(0,0,0,.95),0 0 80px -30px rgba(61,99,255,.6)}
+.doc:nth-child(even) figure{--r:1.6deg}.doc:nth-child(3n) figure{--r:-.8deg}
+.doc img{display:block;width:100%;height:auto}
+.doc:hover{transform:translateY(-8px)}
+.doc b{display:block;font:400 34px/1 "Instrument Serif",serif;margin-top:20px}
+.doc span{display:block;color:var(--mut);font-size:16px;line-height:1.35;margin-top:4px}
+
+/* 3D brand book object */
+.bk-cover{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+.bko{perspective:1700px;display:flex;justify-content:center;padding:26px 0 46px;position:relative}
+.bko::after{content:"";position:absolute;left:14%;right:8%;bottom:14px;height:36px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.9),transparent 70%);filter:blur(8px)}
+.bko-b{--w:clamp(220px,22vw,300px);--d:40px;position:relative;width:var(--w);height:calc(var(--w)*1.36);transform-style:preserve-3d;transform:rotateY(30deg) rotateX(5deg);z-index:1}
+.bko-b>*{position:absolute;backface-visibility:hidden}
+.bko-f{inset:0;transform:translateZ(20px);border-radius:3px 9px 9px 3px;padding:26px 24px 24px 34px;display:flex;flex-direction:column;justify-content:space-between;color:var(--t);
+ background:linear-gradient(90deg,rgba(0,0,0,.55) 0,rgba(255,255,255,.14) 9px,rgba(0,0,0,.3) 15px,transparent 26px),radial-gradient(120% 70% at 90% 0,color-mix(in srgb,var(--h) 80%,transparent),transparent 70%),var(--g);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.bko-f img{height:26px;width:auto;display:block}.bk2 .bko-f img{height:36px}
+.bko-f .wm3{font-size:28px;gap:6px}
+.bko-f .t{font:var(--dw) clamp(34px,3.4vw,50px)/.96 var(--disp);letter-spacing:var(--dls)}
+.bko-f .f{font-size:15px;font-weight:700;color:var(--c)}
+.bko-s{left:0;top:0;width:40px;height:100%;transform:translateX(-20px) rotateY(-90deg);background:linear-gradient(90deg,color-mix(in srgb,var(--h) 55%,#000),color-mix(in srgb,var(--h) 20%,#000) 50%,color-mix(in srgb,var(--h) 45%,#000));border-radius:3px 0 0 3px}
+.bko-p{right:0;top:1.4%;width:38px;height:97.2%;transform:translateX(19px) rotateY(90deg);background:repeating-linear-gradient(90deg,#F1EEE6 0 1px,#C9C4B8 1px 2px)}
+.bk1 .bko-f,.bk1 .bko-s{--g:#070B18}
+
+/* poster in a lit street frame */
+.pst{position:relative;margin:0 auto;width:min(100%,330px);padding:10px;border-radius:10px;background:linear-gradient(160deg,#4a4e5a,#15161b 30%,#2b2d35 70%,#0c0d11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 50px 60px -30px rgba(0,0,0,.95),0 0 110px -20px color-mix(in srgb,var(--h) 80%,transparent)}
+.pst-i{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:var(--g) center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 20px}
+.pst-i::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.82) 82%)}
+.pst-i::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,.16),transparent 30%,transparent 74%,rgba(255,255,255,.05))}
+.pst-i>*{position:relative;z-index:1}
+.pst-l{font:var(--dw) clamp(34px,3.3vw,46px)/.96 var(--disp);letter-spacing:var(--dls);color:#fff}
+.pst-f{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:16px;font-weight:700;color:#fff}
+.pst-f img{height:22px;width:auto}.pst-f .wm3{font-size:20px;gap:5px}
+.pst.flat .pst-i{background:var(--h)}.pst.flat .pst-i::before{display:none}
+.pst.flat .pst-l,.pst.flat .pst-f{color:#0B0908}.pst.flat .pst-l i{color:#FFF5EE}
+.pst.flat .wm3{color:#0B0908}.pst.flat .wm3 b{background:#0B0908;box-shadow:none}
+
+/* stationery */
+.stat{position:relative;height:300px;perspective:1300px;margin:6px auto 0;max-width:340px}
+.cd{position:absolute;width:236px;height:142px;border-radius:9px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;box-shadow:0 30px 34px -18px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.14)}
+.cd.a{left:0;top:18px;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--h) 70%,transparent),transparent 70%),var(--g);color:var(--t);transform:rotateX(44deg) rotateZ(-22deg)}
+.cd.b{right:0;top:112px;background:var(--c);color:var(--g);transform:rotateX(44deg) rotateZ(-22deg)}
+.cd img{height:20px;width:auto;display:block;align-self:flex-start}.bk2 .cd img{height:28px}
+.cd .wm3{font-size:22px;gap:5px}
+.cd b{font-size:16px}.cd span{display:block;font-size:15px;opacity:.8}
+.stat .ico{position:absolute;right:8px;top:0;width:86px;height:86px;border-radius:21px;overflow:hidden;box-shadow:0 26px 30px -14px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.2);transform:rotate(8deg)}
+.stat .ico svg,.stat .ico img{width:86px;height:86px;display:block}
+.bk-world{border-top:1px solid var(--l);padding:30px 28px 34px}
+.bk-world .set{margin-top:0;border-color:var(--l)}
+.bk .nums{color:var(--t)}
+.bk-film{border-top:1px solid var(--l);padding:30px 28px 34px}
+.bk-film .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bk-film .strip img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--l)}
+.bk-film .strip.tall img{aspect-ratio:4/5}
+.bk-apps{grid-template-columns:1fr 1fr 1fr}
+
+/* strategy model */
+.model{display:grid;grid-template-columns:.9fr 1.1fr;gap:10px;align-items:stretch}
+.model-art{border:1px solid var(--line);border-radius:18px;background:radial-gradient(70% 55% at 50% 30%,rgba(61,99,255,.34),transparent 72%),linear-gradient(180deg,#080B16,#05060A 70%,#0A0E1C);display:flex;align-items:center;justify-content:center;padding:18px;min-height:380px}
+.model-art svg{width:100%;height:auto;max-width:560px;display:block;filter:drop-shadow(0 40px 40px rgba(0,0,0,.7))}
+.model-top{display:grid;gap:10px}
+.pin{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cob);color:#fff;font:700 17px/1 Geist,sans-serif;margin-right:10px;vertical-align:middle;box-shadow:0 0 22px rgba(61,99,255,.9)}
+.house .cols>div>b .pin{vertical-align:.3em}
+
+@media(max-width:900px){
+ .duo{perspective:none}
+ .duo .br{width:100%;transform:none}
+ .duo .ph{--pw:132px;right:4%;bottom:-13%;transform:none}
+ .duo{margin-bottom:8%}
+ .cover .br{flex-basis:60%;margin:0 -19%}
+ .pages{grid-template-columns:1fr 1fr;gap:12px}
+ .pg b{font-size:24px}
+ .ba,.model,.bk-cover{grid-template-columns:1fr}
+ .docs{grid-template-columns:1fr 1fr}
+ .doc b{font-size:28px}
+ .bk-world,.bk-film{padding:26px 16px 30px}
+ .bk-film .strip{grid-template-columns:1fr}
+ .bk-film .strip.tall{grid-template-columns:1fr 1fr}
+ .model-art{min-height:0}
+ .live iframe{height:560px}
+ .bko-b{--w:220px}
+}
+.house>.model{border:0;padding:0;background:none;border-radius:0}
+.house .model-top>div{border:1px solid var(--line);border-radius:18px;padding:26px 30px;background:var(--panel);display:flex;flex-direction:column;justify-content:center}
+.house .model-top>.roof{background:linear-gradient(150deg,rgba(61,99,255,.34),var(--panel) 75%);border-color:rgba(169,194,255,.4)}
+.house>.colh{border:0;background:none;padding:14px 4px 0;font-size:20px}
+.ba .br{-webkit-box-reflect:none}
+.set.tight{padding-bottom:clamp(36px,4vw,60px)}.set.tight::before{display:none}
+.cover .br{flex-basis:40%;margin:0 -10%}
+.bk-film .strip{align-items:center}
+.bk-film .strip img{aspect-ratio:auto;height:auto;object-fit:contain}
+.bk-film .strip.tall img{aspect-ratio:4/5;height:100%;object-fit:cover}
+.pst-i::before{background:linear-gradient(180deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.6) 42%,rgba(0,0,0,.95) 70%)}
+.gad{flex:0 0 auto}
+.stat{height:290px;max-width:300px}
+.cd{width:200px;height:124px;padding:15px 16px}
+.cd.a{left:0;top:26px;transform:rotateX(34deg) rotateZ(-14deg)}
+.cd.b{left:84px;right:auto;top:128px;transform:rotateX(34deg) rotateZ(-14deg)}
+.stat .ico{right:0;top:0;width:78px;height:78px;border-radius:19px}
+.stat .ico svg,.stat .ico img{width:78px;height:78px}
+@media(max-width:900px){.cover .br{flex-basis:62%;margin:0 -20%}.stat{margin-left:auto;margin-right:auto}}
+.stat{width:300px;max-width:100%}
+.pst-i::before{background:linear-gradient(180deg,rgba(0,0,0,.05) 0,rgba(0,0,0,.35) 48%,rgba(0,0,0,.9) 78%)}
+.pst.dk .pst-i::before{background:linear-gradient(180deg,rgba(5,6,10,.45) 0,rgba(5,6,10,.82) 40%,rgba(5,6,10,.97) 66%)}
+@media(max-width:900px){
+ .duo{display:flex;flex-direction:column;align-items:center;margin-bottom:0}
+ .duo .br{-webkit-box-reflect:none}
+ .duo .ph{position:relative;right:auto;bottom:auto;--pw:206px;margin-top:-30px;transform:none}
+ .set{padding:30px 14px 56px}
+ .set.tight{padding-bottom:30px}
+ .ba{gap:34px}
+}
+@media(max-width:900px){.bk-apps{grid-template-columns:1fr}.pst{width:min(100%,300px)}}
+.pst-f{gap:14px;flex-wrap:wrap}
+
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>ManageGo</b><a href="#answer">The answer</a><a href="#research">Research</a><a href="#brand">Brand</a><a href="#google">Google</a><a href="#marketing">Marketing plan</a><a href="#creative">Creative audit</a><a href="#rfp">Win the RFP</a><a href="#goodies">Creative goodies</a></div></nav>
+<nav><div class="wrap"><b>ManageGo</b><a href="#answer">The answer</a><a href="#research">Research</a><a href="#brand">Brand</a><a href="#website">Website</a><a href="#google">Google</a><a href="#marketing">Marketing plan</a><a href="#creative">Creative audit</a><a href="#rfp">Win the RFP</a><a href="#goodies">Creative goodies</a></div></nav>
 
 <header><div class="wrap">
 <h1 class="ser">Clear exec summary. <i class="a">ManageGo marketing.</i></h1>
 <div class="rule"></div>
 <p class="lede">Everything in one place, by subject: research, brand strategy and brand books, the Google plan, the marketing plan, the creative audit and how to win the external CMO RFP. Built on all the work to date. Figures pulled 22 Dec 2026.</p>
-<div class="toc"><a href="#answer"><i>01</i><b>The answer</b><span>The pitch in one minute and the three decisions to ask for.</span></a><a href="#research"><i>02</i><b>Research</b><span>What the research found, and what each finding means.</span></a><a href="#brand"><i>03</i><b>Brand</b><span>Full brand strategy and three brand book options.</span></a><a href="#google"><i>04</i><b>Google</b><span>Ten states, a 3D map, real click prices and three spending stages.</span></a><a href="#marketing"><i>05</i><b>Marketing plan</b><span>Every channel, the full funnel and the 90-day calendar.</span></a><a href="#creative"><i>06</i><b>Creative audit</b><span>What is wrong with the creative today, and the standard to hit.</span></a><a href="#rfp"><i>07</i><b>Win the RFP</b><span>The five questions he will judge, and the work already done.</span></a><a href="#goodies"><i>08</i><b>Creative goodies</b><span>The Creative VP deck and seven reference films.</span></a></div>
+<div class="toc"><a href="#answer"><i>01</i><b>The answer</b><span>The pitch in one minute and the three decisions to ask for.</span></a><a href="#research"><i>02</i><b>Research</b><span>What the research found, and what each finding means.</span></a><a href="#brand"><i>03</i><b>Brand</b><span>Full brand strategy and three brand book options.</span></a><a href="#website"><i>04</i><b>Website</b><span>Twelve built pages on desktop and phone, with before and after.</span></a><a href="#google"><i>05</i><b>Google</b><span>Ten states, a 3D map, real click prices and three spending stages.</span></a><a href="#marketing"><i>06</i><b>Marketing plan</b><span>Every channel, the full funnel and the 90-day calendar.</span></a><a href="#creative"><i>07</i><b>Creative audit</b><span>What is wrong with the creative today, and the standard to hit.</span></a><a href="#rfp"><i>08</i><b>Win the RFP</b><span>The five questions he will judge, and the work already done.</span></a><a href="#goodies"><i>09</i><b>Creative goodies</b><span>The Creative VP deck and seven reference films.</span></a></div>
 <div class="glance">
  <div class="tile"><div class="n ser">5 × 8</div><p>All five property jobs, connected to eight outside systems. No rival on the map has both.</p></div>
  <div class="tile"><div class="n ser">$8 <i class="a">not $192</i></div><p>The forecast price of our clicks, against the top price of the category's main search term.</p></div>
@@ -426,16 +617,8 @@ header .toc+.glance{margin-top:20px}
 <p class="note">Source: Similarweb Pro, October 2026 (Buildium: 17.91% organic plus 7.57% paid search). Semrush, United States, 3 to 4 Dec 2026. Google Keyword Planner, 22 Dec 2026.</p>
 <h3>The documents behind this page</h3>
 <p class="h">The working documents, in Hebrew, for the presenter. Where an older figure differs from this page, this page wins: it uses the 22 December data.</p>
-<div class="proof">
- <div><b>276</b><span>slide marketing audit. <a href="library/Marketing-audit-276-slides.pdf">Open</a></span></div>
- <div><b>59</b><span>page master plan. <a href="../00-master-plan/ManageGo-Master-Plan.pdf">Open</a></span></div>
- <div><b>32</b><span>page executive findings. <a href="library/Executive-findings.pdf">Open</a></span></div>
- <div><b>29</b><span>page Google research. <a href="library/Google-research.pdf">Open</a></span></div>
- <div><b>31</b><span>page brand and creative audit. <a href="library/Brand-and-creative-audit.pdf">Open</a></span></div>
- <div><b>27</b><span>page paid social plan. <a href="library/Paid-social-plan.pdf">Open</a></span></div>
- <div><b>33</b><span>page marketing plan selection. <a href="library/Marketing-plan-selection.pdf">Open</a></span></div>
- <div><b>12</b><span>page positioning selection. <a href="library/Positioning-selection.pdf">Open</a></span></div>
-</div>
+<div class="set"><div class="docs"><a class="doc" href="library/Marketing-audit-276-slides.pdf"><figure><img src="library/covers/Marketing-audit-276-slides-001.jpg" alt="Cover of the slide marketing audit"></figure><b>276</b><span>slide marketing audit</span></a><a class="doc" href="../00-master-plan/ManageGo-Master-Plan.pdf"><figure><img src="library/covers/Master-plan-01.jpg" alt="Cover of the page master plan"></figure><b>59</b><span>page master plan</span></a><a class="doc" href="library/Executive-findings.pdf"><figure><img src="library/covers/Executive-findings-01.jpg" alt="Cover of the page executive findings"></figure><b>32</b><span>page executive findings</span></a><a class="doc" href="library/Google-research.pdf"><figure><img src="library/covers/Google-research-01.jpg" alt="Cover of the page Google research"></figure><b>29</b><span>page Google research</span></a><a class="doc" href="library/Brand-and-creative-audit.pdf"><figure><img src="library/covers/Brand-and-creative-audit-01.jpg" alt="Cover of the page brand and creative audit"></figure><b>31</b><span>page brand and creative audit</span></a><a class="doc" href="library/Paid-social-plan.pdf"><figure><img src="library/covers/Paid-social-plan-01.jpg" alt="Cover of the page paid social plan"></figure><b>27</b><span>page paid social plan</span></a><a class="doc" href="library/Marketing-plan-selection.pdf"><figure><img src="library/covers/Marketing-plan-selection-01.jpg" alt="Cover of the page marketing plan selection"></figure><b>33</b><span>page marketing plan selection</span></a><a class="doc" href="library/Positioning-selection.pdf"><figure><img src="library/covers/Positioning-selection-01.jpg" alt="Cover of the page positioning selection"></figure><b>12</b><span>page positioning selection</span></a></div></div>
+<p class="nums">8 documents. 499 pages. 304 numbered sources.</p>
 </div></section>
 
 <section id="brand"><div class="wrap">
@@ -510,14 +693,14 @@ header .toc+.glance{margin-top:20px}
 <h3>6. The brand platform</h3>
 <p class="h">Read it top to bottom. Every level is already supported by something ManageGo publishes.</p>
 <div class="house">
- <div class="roof"><b>Purpose</b><p class="ser">Give property teams more time to solve residents' problems and less time coordinating software.</p></div>
- <div class="beam"><b>Promise</b><p class="ser">Start with the job that slows you down. Know what changes, who owns it and how to check the result.</p></div>
+ <div class="model"><div class="model-art"><svg viewBox="-400 -360 800 800" role="img" aria-label="The brand platform drawn as four software layers: values at the base, three proofs, the promise, and the purpose on top"><defs><radialGradient id="mg"><stop offset="0" stop-color="#3D63FF" stop-opacity=".55"/><stop offset="1" stop-color="#3D63FF" stop-opacity="0"/></radialGradient><linearGradient id="ct" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6FF"/></linearGradient><linearGradient id="bl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3D63FF"/><stop offset="1" stop-color="#5B7CFF"/></linearGradient></defs><ellipse cx="0" cy="208" rx="430" ry="170" fill="url(#mg)"/><polygon points="-360.3,208.0 0.0,416.0 0.0,392.6 -360.3,184.6" fill="#0F1530" stroke="#3D63FF" stroke-width="1.5" stroke-linejoin="round"/><polygon points="360.3,208.0 0.0,416.0 0.0,392.6 360.3,184.6" fill="#0A0F22" stroke="#3D63FF" stroke-width="1.5" stroke-linejoin="round"/><polygon points="0.0,-23.4 360.3,184.6 0.0,392.6 -360.3,184.6" fill="#18213F" stroke="#3D63FF" stroke-width="1.5" stroke-linejoin="round"/><polygon points="-310.7,111.8 -4.5,288.6 -4.5,262.6 -310.7,85.8" fill="#C9D6FF" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="85.6,236.6 -4.5,288.6 -4.5,262.6 85.6,210.6" fill="#8FA8F5" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-220.7,33.8 85.6,210.6 -4.5,262.6 -310.7,85.8" fill="url(#ct)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-198.1,46.8 108.1,223.6 108.1,197.6 -198.1,20.8" fill="#C9D6FF" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="198.1,171.6 108.1,223.6 108.1,197.6 198.1,145.6" fill="#8FA8F5" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-108.1,-31.2 198.1,145.6 108.1,197.6 -198.1,20.8" fill="url(#ct)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-85.6,-18.2 220.7,158.6 220.7,132.6 -85.6,-44.2" fill="#C9D6FF" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="310.7,106.6 220.7,158.6 220.7,132.6 310.7,80.6" fill="#8FA8F5" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="4.5,-96.2 310.7,80.6 220.7,132.6 -85.6,-44.2" fill="url(#ct)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-333.2,5.2 0.0,197.6 0.0,171.6 -333.2,-20.8" fill="url(#bl)" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="333.2,5.2 0.0,197.6 0.0,171.6 333.2,-20.8" fill="#2743C2" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="0.0,-213.2 333.2,-20.8 0.0,171.6 -333.2,-20.8" fill="#6E8BFF" stroke="none" stroke-width="0" stroke-linejoin="round"/><polygon points="-279.2,-98.8 0.0,62.4 0.0,46.8 -279.2,-114.4" fill="rgba(169,194,255,.55)" stroke="#DCE6FF" stroke-width="1.5" stroke-linejoin="round"/><polygon points="279.2,-98.8 0.0,62.4 0.0,46.8 279.2,-114.4" fill="rgba(169,194,255,.24)" stroke="#DCE6FF" stroke-width="1.5" stroke-linejoin="round"/><polygon points="0.0,-275.6 279.2,-114.4 0.0,46.8 -279.2,-114.4" fill="rgba(169,194,255,.34)" stroke="#DCE6FF" stroke-width="1.5" stroke-linejoin="round"/><line x1="-360.3" y1="184.6" x2="-360.3" y2="-98.8" stroke="#A9C2FF" stroke-width="1.2" stroke-dasharray="4 7" opacity=".55"/><line x1="360.3" y1="184.6" x2="360.3" y2="-98.8" stroke="#A9C2FF" stroke-width="1.2" stroke-dasharray="4 7" opacity=".55"/><line x1="0.0" y1="392.6" x2="0.0" y2="109.2" stroke="#A9C2FF" stroke-width="1.2" stroke-dasharray="4 7" opacity=".55"/><g><circle cx="0" cy="-114" r="33" fill="#3D63FF" stroke="#fff" stroke-width="3"/><text x="0" y="-102" text-anchor="middle" font-family="Geist,Arial,sans-serif" font-weight="700" font-size="34" fill="#fff">1</text></g><g><circle cx="167" cy="88" r="33" fill="#3D63FF" stroke="#fff" stroke-width="3"/><text x="167" y="100" text-anchor="middle" font-family="Geist,Arial,sans-serif" font-weight="700" font-size="34" fill="#fff">2</text></g><g><circle cx="41" cy="250" r="33" fill="#3D63FF" stroke="#fff" stroke-width="3"/><text x="41" y="262" text-anchor="middle" font-family="Geist,Arial,sans-serif" font-weight="700" font-size="34" fill="#fff">3</text></g><g><circle cx="-180" cy="302" r="33" fill="#3D63FF" stroke="#fff" stroke-width="3"/><text x="-180" y="314" text-anchor="middle" font-family="Geist,Arial,sans-serif" font-weight="700" font-size="34" fill="#fff">4</text></g></svg></div><div class="model-top"><div class="roof"><b><span class="pin">1</span>Purpose</b><p class="ser">Give property teams more time to solve residents' problems and less time coordinating software.</p></div><div class="beam"><b><span class="pin">2</span>Promise</b><p class="ser">Start with the job that slows you down. Know what changes, who owns it and how to check the result.</p></div></div></div>
+ <div class="colh"><b><span class="pin">3</span>Three proofs carry it</b></div>
  <div class="cols">
   <div><b>Choice</b><p><b>Proof:</b> custom configurations and three published bundles.</p><p><b>We say:</b> “Start with the part you need.”</p></div>
   <div><b>Transparency</b><p><b>Proof:</b> $1, $1.50 or $2 per unit a month, $200 minimum, no per-user or onboarding fees.</p><p><b>We say:</b> “See your minimum before you book a call.”</p></div>
   <div><b>Human support</b><p><b>Proof:</b> unlimited free training, online or in person.</p><p><b>We say:</b> “Your team can learn with a person, not just a manual.”</p></div>
  </div>
- <div class="base"><b>Values that change the product</b><p><b>Choice:</b> never hide the option to keep the existing system. <b>Accountability:</b> every open task has an owner, an age and a next action. <b>Human control:</b> AI suggestions are labelled and can be edited or declined. <b>Respect for residents:</b> fees shown before confirmation, a receipt, a status and a route to a person.</p></div>
+ <div class="base"><b><span class="pin">4</span>Values that change the product</b><p><b>Choice:</b> never hide the option to keep the existing system. <b>Accountability:</b> every open task has an owner, an age and a next action. <b>Human control:</b> AI suggestions are labelled and can be edited or declined. <b>Respect for residents:</b> fees shown before confirmation, a receipt, a status and a route to a person.</p></div>
 </div>
 
 <h3>7. The voice</h3>
@@ -558,10 +741,13 @@ header .toc+.glance{margin-top:20px}
 
 <article class="bk bk1" id="book-1">
  <div class="bk-cover">
-  <div class="bk-no">Option 1. Recommended as the master brand</div>
-  <div class="bk-logo"><img src="brand/topbar-white.png" alt="ManageGo wordmark, the top bar becomes the M"></div>
-  <div class="bk-line">Keep what works. <i>Automate the next step.</i></div>
-  <p class="bk-idea">The calm operator. The brand answers the buyer's first question before the call: can I keep my system? Then it promises the next improvement, one job at a time.</p>
+  <div>
+   <div class="bk-no">Option 1. Recommended as the master brand</div>
+   <div class="bk-logo"><img src="brand/topbar-white.png" alt="ManageGo wordmark, the top bar becomes the M"></div>
+   <div class="bk-line">Keep what works. <i>Automate the next step.</i></div>
+   <p class="bk-idea">The calm operator. The brand answers the buyer's first question before the call: can I keep my system? Then it promises the next improvement, one job at a time.</p>
+  </div>
+  <div class="bko" aria-hidden="true"><div class="bko-b"><div class="bko-s"></div><div class="bko-p"></div><div class="bko-f"><img src="brand/topbar-white.png" alt=""><div class="t">Keep what works. <i>Automate the next step.</i></div><div class="f">Brand book 1 of 3</div></div></div></div>
  </div>
  <div class="bk-grid">
   <div><div class="bk-h">The mark</div><div class="bk-mark"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Top bar mark"><rect width="120" height="120" rx="26" fill="#3D63FF"/><rect x="26" y="34" width="68" height="13" fill="#fff"/><rect x="26" y="47" width="13" height="40" fill="#fff"/><rect x="53.5" y="47" width="13" height="40" fill="#fff"/><rect x="81" y="47" width="13" height="40" fill="#fff"/></svg></div><p>The navigation bar of the product becomes the M. One mark for site, app and favicon.</p></div>
@@ -569,23 +755,30 @@ header .toc+.glance{margin-top:20px}
   <div><div class="bk-h">Type</div><div class="bk-d">Is someone <i>on it?</i></div><p class="bk-tn">Instrument Serif, headlines</p><div class="bk-b">Work order assigned</div><p class="bk-tn">Geist, interface and body</p></div>
   <div><div class="bk-h">Voice</div><ul class="bk-voice"><li>“Keep your current system. Add the part you need.”</li><li>“We can't confirm this payment yet. Check its status before paying again.”</li><li>“See your minimum before you book a call.”</li></ul></div>
  </div>
+ <div class="bk-world"><div class="bk-h">Homepage and phone, option 1 concept</div>
+  <div class="set "><div class="duo"><figure class="br"><div class="br-top"><i></i><i></i><i></i><span>managego.com</span></div><img src="brand/o1-home.jpg" alt="Homepage concept, option 1"></figure><figure class="ph" style="--glow:rgba(61,99,255,.55)"><div class="ph-s"><div class="scr"><div class="scr-t">9:12</div><div class="scr-d">Monday 4 January</div><div class="scr-n"><span class="ic"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Top bar mark"><rect width="120" height="120" rx="26" fill="#3D63FF"/><rect x="26" y="34" width="68" height="13" fill="#fff"/><rect x="26" y="47" width="13" height="40" fill="#fff"/><rect x="53.5" y="47" width="13" height="40" fill="#fff"/><rect x="81" y="47" width="13" height="40" fill="#fff"/></svg></span><div><b>ManageGo</b><span>Rent received. Unit 4B, $1,575.00.</span></div></div><div class="scr-n"><span class="ic"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Top bar mark"><rect width="120" height="120" rx="26" fill="#3D63FF"/><rect x="26" y="34" width="68" height="13" fill="#fff"/><rect x="26" y="47" width="13" height="40" fill="#fff"/><rect x="53.5" y="47" width="13" height="40" fill="#fff"/><rect x="81" y="47" width="13" height="40" fill="#fff"/></svg></span><div><b>ManageGo</b><span>Work order 48192 assigned. Plumbing, unit 4B.</span></div></div></div></div></figure></div></div>
+  <p class="nums">1 mark. 2 typefaces. 5 colours.</p>
+ </div>
+ <div class="bk-film"><div class="bk-h">The system in use: brand sheet, search ads and the 3D product film</div><div class="strip "><img src="brand/o1-system.jpg" alt="Option 1 brand sheet: wordmark, colour, type, icons"><img src="brand/o1-ads.jpg" alt="Option 1 search ad on desktop and phone"><img src="brand/o1-film.jpg" alt="Still from the 3D product film"></div><p class="nums">14 website screens. 25 page design book. 1 product film.</p></div>
  <div class="bk-apps">
-  <div class="app"><div class="bk-h">Homepage concept</div>
-   <div class="site"><div class="site-bar"><span class="site-logo"><img src="brand/topbar-white.png" alt=""></span><span class="site-nav">Product<i></i>Integrations<i></i>Pricing</span></div>
-   <div class="site-hero"><div class="site-h">Keep what works. <i>Automate the next step.</i></div><p>Add payments, maintenance or the whole platform to the system you already run.</p><span class="site-btn">Check my system</span></div></div></div>
   <div class="app"><div class="bk-h">Search ad concept</div>
    <div class="gad"><div class="gad-s"><b>Sponsored</b><span>managego.com</span></div><div class="gad-h">Online rent collection | From $1 per unit a month</div><p>No onboarding fee. Free training online or in person. $200 monthly minimum.</p></div></div>
-  <div class="app"><div class="bk-h">Campaign concept</div>
-   <div class="ooh"><div class="ooh-l">Keep your system. <i>Add the part you need.</i></div><div class="ooh-f">managego.com</div></div></div>
+  <div class="app"><div class="bk-h">Street poster concept</div>
+   <div class="pst dk"><div class="pst-i" style="background-image:url(brand/o1-film2.jpg)"><div class="pst-l">Keep your system. <i>Add the part you need.</i></div><div class="pst-f"><img src="brand/topbar-white.png" alt=""><span>managego.com</span></div></div></div></div>
+  <div class="app"><div class="bk-h">Cards and app icon concept</div>
+   <div class="stat"><div class="cd a"><img src="brand/topbar-white.png" alt=""><div><b>Book a demo</b><span>managego.com</span></div></div><div class="cd b"><b>Keep what works.</b><span>From $1 per unit a month</span></div><div class="ico"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Top bar mark"><rect width="120" height="120" rx="26" fill="#3D63FF"/><rect x="26" y="34" width="68" height="13" fill="#fff"/><rect x="26" y="47" width="13" height="40" fill="#fff"/><rect x="53.5" y="47" width="13" height="40" fill="#fff"/><rect x="81" y="47" width="13" height="40" fill="#fff"/></svg></div></div></div>
  </div>
  <div class="bk-strat"><div><div class="bk-h">Leads with</div><p>Integration, then automation. All five jobs, eight outside systems.</p></div><div><div class="bk-h">Best for</div><p>Add-on buyers who will not switch, and the rent collection and maintenance search lanes.</p></div><div><div class="bk-h">What it wins</div><p>True on today's published pages. Covers every product. Works in every state.</p></div><div><div class="bk-h">The risk</div><p>Quieter than the other two. A buyer replacing a platform needs a second message.</p></div></div>
 </article>
 <article class="bk bk2" id="book-2">
  <div class="bk-cover">
-  <div class="bk-no">Option 2. From the Brand v3 work</div>
-  <div class="bk-logo"><img src="../brand/logo-v3/logo-v3-dark.svg" alt="ManageGo wordmark with pillars and beam"></div>
-  <div class="bk-line">Money <i>on time.</i></div>
-  <p class="bk-idea">The pillar. The brand leads with the outcome an owner and a controller care about most: rent collected, reconciled and reported. The mark is three pillars and a beam.</p>
+  <div>
+   <div class="bk-no">Option 2. From the Brand v3 work</div>
+   <div class="bk-logo"><img src="../brand/logo-v3/logo-v3-dark.svg" alt="ManageGo wordmark with pillars and beam"></div>
+   <div class="bk-line">Money <i>on time.</i></div>
+   <p class="bk-idea">The pillar. The brand leads with the outcome an owner and a controller care about most: rent collected, reconciled and reported. The mark is three pillars and a beam.</p>
+  </div>
+  <div class="bko" aria-hidden="true"><div class="bko-b"><div class="bko-s"></div><div class="bko-p"></div><div class="bko-f"><img src="../brand/logo-v3/logo-v3-dark.svg" alt=""><div class="t">Money <i>on time.</i></div><div class="f">Brand book 2 of 3</div></div></div></div>
  </div>
  <div class="bk-grid">
   <div><div class="bk-h">The mark</div><div class="bk-mark"><img src="../brand/logo-v3/icon-v3.svg" alt="Pillars and beam app icon" width="112" height="112"></div><p>Three pillars carry a brass beam: the buildings, and the system that holds them together.</p></div>
@@ -593,23 +786,30 @@ header .toc+.glance{margin-top:20px}
   <div><div class="bk-h">Type</div><div class="bk-d">Pillars. <i>A beam.</i></div><p class="bk-tn">Instrument Serif, headlines</p><div class="bk-b">Rent received, 9:12</div><p class="bk-tn">Inter, interface and body</p></div>
   <div><div class="bk-h">Voice</div><ul class="bk-voice"><li>“Rent day should be boring.”</li><li>“Paid, pending or late. One screen.”</li><li>“From $1 per unit a month. No onboarding fee.”</li></ul></div>
  </div>
+ <div class="bk-world"><div class="bk-h">The built website wears this option</div>
+  <div class="set em"><div class="duo"><figure class="br"><div class="br-top"><i></i><i></i><i></i><span>managego.com</span></div><img src="site-shots/index.jpg" alt="Built website preview in the option 2 look"></figure><figure class="ph" style="--sb:#0C120F;--glow:rgba(61,240,168,.4)"><div class="ph-s"><img src="site-shots/m-index.jpg" alt="Built website preview on a phone, option 2"></div></figure></div></div>
+  <p class="nums">12 built pages. 1 mark. 5 colours.</p>
+ </div>
+ <div class="bk-film"><div class="bk-h">Image world: travertine, brass and emerald</div><div class="strip tall"><img src="brand/o2-payments.jpg" alt="Payments image: travertine block with a brass slot"><img src="brand/o2-maintenance.jpg" alt="Maintenance image: stone block and brass tap"><img src="brand/o2-accounting.jpg" alt="Accounting image: ledger with brass corner"></div><p class="nums">7 product images. 8 logo files. 12 built pages.</p></div>
  <div class="bk-apps">
-  <div class="app"><div class="bk-h">Homepage concept</div>
-   <div class="site"><div class="site-bar"><span class="site-logo"><img src="../brand/logo-v3/logo-v3-dark.svg" alt=""></span><span class="site-nav">Product<i></i>Integrations<i></i>Pricing</span></div>
-   <div class="site-hero"><div class="site-h">Money <i>on time.</i></div><p>Rent collection, reconciliation and reporting that work with your current system.</p><span class="site-btn">See pricing</span></div></div></div>
   <div class="app"><div class="bk-h">Search ad concept</div>
    <div class="gad"><div class="gad-s"><b>Sponsored</b><span>managego.com</span></div><div class="gad-h">Rent collected online | From $1 per unit a month</div><p>Works with your current system. No onboarding fee. $200 monthly minimum.</p></div></div>
-  <div class="app"><div class="bk-h">Campaign concept</div>
-   <div class="ooh"><div class="ooh-l">Rent day <i>should be boring.</i></div><div class="ooh-f">managego.com</div></div></div>
+  <div class="app"><div class="bk-h">Street poster concept</div>
+   <div class="pst "><div class="pst-i" style="background-image:url(brand/o2-lintel.jpg)"><div class="pst-l">Rent day <i>should be boring.</i></div><div class="pst-f"><img src="../brand/logo-v3/logo-v3-dark.svg" alt=""><span>managego.com</span></div></div></div></div>
+  <div class="app"><div class="bk-h">Cards and app icon concept</div>
+   <div class="stat"><div class="cd a"><img src="../brand/logo-v3/logo-v3-dark.svg" alt=""><div><b>Book a demo</b><span>managego.com</span></div></div><div class="cd b"><b>Money on time.</b><span>From $1 per unit a month</span></div><div class="ico"><img src="../brand/logo-v3/icon-v3.svg" alt="Pillars and beam app icon" width="112" height="112"></div></div></div>
  </div>
- <div class="bk-strat"><div><div class="bk-h">Leads with</div><p>The money outcome: payments first, everything else behind it.</p></div><div><div class="bk-h">Best for</div><p>Owners and controllers, and the rent collection lane, the largest month-one lane.</p></div><div><div class="bk-h">What it wins</div><p>The strongest single promise and the most memorable mark of the three.</p></div><div><div class="bk-h">The risk</div><p>Narrows five jobs to one. “On time” depends on residents, so it must be sold as tools, never as a guarantee.</p></div></div>
+ <div class="bk-strat"><div><div class="bk-h">Leads with</div><p>The money outcome: payments first, everything else behind it.</p></div><div><div class="bk-h">Best for</div><p>Owners and controllers, and the rent collection lane, the largest month-one lane.</p></div><div><div class="bk-h">What it wins</div><p>The strongest single promise and the most memorable mark of the three.</p></div><div><div class="bk-h">The risk</div><p>Stone and pillar imagery reads as architecture, not software. Narrows five jobs to one. “On time” depends on residents, so it must be sold as tools, never as a guarantee.</p></div></div>
 </article>
 <article class="bk bk3" id="book-3">
  <div class="bk-cover">
-  <div class="bk-no">Option 3. New route</div>
-  <div class="bk-logo"><span class="wm3">ManageGo<b></b></span></div>
-  <div class="bk-line">Is someone <i>on it?</i></div>
-  <p class="bk-idea">The accountable service. The brand takes the resident's question and answers it in public: every request has an owner, an age and a next action.</p>
+  <div>
+   <div class="bk-no">Option 3. New route</div>
+   <div class="bk-logo"><span class="wm3">ManageGo<b></b></span></div>
+   <div class="bk-line">Is someone <i>on it?</i></div>
+   <p class="bk-idea">The accountable service. The brand takes the resident's question and answers it in public: every request has an owner, an age and a next action.</p>
+  </div>
+  <div class="bko" aria-hidden="true"><div class="bko-b"><div class="bko-s"></div><div class="bko-p"></div><div class="bko-f"><span class="wm3">ManageGo<b></b></span><div class="t">Is someone <i>on it?</i></div><div class="f">Brand book 3 of 3</div></div></div></div>
  </div>
  <div class="bk-grid">
   <div><div class="bk-h">The mark</div><div class="bk-mark"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Status light mark"><rect width="120" height="120" rx="26" fill="#FFF5EE"/><circle cx="60" cy="60" r="30" fill="none" stroke="#0B0908" stroke-width="11"/><circle cx="60" cy="60" r="11" fill="#FF4A1F"/></svg></div><p>A status light. Empty ring: waiting. Lit: someone owns it. The same light appears beside every task in the product.</p></div>
@@ -617,14 +817,19 @@ header .toc+.glance{margin-top:20px}
   <div><div class="bk-h">Type</div><div class="bk-d">Assigned, 9:12.</div><p class="bk-tn">Geist Bold, headlines</p><div class="bk-b"><i>Is someone on it?</i></div><p class="bk-tn">Instrument Serif Italic, questions only</p></div>
   <div><div class="bk-h">Voice</div><ul class="bk-voice"><li>“Assigned to R. Chen. Visit confirmed for 2 pm.”</li><li>“Possible leak. Review the priority before assigning a vendor.”</li><li>“Nothing is closed until the resident says so.”</li></ul></div>
  </div>
+ <div class="bk-world"><div class="bk-h">Homepage and phone, option 3 concept</div>
+  <div class="set sig"><div class="duo"><figure class="br"><div class="br-top"><i></i><i></i><i></i><span>managego.com</span></div><div class="site"><div class="site-bar"><span class="site-logo"><span class="wm3">ManageGo<b></b></span></span><span class="site-nav">Product<i></i>Integrations<i></i>Pricing</span></div>
+   <div class="site-hero"><div class="site-h"><i>Is someone on it?</i> Yes. Here is who.</div><p>Every request shows an owner, an age and a next action, in the system you already run.</p><span class="site-btn">See a work order</span></div></div></figure><figure class="ph" style="--glow:rgba(255,74,31,.5)"><div class="ph-s"><div class="scr"><div class="scr-t">9:12</div><div class="scr-d">Monday 4 January</div><div class="scr-n"><span class="ic"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Status light mark"><rect width="120" height="120" rx="26" fill="#FFF5EE"/><circle cx="60" cy="60" r="30" fill="none" stroke="#0B0908" stroke-width="11"/><circle cx="60" cy="60" r="11" fill="#FF4A1F"/></svg></span><div><b>ManageGo</b><span>Assigned to R. Chen. Visit confirmed for 2 pm.</span></div></div><div class="scr-n"><span class="ic"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Status light mark"><rect width="120" height="120" rx="26" fill="#FFF5EE"/><circle cx="60" cy="60" r="30" fill="none" stroke="#0B0908" stroke-width="11"/><circle cx="60" cy="60" r="11" fill="#FF4A1F"/></svg></span><div><b>ManageGo</b><span>Possible leak. Review the priority before assigning a vendor.</span></div></div></div></div></figure></div></div>
+  <p class="nums">1 status light. 2 typefaces. 4 colours.</p>
+ </div>
+ 
  <div class="bk-apps">
-  <div class="app"><div class="bk-h">Homepage concept</div>
-   <div class="site"><div class="site-bar"><span class="site-logo"><span class="wm3">ManageGo<b></b></span></span><span class="site-nav">Product<i></i>Integrations<i></i>Pricing</span></div>
-   <div class="site-hero"><div class="site-h"><i>Is someone on it?</i> Yes. Here is who.</div><p>Every request shows an owner, an age and a next action, in the system you already run.</p><span class="site-btn">See a work order</span></div></div></div>
   <div class="app"><div class="bk-h">Search ad concept</div>
    <div class="gad"><div class="gad-s"><b>Sponsored</b><span>managego.com</span></div><div class="gad-h">Maintenance software | Every work order has an owner</div><p>AI suggests, your team decides. Works with your current system.</p></div></div>
-  <div class="app"><div class="bk-h">Campaign concept</div>
-   <div class="ooh"><div class="ooh-l"><i>Is someone on it?</i><br>Assigned, 9:12.</div><div class="ooh-f">managego.com</div></div></div>
+  <div class="app"><div class="bk-h">Street poster concept</div>
+   <div class="pst flat"><div class="pst-i"><div class="pst-l"><i>Is someone on it?</i><br>Assigned, 9:12.</div><div class="pst-f"><span class="wm3">ManageGo<b></b></span><span>managego.com</span></div></div></div></div>
+  <div class="app"><div class="bk-h">Cards and app icon concept</div>
+   <div class="stat"><div class="cd a"><span class="wm3">ManageGo<b></b></span><div><b>Book a demo</b><span>managego.com</span></div></div><div class="cd b"><b>Is someone on it?</b><span>From $1 per unit a month</span></div><div class="ico"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Status light mark"><rect width="120" height="120" rx="26" fill="#FFF5EE"/><circle cx="60" cy="60" r="30" fill="none" stroke="#0B0908" stroke-width="11"/><circle cx="60" cy="60" r="11" fill="#FF4A1F"/></svg></div></div></div>
  </div>
  <div class="bk-strat"><div><div class="bk-h">Leads with</div><p>Accountability: maintenance, AI with human control, resident communication.</p></div><div><div class="bk-h">Best for</div><p>Operators and residents, and the maintenance and AI search lane.</p></div><div><div class="bk-h">What it wins</div><p>The most human of the three. Strong campaign and social material.</p></div><div><div class="bk-h">The risk</div><p>The promise depends on the customer's staff. It does not answer “can I keep my system?” first.</p></div></div>
 </article>
@@ -652,8 +857,75 @@ header .toc+.glance{margin-top:20px}
 <p class="note">Full detail: <a href="../final/files/ManageGo-Brand-and-Web.pdf">the 25-page brand, product and website design book</a> (option 1), the <a href="../brand/ManageGo-Brand-v3-Addendum.pdf">Brand v3 addendum</a> and <a href="../brand/logo-v3/sheet.png">logo kit</a> (option 2). Option 3 exists only on this page.</p>
 </div></section>
 
+<section id="website"><div class="wrap">
+<div class="chap"><div class="no">04</div><h2 class="ser">The new website, <i class="a">designed and clickable.</i></h2></div>
+<p class="sub">Today's site scores 5 out of 10 on desktop and 2 out of 10 on mobile in our audit. We designed a 14-screen replacement in the recommended brand, and an earlier 12-page build you can click through now. Both are design previews, not the live site.</p>
+<div class="say"><span>Say this</span><q>We did not write a brief for a new website. We designed it. Every screen has one job, and every ad we propose lands on a screen that already exists.</q></div>
+
+<div class="glance">
+<div class="tile"><div class="n ser">14</div><p>Screens designed in the recommended brand, option 1. Sample data, no live forms.</p></div>
+<div class="tile"><div class="n ser">12</div><p>Pages built and clickable today, desktop and mobile, in the option 2 look.</p></div>
+<div class="tile"><div class="n ser">2 / 10</div><p>Our score for today's mobile homepage. Desktop scores 5 out of 10.</p></div>
+</div>
+<p class="note">Sources: scores are our judgment from screenshots taken 4 Dec 2026 (<a href="#creative">creative audit</a>). Prices from <a href="https://www.managego.com/pricing">ManageGo pricing</a>. Both previews are our design work, not ManageGo pages.</p>
+
+<h3>The proposed site, on desktop and phone</h3>
+<p class="h">Software first: the product screen is the hero, and the first choice is the buyer's own. Concept with sample data.</p>
+<div class="set">
+ <div class="duo">
+  <a class="br " href="../final/files/ManageGo-Website-Walkthrough.pdf"><div class="br-top"><i></i><i></i><i></i><span>managego.com</span></div><img src="brand/o1-home.jpg" alt="Proposed ManageGo homepage: Keep what works. Automate the next step."></a>
+  <figure class="ph bk1" style="--g:#05060A;--h:#3D63FF"><div class="ph-s"><div class="scr"><div class="scr-t">9:12</div><div class="scr-d">Monday 4 January</div><div class="scr-n"><span class="ic"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#3D63FF"/><rect x="26" y="34" width="68" height="13" fill="#fff"/><rect x="26" y="47" width="13" height="40" fill="#fff"/><rect x="53.5" y="47" width="13" height="40" fill="#fff"/><rect x="81" y="47" width="13" height="40" fill="#fff"/></svg></span><div><b>ManageGo</b><span>Rent received. Unit 4B, $1,575.00.</span></div></div><div class="scr-n"><span class="ic"><svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#3D63FF"/><rect x="26" y="34" width="68" height="13" fill="#fff"/><rect x="26" y="47" width="13" height="40" fill="#fff"/><rect x="53.5" y="47" width="13" height="40" fill="#fff"/><rect x="81" y="47" width="13" height="40" fill="#fff"/></svg></span><div><b>ManageGo</b><span>Work order 48192 assigned. Plumbing, unit 4B.</span></div></div></div></div></figure>
+ </div>
+</div>
+<p class="nums">14 screens. 1 opening line. 2 ways in.</p>
+<p style="margin-top:22px"><a class="btn" href="../final/files/ManageGo-Website-Walkthrough.pdf">Open the 14 screens</a><a class="btn l" href="../final/files/ManageGo-Brand-and-Web.pdf">Open the design book</a></p>
+
+<h3>Before and after</h3>
+<p class="h">Left: the homepage as it stood on 4 December. Right: the proposal. Same company, same product.</p>
+<div class="set tight">
+ <div class="ba">
+  <div><h4>Today</h4><figure class="br old"><div class="br-top"><i></i><i></i><i></i><span>managego.com</span></div><img src="site-shots/today.jpg" alt="ManageGo homepage today: Creating Smart Property Management Solutions That Make Life Simple"></figure><p class="nums">9 word headline. 5 / 10 desktop. 2 / 10 mobile.</p><p class="cap">No price, no named system and no choice for the buyer above the fold. On mobile, placeholder text was visible.</p></div>
+  <div><h4>Proposed <i>concept</i></h4><a class="br " href="../final/files/ManageGo-Website-Walkthrough.pdf"><div class="br-top"><i></i><i></i><i></i><span>managego.com</span></div><img src="site-shots/o1-01.jpg" alt="Proposed homepage concept"></a><p class="nums">7 word headline. 2 ways in. 1 real product screen.</p><p class="cap">Opens with the buyer's choice: one part of my operation, or my whole platform. We have not scored our own work.</p></div>
+ </div>
+</div>
+<p class="note">The scores for today's site are our assessment, not a measurement. Full method and all 8 surfaces in the <a href="#creative">creative audit</a>. Traffic context (289,562 visits a month, 83% direct) is in <a href="#research">research</a>.</p>
+
+<h3>Every search lane has a screen</h3>
+<p class="h">The Google plan sends each group of search terms to its own screen, not to a generic homepage. Click any screen.</p>
+<div class="set">
+ <div class="cover"><a class="br " href="../final/files/ManageGo-Website-Walkthrough.pdf#page=3"><div class="br-top"><i></i><i></i><i></i><span>managego.com/integrations</span></div><img src="site-shots/o1-03.jpg" alt="Integrations screen: Keep your accounting system. Check what connects."></a><a class="br " href="../final/files/ManageGo-Website-Walkthrough.pdf#page=9"><div class="br-top"><i></i><i></i><i></i><span>managego.com/pricing</span></div><img src="site-shots/o1-09.jpg" alt="Pricing screen: What would 120 units cost?"></a><a class="br " href="../final/files/ManageGo-Website-Walkthrough.pdf#page=1"><div class="br-top"><i></i><i></i><i></i><span>managego.com</span></div><img src="site-shots/o1-01.jpg" alt="Home screen: Keep what works. Automate the next step."></a><a class="br " href="../final/files/ManageGo-Website-Walkthrough.pdf#page=8"><div class="br-top"><i></i><i></i><i></i><span>managego.com/maintenance</span></div><img src="site-shots/o1-08.jpg" alt="Work order screen: Water under the sink."></a><a class="br " href="../final/files/ManageGo-Website-Walkthrough.pdf#page=7"><div class="br-top"><i></i><i></i><i></i><span>managego.com/migration</span></div><img src="site-shots/o1-07.jpg" alt="Migration screen: Plan the move before you commit."></a></div>
+</div>
+<p class="nums">5 landing screens shown. 4 search lanes. 14 screens in all.</p>
+
+<h3>All fourteen screens, and the job of each</h3>
+<div class="pages"><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=1"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-01.jpg" alt="Home screen"></span><b>Home</b><span>“Keep what works. Automate the next step.” Splits visitors by intent: one part of my operation, or my whole platform.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=2"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-02.jpg" alt="Start screen"></span><b>Start</b><span>“Choose a starting point” Three doors: add a workflow, change platforms, help a resident.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=3"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-03.jpg" alt="Integrations screen"></span><b>Integrations</b><span>“Keep your accounting system. Check what connects.” Answers the first question before the call.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=4"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-04.jpg" alt="Yardi screen"></span><b>Yardi</b><span>“Edition review needed” Says what is listed and what still has to be checked.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=5"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-05.jpg" alt="Rent Manager screen"></span><b>Rent Manager</b><span>“Edition review needed” The same honest check for the second core system.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=6"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-06.jpg" alt="Another system screen"></span><b>Another system</b><span>“Compatibility not confirmed” Never promises a connection it cannot confirm.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=7"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-07.jpg" alt="Migration screen"></span><b>Migration</b><span>“Plan the move before you commit.” For the buyer who is replacing a platform.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=8"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-08.jpg" alt="Work order screen"></span><b>Work order</b><span>“Water under the sink.” Follows one repair from report to owner.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=9"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-09.jpg" alt="Pricing screen"></span><b>Pricing</b><span>“What would 120 units cost?” Shows the monthly cost and the $200 minimum.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=10"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-10.jpg" alt="Demo screen"></span><b>Demo</b><span>“Choose what to see.” The buyer sets the demo agenda.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=11"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-11.jpg" alt="Demo: payments screen"></span><b>Demo: payments</b><span>“Payment reconciliation” Demo track for the controller.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=12"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-12.jpg" alt="Demo: maintenance screen"></span><b>Demo: maintenance</b><span>“Maintenance triage” Demo track for the operator.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=13"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-13.jpg" alt="Demo: full move screen"></span><b>Demo: full move</b><span>“Moving the full portfolio” Demo track for the platform buyer.</span></a><a class="pg" href="../final/files/ManageGo-Website-Walkthrough.pdf#page=14"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/o1-14.jpg" alt="Logins screen"></span><b>Logins</b><span>“Already use ManageGo?” Sends residents and managers to sign in, away from sales.</span></a></div>
+<p class="nums">14 screens. 3 system checks. 3 demo tracks.</p>
+<p class="cap">Website concept with sample data and no live submissions. The web addresses shown are illustrative.</p>
+
+<h3>A build you can click through now</h3>
+<p class="h">An earlier 12-page build, live in the browser on desktop and phone. It wears brand option 2. Its stone imagery came before the software-first direction; in the final build, product screens replace it.</p>
+<div class="set em">
+ <div class="duo">
+  <a class="br " href="../site/"><div class="br-top"><i></i><i></i><i></i><span>gitteromri-ux.github.io/managego/site</span></div><img src="site-shots/index.jpg" alt="Clickable preview homepage on desktop: Rent that just works"></a>
+  <a class="ph" href="../site/" style="--sb:#0C120F;--glow:rgba(61,240,168,.4)"><span class="ph-s" style="display:block"><img src="site-shots/m-index.jpg" alt="Clickable preview homepage on a phone"></span></a>
+ </div>
+</div>
+<p class="nums">12 pages. 2 screen sizes. 2 forms.</p>
+<div class="live" style="margin-top:28px"><div class="br"><div class="br-top"><i></i><i></i><i></i><span>gitteromri-ux.github.io/managego/site</span></div><iframe src="../site/" title="ManageGo website design preview" loading="lazy"></iframe></div></div>
+<p style="margin-top:22px"><a class="btn" href="../site/">Open the clickable build full screen</a></p>
+<div class="pages"><a class="pg" href="../site/"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/index.jpg" alt="Home page"></span><b>Home</b><span>“Rent that just works.” Says what it is, then shows the layer on top of the system you run.</span></a><a class="pg" href="../site/platform.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/platform.jpg" alt="Platform page"></span><b>Platform</b><span>“One platform on top of your system.” The five jobs in one view.</span></a><a class="pg" href="../site/payments.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/payments.jpg" alt="Payments page"></span><b>Payments</b><span>“Every payment, one ledger.” The rent collection lane lands here.</span></a><a class="pg" href="../site/maintenance.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/maintenance.jpg" alt="Maintenance page"></span><b>Maintenance</b><span>“Repairs, handed to the right person.” The maintenance and AI lane lands here.</span></a><a class="pg" href="../site/accounting.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/accounting.jpg" alt="Accounting page"></span><b>Accounting</b><span>“Books that stay in step.” For the controller.</span></a><a class="pg" href="../site/integrations.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/integrations.jpg" alt="Integrations page"></span><b>Integrations</b><span>“Keep Yardi. Keep Rent Manager.” Answers the first question: can I keep my system?</span></a><a class="pg" href="../site/pricing.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/pricing.jpg" alt="Pricing page"></span><b>Pricing</b><span>“From $1 per unit.” Published prices and the $200 minimum, before any call.</span></a><a class="pg" href="../site/who-its-for.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/who-its-for.jpg" alt="Who it is for page"></span><b>Who it is for</b><span>“Made for everyone in the building.” Owner, manager, controller, resident.</span></a><a class="pg" href="../site/security.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/security.jpg" alt="Security page"></span><b>Security</b><span>“Ask us about security.” States only what can be confirmed today.</span></a><a class="pg" href="../site/about.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/about.jpg" alt="About page"></span><b>About</b><span>“Built in Brooklyn since 2008.” The company and its record.</span></a><a class="pg" href="../site/resources.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/resources.jpg" alt="Resources page"></span><b>Resources</b><span>“Answers, in one place.” Help, guides and questions.</span></a><a class="pg" href="../site/book-a-demo.html"><span class="br mini"><span class="br-top"><i></i><i></i><i></i></span><img src="site-shots/book-a-demo.jpg" alt="Book a demo page"></span><b>Book a demo</b><span>“See it on your buildings.” The one action every page points to.</span></a></div>
+<p class="nums">12 pages. 12 headlines. 1 demo page.</p>
+
+<h3>What we need to take it live</h3>
+<div class="grid3">
+<div class="card"><h4>1. Choose the brand</h4><p>One decision: option 1, 2 or 3. The screens are finished in the chosen look. See <a href="#books">the three books</a>.</p></div>
+<div class="card"><h4>2. Confirm the claims</h4><p>ManageGo confirms every number, integration and security statement on the screens before anything is published.</p></div>
+<div class="card"><h4>3. Connect the form</h4><p>The demo form is connected to ManageGo's own sales system and tested end to end before launch. It is not connected today.</p></div>
+</div>
+</div></section>
+
 <section id="google"><div class="wrap">
-<div class="chap"><div class="no">04</div><h2 class="ser">Google <i class="a">strategy.</i></h2></div>
+<div class="chap"><div class="no">05</div><h2 class="ser">Google <i class="a">strategy.</i></h2></div>
 <p class="sub">The revised plan. National from day one, ten focus states, and a staged path from $6,000 a month to a full national program.</p>
 <div class="say"><span>Say this</span><q>Rivals pay up to $192 for one click on the main term. We start where Google forecasts about $8, then scale state by state until the whole country is covered.</q></div>
 
@@ -812,7 +1084,7 @@ header .toc+.glance{margin-top:20px}
 </div></section>
 
 <section id="marketing"><div class="wrap">
-<div class="chap"><div class="no">05</div><h2 class="ser">The marketing plan, <i class="a">end to end.</i></h2></div>
+<div class="chap"><div class="no">06</div><h2 class="ser">The marketing plan, <i class="a">end to end.</i></h2></div>
 <p class="sub">Search is one channel of seven. The plan has three ways to grow, one funnel, and a 90-day test in which every channel earns its budget.</p>
 <div class="say"><span>Say this</span><q>Google catches the buyers who are already searching. The rest of the plan reaches the ones who are not, proves the first result, and sells the next module to the units you already serve.</q></div>
 
@@ -928,7 +1200,7 @@ header .toc+.glance{margin-top:20px}
 </div></section>
 
 <section id="creative"><div class="wrap">
-<div class="chap"><div class="no">06</div><h2 class="ser">The creative audit, <i class="a">and the standard.</i></h2></div>
+<div class="chap"><div class="no">07</div><h2 class="ser">The creative audit, <i class="a">and the standard.</i></h2></div>
 <p class="sub">Verdict: a product buyers rate 4.8 is wrapped in creative that scores 2.75 out of 10. The category all sounds the same, so the opening is wide. Below: what is wrong, what the bar is, and what we would make.</p>
 <div class="say"><span>Say this</span><q>Buyers rate your product 4.8, but the creative around it scores under 3 out of 10, and we found no ManageGo ad in Meta's library. We fix the basics first, then make work a full suite cannot run, because it starts with what the buyer keeps.</q></div>
 
@@ -1030,7 +1302,7 @@ header .toc+.glance{margin-top:20px}
 </div></section>
 
 <section id="rfp"><div class="wrap">
-<div class="chap"><div class="no">07</div><h2 class="ser">Win the RFP: <i class="a">external CMO.</i></h2></div>
+<div class="chap"><div class="no">08</div><h2 class="ser">Win the RFP: <i class="a">external CMO.</i></h2></div>
 <p class="sub">What the CEO is buying, the five questions he will judge it on, and where each answer sits on this page.</p>
 <div class="say"><span>Say this</span><q>You are not hiring an agency to run ads. You are hiring one owner for brand, demand and the handoff to sales, who spends only against proof. We have already done the first month of that job.</q></div>
 <div class="glance" style="margin-top:34px">
@@ -1128,7 +1400,7 @@ header .toc+.glance{margin-top:20px}
 </div></section>
 
 <section id="goodies"><div class="wrap">
-<div class="chap"><div class="no">08</div><h2 class="ser">Creative <i class="a">goodies.</i></h2></div>
+<div class="chap"><div class="no">09</div><h2 class="ser">Creative <i class="a">goodies.</i></h2></div>
 <p class="sub">The Creative VP review and campaign pitch, exactly as built, with all seven reference films. Use the arrows inside the deck, or open it full screen.</p>
 <div class="frame"><iframe src="../11-creative-vp/" title="ManageGo Creative VP review and campaign pitch" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
 <p style="margin-top:18px"><a class="btn" href="../11-creative-vp/#slide-1">Open the deck full screen</a></p>
