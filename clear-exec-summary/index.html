@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clear exec summary: ManageGo marketing. Google, brand and external CMO RFP</title>
+<meta name="description" content="The ManageGo marketing plan on one page: positioning, brand, Google strategy with real prices and the full funnel, expansion beyond New York, and the external CMO plan.">
+<meta property="og:title" content="Clear exec summary: ManageGo marketing">
+<meta property="og:description" content="Google, brand and external CMO RFP. One page, by subject.">
+<meta property="og:image" content="https://gitteromri-ux.github.io/managego/final/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<link rel="stylesheet" href="mapstr.css">
+<style>
+:root{--bg:#05060A;--panel:#0B0F1C;--panel2:#0F1528;--line:#1F2740;--ink:#F4F6FF;--mut:#AEB8CC;--cob:#3D63FF;--ice:#A9C2FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 19px/1.55 Geist,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ice);text-underline-offset:4px}
+.ser{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.0}
+i.a{font-style:italic;color:var(--ice)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:20;background:rgba(5,6,10,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:30px;align-items:center;height:68px;overflow-x:auto;white-space:nowrap}
+nav b{font-size:20px;letter-spacing:-.03em;margin-right:auto}
+nav a{color:var(--mut);text-decoration:none;font-size:17px;font-weight:500}
+nav a:hover,nav a.on{color:#fff}
+header{position:relative;padding:110px 0 80px;background:radial-gradient(1100px 700px at 88% -10%,rgba(61,99,255,.42),transparent 62%),radial-gradient(900px 600px at -5% 110%,rgba(40,58,170,.35),transparent 65%)}
+header h1{font-size:clamp(54px,8.2vw,128px);max-width:1100px}
+header p.lede{font-size:clamp(21px,2.1vw,27px);color:var(--mut);max-width:880px;margin-top:30px;line-height:1.42}
+.rule{height:3px;width:220px;margin:34px 0 0;background:linear-gradient(90deg,var(--cob),var(--ice) 60%,transparent);box-shadow:0 0 26px rgba(61,99,255,.9)}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+.tile{background:linear-gradient(160deg,rgba(61,99,255,.16),rgba(11,15,28,.9) 55%);border:1px solid var(--line);border-radius:22px;padding:30px 30px 28px}
+.tile .n{font-size:clamp(56px,6vw,88px);line-height:1}
+.tile p{color:var(--mut);margin-top:12px;font-size:18px}
+section{padding:104px 0 20px;position:relative}
+.chap{display:flex;align-items:flex-end;gap:26px;margin-bottom:18px}
+.chap .no{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(90px,11vw,170px);line-height:.8;color:rgba(169,194,255,.2)}
+h2{font-size:clamp(46px,6vw,88px)}
+.sub{font-size:clamp(20px,2vw,25px);color:var(--mut);max-width:900px;margin:14px 0 46px;line-height:1.45}
+h3{font:400 clamp(32px,3.4vw,46px)/1.05 "Instrument Serif",serif;letter-spacing:-.015em;margin:64px 0 10px}
+h3+p.h{color:var(--mut);max-width:860px;margin-bottom:26px}
+.say{border-left:4px solid var(--cob);padding:6px 0 6px 28px;margin:10px 0 8px;max-width:1040px}
+.say span{display:block;color:var(--ice);font-weight:700;font-size:17px;margin-bottom:10px}
+.say q{quotes:none;font:400 clamp(28px,3.1vw,42px)/1.16 "Instrument Serif",serif;letter-spacing:-.01em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px}
+.card h4{font:400 30px/1.1 "Instrument Serif",serif;margin-bottom:10px}
+.card p{color:var(--mut)}
+.card p b,.card li b{color:#fff}
+.card .big{font:400 clamp(44px,4.6vw,64px)/1 "Instrument Serif",serif;color:var(--ice);margin-bottom:10px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.vs .card.now{background:#0A0C14}
+.vs .card.next{background:linear-gradient(150deg,rgba(61,99,255,.28),var(--panel) 70%);border-color:rgba(169,194,255,.35)}
+.vs .lab{color:var(--mut);font-size:17px;font-weight:500;margin-bottom:14px}
+.vs .q{font:400 clamp(30px,3.2vw,44px)/1.1 "Instrument Serif",serif}
+ul.pts{list-style:none;display:grid;gap:14px}
+ul.pts li{padding-left:26px;position:relative;color:var(--mut)}
+ul.pts li:before{content:"";position:absolute;left:0;top:.62em;width:12px;height:3px;background:var(--cob);box-shadow:0 0 10px var(--cob)}
+ul.pts li b{color:#fff}
+/* bars */
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(150px,290px) 1fr;gap:18px;align-items:center}
+.bar .l{font-size:18px;color:var(--ink)}
+.bar .l small{display:block;color:var(--mut);font-size:16px}
+.bar .t{position:relative;height:46px;border-radius:10px;background:rgba(255,255,255,.04)}
+.bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,#26335f,#56658f);min-width:6px}
+.bar.us .f{background:linear-gradient(90deg,var(--cob),var(--ice));box-shadow:0 0 26px rgba(61,99,255,.7)}
+.bar .v{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-size:19px;padding:0 14px;white-space:nowrap}
+.note{color:var(--mut);font-size:16px;margin-top:16px;max-width:980px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:18px}
+th{font-weight:500;color:var(--mut);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:16px}
+td{padding:18px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.hi td{background:rgba(61,99,255,.1)}
+tr.dim td{color:#7C88A6}
+td b.m{font:400 30px/1 "Instrument Serif",serif;color:var(--ice)}
+/* funnel */
+.funnel{display:grid;gap:12px}
+.fs{display:grid;grid-template-columns:1fr minmax(220px,360px);gap:22px;align-items:center}
+.fs .blk{height:92px;border-radius:14px;display:flex;align-items:center;padding:0 26px;gap:16px;background:linear-gradient(90deg,var(--cob),#7f9bff)}
+.fs:nth-child(2) .blk{width:76%;background:linear-gradient(90deg,#3558e6,#6f8cf5)}
+.fs:nth-child(3) .blk{width:60%;background:linear-gradient(90deg,#2a46b8,#5b76dd)}
+.fs:nth-child(4) .blk{width:46%;background:linear-gradient(90deg,#1f3489,#4660bd)}
+.fs .blk b{font:400 clamp(40px,4.4vw,58px)/1 "Instrument Serif",serif}
+.fs .blk span{font-weight:700;font-size:19px}
+.fs .meta b{display:block;font-size:20px}
+.fs .meta span{color:var(--mut);font-size:17px}
+/* map */
+.map{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.map svg{width:100%;height:auto;display:block}
+/* plan */
+.plan{display:grid;grid-template-columns:1.1fr 1.5fr 1.5fr;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.plan>div{padding:22px 24px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.plan>div:nth-child(3n){border-right:0}
+.plan>div:nth-last-child(-n+3){border-bottom:0}
+.plan .hd{color:var(--mut);font-size:16px;font-weight:500;background:var(--panel)}
+.plan .w{font:400 28px/1.1 "Instrument Serif",serif}
+.plan p{color:var(--mut)}
+.dec{display:grid;gap:0;border-top:1px solid var(--line)}
+.dec>div{display:grid;grid-template-columns:110px 1fr 1.4fr;gap:20px;padding:30px 0;border-bottom:1px solid var(--line);align-items:center}
+.dec .i{font:italic 400 76px/1 "Instrument Serif",serif;color:var(--cob)}
+.dec .t{font:400 clamp(30px,3.2vw,42px)/1.05 "Instrument Serif",serif}
+.dec p{color:var(--mut)}
+.qa{display:grid;gap:14px}
+.qa details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 26px}
+.qa summary{cursor:pointer;font:400 clamp(24px,2.5vw,32px)/1.15 "Instrument Serif",serif;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa details p{color:var(--mut);margin-top:12px}
+.dont .card{border-color:#3a2330;background:#120B12}
+.dont h4{color:#FFB4C0}
+.frame{border-radius:22px;overflow:hidden;border:1px solid rgba(169,194,255,.28);box-shadow:0 60px 160px -60px rgba(61,99,255,.75);background:#000}
+.frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;min-height:560px}
+.films{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+.films figure{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.films video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.films figcaption{padding:16px 18px 18px;font-size:18px}
+.films figcaption span{display:block;color:var(--mut);font-size:16px}
+.btn{display:inline-block;background:var(--cob);color:#fff;text-decoration:none;font-weight:700;padding:16px 24px;border-radius:12px;font-size:18px;margin:8px 12px 0 0}
+.btn.l{background:transparent;border:1px solid rgba(169,194,255,.5)}
+footer{padding:90px 0 80px;color:var(--mut);font-size:16px}
+footer h3{margin-top:0;color:#fff}
+footer p{max-width:1050px;margin-top:12px}
+@media(max-width:900px){
+ body{font-size:18px} .glance,.grid2,.grid3,.vs,.films{grid-template-columns:1fr} section{padding-top:76px}
+ .bar{grid-template-columns:1fr;gap:6px} .fs{grid-template-columns:1fr;gap:6px} .fs .blk{width:100%!important;height:78px}
+ .plan{grid-template-columns:1fr} .plan>div{border-right:0!important;border-bottom:1px solid var(--line)!important} .plan .hd{display:none}
+ .plan .d1:before{content:"Days 1 to 30: ";color:#fff;font-weight:700} .plan .d2:before{content:"By day 90: ";color:#fff;font-weight:700}
+ .dec>div{grid-template-columns:70px 1fr} .dec p{grid-column:2} .dec .i{font-size:56px}
+ table,thead,tbody,tr,td{display:block} thead{display:none} tr{border:1px solid var(--line);border-radius:16px;margin-bottom:14px;padding:8px 4px;background:var(--panel)} td{border:0;padding:8px 14px;text-align:left!important;white-space:normal!important} td[data-l]:before{content:attr(data-l) ": ";color:var(--mut)}
+ .frame iframe{aspect-ratio:auto;height:78vh;min-height:520px} header{padding:70px 0 56px} .chap{gap:14px}
+}
+
+/* state cards, stages */
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;scroll-margin-top:90px}
+.st:target{border-color:var(--ice);box-shadow:0 0 0 2px var(--cob),0 40px 120px -50px rgba(61,99,255,.9)}
+.st-h{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.st-w{color:var(--ice);font-weight:700;font-size:16px}
+.st h4{font:400 clamp(40px,4vw,56px)/1 "Instrument Serif",serif;margin-top:4px}
+.st-cpc{text-align:right}.st-cpc b{display:block;font:400 clamp(40px,4vw,56px)/1 "Instrument Serif",serif;color:var(--ice)}.st-cpc span{color:var(--mut);font-size:15px;line-height:1.25;display:block;margin-top:4px}
+.st-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.st-g div{background:#0A0D18;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.st-g b{display:block;font:400 30px/1.05 "Instrument Serif",serif}.st-g span{color:var(--mut);font-size:15px;line-height:1.3;display:block;margin-top:4px}
+.lt{border-top:1px solid var(--line);margin-bottom:16px}
+.lr{display:grid;grid-template-columns:1.5fr .9fr .8fr .8fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;align-items:center}
+.lr b{text-align:right;font-weight:500}.lr.hd{color:var(--mut);font-size:15px}.lr.hd b{font-weight:500}.lr.tot{border-bottom:0}.lr.tot span,.lr.tot b{font-weight:700;color:var(--ice)}
+.st-f{color:var(--mut);font-size:16px;margin-top:8px}.st-f b{color:#fff}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px;position:relative}
+.stage.hot{background:linear-gradient(150deg,rgba(61,99,255,.34),var(--panel) 72%);border-color:rgba(169,194,255,.45)}
+.stage .sn{color:var(--ice);font-weight:700;font-size:16px}
+.stage h4{font:400 44px/1 "Instrument Serif",serif;margin:4px 0 2px}
+.stage .sm{color:var(--mut);font-size:16px;margin-bottom:18px}
+.stage .big{font:400 clamp(52px,5.2vw,76px)/1 "Instrument Serif",serif;color:#fff;margin-bottom:6px}
+.stage .big:after{content:" a month";font:500 17px Geist,sans-serif;color:var(--mut);letter-spacing:0}
+.stage p{color:var(--mut);margin-top:10px}.stage p b{color:#fff}.stage .gate{border-top:1px solid var(--line);padding-top:12px;margin-top:16px;font-size:16px}
+#mapstr{margin:70px 0 10px}
+.lr b i{font-style:normal}
+@media(max-width:900px){.lr b i{display:none}.stg,.stages{grid-template-columns:1fr}.lr{grid-template-columns:1.3fr .9fr .8fr .8fr;font-size:15px}.st{padding:22px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>ManageGo</b><a href="#answer">The answer</a><a href="#brand">Brand</a><a href="#google">Google</a><a href="#cmo">External CMO</a><a href="#goodies">Creative goodies</a></div></nav>
+
+<header><div class="wrap">
+<h1 class="ser">Clear exec summary. <i class="a">ManageGo marketing.</i></h1>
+<div class="rule"></div>
+<p class="lede">Google, brand and the external CMO RFP, organized by subject. Every number comes from the 25-slide plan, Google Keyword Planner or ManageGo's own published pages, pulled 22 Dec 2026.</p>
+<div class="glance">
+ <div class="tile"><div class="n ser">5 × 8</div><p>All five property jobs, connected to eight outside systems. No rival on the map has both.</p></div>
+ <div class="tile"><div class="n ser">$8 <i class="a">not $192</i></div><p>The forecast price of our clicks, against the top price of the category's main search term.</p></div>
+ <div class="tile"><div class="n ser">90%</div><p>About nine in ten category searches come from outside New York State. The plan is national, with ten focus states and three spending stages.</p></div>
+</div>
+</div></header>
+
+<section id="answer"><div class="wrap">
+<div class="chap"><div class="no">01</div><h2 class="ser">The answer, <i class="a">in one minute.</i></h2></div>
+<p class="sub">If the CEO remembers only this section, the meeting worked.</p>
+<div class="say"><span>Say this first</span><q>Property managers will not rip out their system. ManageGo does all five jobs and works with the system they already have. Sell one improvement first, then grow the account, in every state.</q></div>
+<h3>Three ways to grow</h3>
+<div class="grid3">
+ <div class="card"><h4>Win a new account</h4><p>Offer one module where it fits. Keep a full platform sale open for buyers ready to switch.</p></div>
+ <div class="card"><h4>Grow the account</h4><p>Prove the first result before offering another building or a second product.</p></div>
+ <div class="card"><h4>Stay useful in AI</h4><p>Let authorized users get reliable answers from ManageGo inside the tools they already use.</p></div>
+</div>
+<h3>Three decisions to ask for</h3>
+<div class="dec">
+ <div><div class="i">01</div><div class="t">Choose the expansion states</div><p>Go national from day one, with ten focus states. New York is the benchmark. California, Florida, Texas and New Jersey come next, then Illinois, Georgia, Ohio, North Carolina and Pennsylvania.</p></div>
+ <div><div class="i">02</div><div class="t">Set the spending limit</div><p>Release $6,000 for the first month of search and $4,000 for the first four new states when sales verifies lead quality. Agree the gates that open $13,800 a month for all ten states and $26,300 a month for the national program.</p></div>
+ <div><div class="i">03</div><div class="t">Name the pilot team</div><p>One commercial lead, one product owner and three customers willing to test the work.</p></div>
+</div>
+</div></section>
+
+<section id="brand"><div class="wrap">
+<div class="chap"><div class="no">02</div><h2 class="ser">Brand and <i class="a">positioning.</i></h2></div>
+<p class="sub">The product is strong. The brand hides the one thing a buyer needs to know before taking a call.</p>
+
+<h3>Where ManageGo sits</h3>
+<p class="h">Two measures, counted from each vendor's own pages: how many of five jobs a product covers, and how many outside core systems it connects to.</p>
+<div class="map"><svg viewBox="0 0 1180 620" role="img" aria-label="Positioning map: jobs covered against outside systems connected">
+ <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3D63FF" stop-opacity=".55"/><stop offset="1" stop-color="#3D63FF" stop-opacity="0"/></radialGradient></defs>
+ <rect x="110" y="30" width="1040" height="500" fill="#080B16" rx="14"/>
+ <rect x="630" y="30" width="520" height="250" fill="rgba(61,99,255,.10)" rx="14"/>
+ <line x1="110" y1="280" x2="1150" y2="280" stroke="#2A3558" stroke-dasharray="6 8"/><line x1="630" y1="30" x2="630" y2="530" stroke="#2A3558" stroke-dasharray="6 8"/>
+ <g fill="#AEB8CC" font-family="Geist,sans-serif" font-size="19">
+  <text x="130" y="64">Full suites: all five jobs, only on their own system</text>
+  <text x="130" y="512">Add-on tools: plug in, but cover two or three jobs</text>
+  <text x="650" y="64" fill="#A9C2FF">Five jobs and your system stays</text>
+  <text x="630" y="580" text-anchor="middle">Outside core systems it connects to</text>
+  <text x="110" y="556" text-anchor="middle">0</text><text x="500" y="556" text-anchor="middle">3</text><text x="760" y="556" text-anchor="middle">5</text><text x="1150" y="556" text-anchor="middle">8</text>
+  <text x="92" y="136" text-anchor="end">5</text><text x="92" y="336" text-anchor="end">3</text><text x="92" y="436" text-anchor="end">2</text>
+  <text transform="translate(34,290) rotate(-90)" text-anchor="middle">Jobs covered, of five</text>
+ </g>
+ <g font-family="Geist,sans-serif" font-size="19" fill="#F4F6FF">
+  <circle cx="110" cy="130" r="13" fill="#56658f"/><text x="134" y="124">Yardi, AppFolio, Buildium, DoorLoop,</text><text x="134" y="150">Rent Manager, Entrata, MRI</text>
+  <circle cx="500" cy="130" r="11" fill="#56658f"/><text x="500" y="104" text-anchor="middle">RealPage payments</text>
+  <circle cx="1020" cy="330" r="11" fill="#56658f"/><text x="1020" y="366" text-anchor="middle">Zego</text>
+  <circle cx="760" cy="330" r="11" fill="#56658f"/><text x="760" y="366" text-anchor="middle">EliseAI</text>
+  <circle cx="500" cy="330" r="11" fill="#56658f"/><text x="500" y="366" text-anchor="middle">aiAlex</text>
+  <circle cx="890" cy="430" r="11" fill="#56658f"/><text x="890" y="466" text-anchor="middle">Property Meld</text>
+  <circle cx="1150" cy="130" r="74" fill="url(#g)"/><circle cx="1150" cy="130" r="17" fill="#3D63FF" stroke="#fff" stroke-width="3"/>
+  <text x="1124" y="128" text-anchor="end" font-weight="700" font-size="26">ManageGo</text><text x="1124" y="156" text-anchor="end" fill="#A9C2FF">5 jobs, 8 systems</text>
+ </g>
+</svg></div>
+<p class="note">The five jobs: rent payments, maintenance, accounting, leasing, resident communication. Vendor-published counts, 22 Dec 2026. Do not say "the only one in the market": a missing published integration is not proof that none exists, and a single ManageGo module is a custom quote.</p>
+
+<h3>The problem and the line</h3>
+<div class="vs">
+ <div class="card now"><div class="lab">What the homepage says today</div><div class="q">“Make life simple.”</div><p style="margin-top:14px">A category promise. The buyer still does not know how much change is required.</p></div>
+ <div class="card next"><div class="lab">What the buyer needs to know</div><div class="q">Can I keep my software and add maintenance?</div><p style="margin-top:14px">Answer this first and the call is worth booking.</p></div>
+</div>
+<div class="say" style="margin-top:44px"><span>The proposed line</span><q>Keep what works. <i class="a">Automate the next step.</i></q></div>
+<p class="note">First half: the integration promise. Second half: the automation promise. They are also the two axes of the map.</p>
+
+<h3>The brand in four parts</h3>
+<div class="grid2">
+ <div class="card"><h4>Audience</h4><p>The property operator who cannot disrupt service to modernize.</p></div>
+ <div class="card"><h4>Purpose</h4><p>Give property teams more time to solve residents' problems and less time coordinating software.</p></div>
+ <div class="card"><h4>Promise</h4><p>Start with one job or the whole platform. Your team chooses what changes and keeps control.</p></div>
+ <div class="card"><h4>Voice</h4><p>A calm operator. State the result, name the uncertainty, offer the next step.</p></div>
+</div>
+
+<h3>Three reasons to believe</h3>
+<p class="h">Each one is already true on ManageGo's published pricing and FAQ. Nothing here is invented.</p>
+<div class="grid3">
+ <div class="card"><div class="big">Choice</div><p><b>Proof:</b> custom configurations and published bundles.</p><p style="margin-top:10px"><b>We say:</b> “Start with the part you need.”</p></div>
+ <div class="card"><div class="big">Transparency</div><p><b>Proof:</b> $1, $1.50 or $2 per unit a month, $200 minimum, no per-user or onboarding fees.</p><p style="margin-top:10px"><b>We say:</b> “See your minimum before you book a call.”</p></div>
+ <div class="card"><div class="big">Human support</div><p><b>Proof:</b> unlimited free training, online or in person.</p><p style="margin-top:10px"><b>We say:</b> “Your team can learn with a person, not just a manual.”</p></div>
+</div>
+<h3>What changes on the website</h3>
+<div class="grid3">
+ <div class="card"><h4>Add one workflow</h4><p>Check the system and edition. Show limits before the demo.</p></div>
+ <div class="card"><h4>Replace the platform</h4><p>Compare plans, the minimum price, migration and training.</p></div>
+ <div class="card"><h4>Already a customer</h4><p>Go directly to help or sign-in, out of the buyer's way.</p></div>
+</div>
+<p class="note">Identity: one mark (the top bar becomes the M), one blue, one voice. Screens and site are proposed designs with sample data.</p>
+</div></section>
+
+<section id="google"><div class="wrap">
+<div class="chap"><div class="no">03</div><h2 class="ser">Google <i class="a">strategy.</i></h2></div>
+<p class="sub">The revised plan. National from day one, ten focus states, and a staged path from $6,000 a month to a full national program.</p>
+<div class="say"><span>Say this</span><q>Rivals pay up to $192 for one click on the main term. We start where Google forecasts about $8, then scale state by state until the whole country is covered.</q></div>
+
+<h3>The size of the prize</h3>
+<div class="glance" style="margin-top:22px">
+ <div class="tile"><div class="n ser">26.26 million</div><p>renter homes in the ten focus states. That is 56% of the 46.55 million in the United States.</p></div>
+ <div class="tile"><div class="n ser">35,806</div><p>residential property manager offices in the ten states, 59% of the 60,818 nationwide. These are the buyers.</p></div>
+ <div class="tile"><div class="n ser">13.29 million</div><p>of those renter homes are in buildings with five or more units, 59% of the national total.</p></div>
+</div>
+<p class="note">US Census Bureau: <a href="https://data.census.gov/table/ACSDT1Y2025.B25003">American Community Survey 2025, table B25003</a> and <a href="https://data.census.gov/table/ACSDT1Y2025.B25032">B25032</a>; <a href="https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html">County Business Patterns 2023</a>, industry 531311, residential property managers. Survey estimates.</p>
+</div>
+
+<div id="mapstr"><div id="mapstr-mount"></div></div>
+
+<div class="wrap">
+<h3>Audience by state</h3>
+<p class="h">Renter homes in each focus state, with the number of residential property manager offices that serve them.</p>
+<div class="bars"><div class='bar us'><div class='l'>California<small>10,249 property manager offices</small></div><div class='t'><div class='f' style='width:100.0%'></div><div class='v' style='right:0'>6.16 million</div></div></div><div class='bar us'><div class='l'>Texas<small>4,939 property manager offices</small></div><div class='t'><div class='f' style='width:70.4%'></div><div class='v' style='left:70.4%'>4.33 million</div></div></div><div class='bar us'><div class='l'>New York<small>5,734 property manager offices</small></div><div class='t'><div class='f' style='width:58.8%'></div><div class='v' style='left:58.8%'>3.62 million</div></div></div><div class='bar us'><div class='l'>Florida<small>5,377 property manager offices</small></div><div class='t'><div class='f' style='width:48.4%'></div><div class='v' style='left:48.4%'>2.98 million</div></div></div><div class='bar'><div class='l'>Pennsylvania<small>1,337 property manager offices</small></div><div class='t'><div class='f' style='width:27.1%'></div><div class='v' style='left:27.1%'>1.67 million</div></div></div><div class='bar'><div class='l'>Illinois<small>1,464 property manager offices</small></div><div class='t'><div class='f' style='width:26.9%'></div><div class='v' style='left:26.9%'>1.66 million</div></div></div><div class='bar'><div class='l'>Ohio<small>1,469 property manager offices</small></div><div class='t'><div class='f' style='width:26.2%'></div><div class='v' style='left:26.2%'>1.61 million</div></div></div><div class='bar'><div class='l'>North Carolina<small>2,039 property manager offices</small></div><div class='t'><div class='f' style='width:24.3%'></div><div class='v' style='left:24.3%'>1.50 million</div></div></div><div class='bar'><div class='l'>Georgia<small>1,776 property manager offices</small></div><div class='t'><div class='f' style='width:23.4%'></div><div class='v' style='left:23.4%'>1.44 million</div></div></div><div class='bar us'><div class='l'>New Jersey<small>1,422 property manager offices</small></div><div class='t'><div class='f' style='width:20.9%'></div><div class='v' style='left:20.9%'>1.29 million</div></div></div></div>
+<p class="note">US Census Bureau, American Community Survey 2025 and County Business Patterns 2023.</p>
+
+<h3 id="state-cards">Ten state data cards</h3>
+<p class="h">Audience from the US Census Bureau. Searches, prices and 30-day forecasts from Google Keyword Planner, pulled 22 Dec 2026, at a $30 maximum bid with exact and phrase match. Forecasts, not results.</p>
+<div class="stg"><article class="st" id="st-ny"><div class="st-h"><div><div class="st-w">Home benchmark</div><h4>New York</h4></div><div class="st-cpc"><b>$8.44</b><span>forecast click,<br>category terms</span></div></div>
+<div class="st-g"><div><b>3.62 million</b><span>renter homes, 46.0% of households</span></div><div><b>2.30 million</b><span>in buildings with five or more units</span></div><div><b>5,734</b><span>residential property manager offices</span></div><div><b>2,080</b><span>category searches a month</span></div></div>
+<div class="lt"><div class="lr hd"><span>Google forecast, 30 days</span><b>Clicks</b><b>Cost</b><b>Per click</b></div><div class='lr'><span>Category terms</span><b>125<i> clicks</i></b><b>$1,055</b><b>$8.44</b></div><div class='lr'><span>Rent collection</span><b>48<i> clicks</i></b><b>$411</b><b>$8.64</b></div><div class='lr'><span>Maintenance and AI</span><b>30<i> clicks</i></b><b>$438</b><b>$14.45</b></div><div class='lr'><span>Rival comparisons</span><b>1<i> click</i></b><b>$15</b><b>$17.83</b></div><div class="lr tot"><span>All four lanes</span><b>204 clicks</b><b>$1,919</b><b>$9.41</b></div></div>
+<p class="st-f"><b>Focus areas:</b> New York (2,310,907), Buffalo (66,710), Rochester (55,119) renter homes.</p>
+<p class="st-f"><b>Main term price:</b> $18 to $167 for a top-of-page click on “property management software” (1,000 searches a month). Median rent $1,704.</p></article><article class="st" id="st-ca"><div class="st-h"><div><div class="st-w">First four states</div><h4>California</h4></div><div class="st-cpc"><b>$8.01</b><span>forecast click,<br>category terms</span></div></div>
+<div class="st-g"><div><b>6.16 million</b><span>renter homes, 44.3% of households</span></div><div><b>3.05 million</b><span>in buildings with five or more units</span></div><div><b>10,249</b><span>residential property manager offices</span></div><div><b>2,500</b><span>category searches a month</span></div></div>
+<div class="lt"><div class="lr hd"><span>Google forecast, 30 days</span><b>Clicks</b><b>Cost</b><b>Per click</b></div><div class='lr'><span>Category terms</span><b>195<i> clicks</i></b><b>$1,561</b><b>$8.01</b></div><div class='lr'><span>Rent collection</span><b>36<i> clicks</i></b><b>$295</b><b>$8.27</b></div><div class='lr'><span>Maintenance and AI</span><b>20<i> clicks</i></b><b>$306</b><b>$15.18</b></div><div class='lr'><span>Rival comparisons</span><b>2<i> clicks</i></b><b>$43</b><b>$17.42</b></div><div class="lr tot"><span>All four lanes</span><b>253 clicks</b><b>$2,205</b><b>$8.72</b></div></div>
+<p class="st-f"><b>Focus areas:</b> Los Angeles (974,041), San Diego (284,883), San Francisco (245,610) renter homes.</p>
+<p class="st-f"><b>Main term price:</b> $14 to $166 for a top-of-page click on “property management software” (1,900 searches a month). Median rent $2,160.</p></article><article class="st" id="st-fl"><div class="st-h"><div><div class="st-w">First four states</div><h4>Florida</h4></div><div class="st-cpc"><b>$7.94</b><span>forecast click,<br>category terms</span></div></div>
+<div class="st-g"><div><b>2.98 million</b><span>renter homes, 32.0% of households</span></div><div><b>1.53 million</b><span>in buildings with five or more units</span></div><div><b>5,377</b><span>residential property manager offices</span></div><div><b>1,400</b><span>category searches a month</span></div></div>
+<div class="lt"><div class="lr hd"><span>Google forecast, 30 days</span><b>Clicks</b><b>Cost</b><b>Per click</b></div><div class='lr'><span>Category terms</span><b>139<i> clicks</i></b><b>$1,105</b><b>$7.94</b></div><div class='lr'><span>Rent collection</span><b>34<i> clicks</i></b><b>$322</b><b>$9.33</b></div><div class='lr'><span>Maintenance and AI</span><b>15<i> clicks</i></b><b>$236</b><b>$15.81</b></div><div class='lr'><span>Rival comparisons</span><b>1<i> click</i></b><b>$13</b><b>$23.86</b></div><div class="lr tot"><span>All four lanes</span><b>189 clicks</b><b>$1,676</b><b>$8.87</b></div></div>
+<p class="st-f"><b>Focus areas:</b> Jacksonville (169,123), Miami (139,965), Tampa (86,636) renter homes.</p>
+<p class="st-f"><b>Main term price:</b> $21 to $217 for a top-of-page click on “property management software” (1,000 searches a month). Median rent $1,866.</p></article><article class="st" id="st-tx"><div class="st-h"><div><div class="st-w">First four states</div><h4>Texas</h4></div><div class="st-cpc"><b>$8.35</b><span>forecast click,<br>category terms</span></div></div>
+<div class="st-g"><div><b>4.33 million</b><span>renter homes, 37.3% of households</span></div><div><b>2.28 million</b><span>in buildings with five or more units</span></div><div><b>4,939</b><span>residential property manager offices</span></div><div><b>1,390</b><span>category searches a month</span></div></div>
+<div class="lt"><div class="lr hd"><span>Google forecast, 30 days</span><b>Clicks</b><b>Cost</b><b>Per click</b></div><div class='lr'><span>Category terms</span><b>121<i> clicks</i></b><b>$1,009</b><b>$8.35</b></div><div class='lr'><span>Rent collection</span><b>33<i> clicks</i></b><b>$309</b><b>$9.32</b></div><div class='lr'><span>Maintenance and AI</span><b>17<i> clicks</i></b><b>$264</b><b>$15.36</b></div><div class='lr'><span>Rival comparisons</span><b>1<i> click</i></b><b>$22</b><b>$21.72</b></div><div class="lr tot"><span>All four lanes</span><b>172 clicks</b><b>$1,604</b><b>$9.33</b></div></div>
+<p class="st-f"><b>Focus areas:</b> Houston (551,003), Dallas (312,202), Austin (290,494) renter homes.</p>
+<p class="st-f"><b>Main term price:</b> $20 to $200 for a top-of-page click on “property management software” (1,000 searches a month). Median rent $1,515.</p></article><article class="st" id="st-nj"><div class="st-h"><div><div class="st-w">First four states</div><h4>New Jersey</h4></div><div class="st-cpc"><b>$8.47</b><span>forecast click,<br>category terms</span></div></div>
+<div class="st-g"><div><b>1.29 million</b><span>renter homes, 36.2% of households</span></div><div><b>0.66 million</b><span>in buildings with five or more units</span></div><div><b>1,422</b><span>residential property manager offices</span></div><div><b>730</b><span>category searches a month</span></div></div>
+<div class="lt"><div class="lr hd"><span>Google forecast, 30 days</span><b>Clicks</b><b>Cost</b><b>Per click</b></div><div class='lr'><span>Category terms</span><b>49<i> clicks</i></b><b>$415</b><b>$8.47</b></div><div class='lr'><span>Rent collection</span><b>26<i> clicks</i></b><b>$211</b><b>$7.98</b></div><div class='lr'><span>Maintenance and AI</span><b>12<i> clicks</i></b><b>$155</b><b>$13.48</b></div><div class='lr'><span>Rival comparisons</span><b>0<i> clicks</i></b><b>$6</b><b>$15.33</b></div><div class="lr tot"><span>All four lanes</span><b>87 clicks</b><b>$787</b><b>$9.05</b></div></div>
+<p class="st-f"><b>Focus areas:</b> Jersey City (95,050), Newark (83,264), Paterson (33,213) renter homes.</p>
+<p class="st-f"><b>Main term price:</b> $26 to $194 for a top-of-page click on “property management software” (390 searches a month). Median rent $1,885.</p></article><article class="st" id="st-il"><div class="st-h"><div><div class="st-w">Next five states</div><h4>Illinois</h4></div><div class="st-cpc"><b>$5.70</b><span>forecast click,<br>category terms</span></div></div>
+<div class="st-g"><div><b>1.66 million</b><span>renter homes, 32.2% of households</span></div><div><b>0.86 million</b><span>in buildings with five or more units</span></div><div><b>1,464</b><span>residential property manager offices</span></div><div><b>680</b><span>category searches a month</span></div></div>
+<div class="lt"><div class="lr hd"><span>Google forecast, 30 days</span><b>Clicks</b><b>Cost</b><b>Per click</b></div><div class='lr'><span>Category terms</span><b>74<i> clicks</i></b><b>$422</b><b>$5.70</b></div><div class='lr'><span>Rent collection</span><b>20<i> clicks</i></b><b>$174</b><b>$8.74</b></div><div class='lr'><span>Maintenance and AI</span><b>6<i> clicks</i></b><b>$97</b><b>$15.58</b></div><div class='lr'><span>Rival comparisons</span><b>1<i> click</i></b><b>$13</b><b>$19.18</b></div><div class="lr tot"><span>All four lanes</span><b>101 clicks</b><b>$706</b><b>$6.99</b></div></div>
+<p class="st-f"><b>Focus areas:</b> Chicago (623,476), Champaign (27,974), Rockford (27,122) renter homes.</p>
+<p class="st-f"><b>Main term price:</b> $19 to $121 for a top-of-page click on “property management software” (480 searches a month). Median rent $1,419.</p></article><article class="st" id="st-ga"><div class="st-h"><div><div class="st-w">Next five states</div><h4>Georgia</h4></div><div class="st-cpc"><b>$7.48</b><span>forecast click,<br>category terms</span></div></div>
+<div class="st-g"><div><b>1.44 million</b><span>renter homes, 33.8% of households</span></div><div><b>0.62 million</b><span>in buildings with five or more units</span></div><div><b>1,776</b><span>residential property manager offices</span></div><div><b>670</b><span>category searches a month</span></div></div>
+<div class="lt"><div class="lr hd"><span>Google forecast, 30 days</span><b>Clicks</b><b>Cost</b><b>Per click</b></div><div class='lr'><span>Category terms</span><b>52<i> clicks</i></b><b>$388</b><b>$7.48</b></div><div class='lr'><span>Rent collection</span><b>19<i> clicks</i></b><b>$181</b><b>$9.72</b></div><div class='lr'><span>Maintenance and AI</span><b>6<i> clicks</i></b><b>$83</b><b>$13.17</b></div><div class='lr'><span>Rival comparisons</span><b>1<i> click</i></b><b>$10</b><b>$20.35</b></div><div class="lr tot"><span>All four lanes</span><b>78 clicks</b><b>$662</b><b>$8.49</b></div></div>
+<p class="st-f"><b>Focus areas:</b> Atlanta (140,377), Columbus (36,787), Augusta-Richmond County (36,483) renter homes.</p>
+<p class="st-f"><b>Main term price:</b> $19 to $113 for a top-of-page click on “property management software” (480 searches a month). Median rent $1,575.</p></article><article class="st" id="st-oh"><div class="st-h"><div><div class="st-w">Next five states</div><h4>Ohio</h4></div><div class="st-cpc"><b>$7.13</b><span>forecast click,<br>category terms</span></div></div>
+<div class="st-g"><div><b>1.61 million</b><span>renter homes, 32.6% of households</span></div><div><b>0.70 million</b><span>in buildings with five or more units</span></div><div><b>1,469</b><span>residential property manager offices</span></div><div><b>640</b><span>category searches a month</span></div></div>
+<div class="lt"><div class="lr hd"><span>Google forecast, 30 days</span><b>Clicks</b><b>Cost</b><b>Per click</b></div><div class='lr'><span>Category terms</span><b>64<i> clicks</i></b><b>$460</b><b>$7.13</b></div><div class='lr'><span>Rent collection</span><b>33<i> clicks</i></b><b>$245</b><b>$7.41</b></div><div class='lr'><span>Maintenance and AI</span><b>5<i> clicks</i></b><b>$76</b><b>$15.39</b></div><div class='lr'><span>Rival comparisons</span><b>0<i> clicks</i></b><b>$1</b><b>$15.17</b></div><div class="lr tot"><span>All four lanes</span><b>102 clicks</b><b>$782</b><b>$7.67</b></div></div>
+<p class="st-f"><b>Focus areas:</b> Columbus (228,895), Cleveland (97,956), Cincinnati (90,898) renter homes.</p>
+<p class="st-f"><b>Main term price:</b> $22 to $199 for a top-of-page click on “property management software” (480 searches a month). Median rent $1,155.</p></article><article class="st" id="st-nc"><div class="st-h"><div><div class="st-w">Next five states</div><h4>North Carolina</h4></div><div class="st-cpc"><b>$7.82</b><span>forecast click,<br>category terms</span></div></div>
+<div class="st-g"><div><b>1.50 million</b><span>renter homes, 33.0% of households</span></div><div><b>0.63 million</b><span>in buildings with five or more units</span></div><div><b>2,039</b><span>residential property manager offices</span></div><div><b>630</b><span>category searches a month</span></div></div>
+<div class="lt"><div class="lr hd"><span>Google forecast, 30 days</span><b>Clicks</b><b>Cost</b><b>Per click</b></div><div class='lr'><span>Category terms</span><b>56<i> clicks</i></b><b>$440</b><b>$7.82</b></div><div class='lr'><span>Rent collection</span><b>27<i> clicks</i></b><b>$225</b><b>$8.21</b></div><div class='lr'><span>Maintenance and AI</span><b>8<i> clicks</i></b><b>$155</b><b>$20.28</b></div><div class='lr'><span>Rival comparisons</span><b>0<i> clicks</i></b><b>$4</b><b>$15.23</b></div><div class="lr tot"><span>All four lanes</span><b>91 clicks</b><b>$824</b><b>$9.05</b></div></div>
+<p class="st-f"><b>Focus areas:</b> Charlotte (194,876), Raleigh (115,709), Durham (67,470) renter homes.</p>
+<p class="st-f"><b>Main term price:</b> $19 to $239 for a top-of-page click on “property management software” (480 searches a month). Median rent $1,412.</p></article><article class="st" id="st-pa"><div class="st-h"><div><div class="st-w">Next five states</div><h4>Pennsylvania</h4></div><div class="st-cpc"><b>$6.63</b><span>forecast click,<br>category terms</span></div></div>
+<div class="st-g"><div><b>1.67 million</b><span>renter homes, 30.8% of households</span></div><div><b>0.66 million</b><span>in buildings with five or more units</span></div><div><b>1,337</b><span>residential property manager offices</span></div><div><b>550</b><span>category searches a month</span></div></div>
+<div class="lt"><div class="lr hd"><span>Google forecast, 30 days</span><b>Clicks</b><b>Cost</b><b>Per click</b></div><div class='lr'><span>Category terms</span><b>65<i> clicks</i></b><b>$432</b><b>$6.63</b></div><div class='lr'><span>Rent collection</span><b>32<i> clicks</i></b><b>$261</b><b>$8.20</b></div><div class='lr'><span>Maintenance and AI</span><b>6<i> clicks</i></b><b>$93</b><b>$16.51</b></div><div class='lr'><span>Rival comparisons</span><b>0<i> clicks</i></b><b>$3</b><b>$15.63</b></div><div class="lr tot"><span>All four lanes</span><b>103 clicks</b><b>$789</b><b>$7.66</b></div></div>
+<p class="st-f"><b>Focus areas:</b> Philadelphia (345,560), Pittsburgh (84,543), Allentown (26,702) renter homes.</p>
+<p class="st-f"><b>Main term price:</b> $17 to $132 for a top-of-page click on “property management software” (390 searches a month). Median rent $1,329.</p></article></div>
+
+<h3>What a click costs</h3>
+<p class="h">Grey bars: the top of Google's price range for a top-of-page click in the auctions rivals compete in. Blue bars: Google's forecast average for our lanes.</p>
+<div class="bars">
+ <div class="bar"><div class="l">“best property management software”</div><div class="t"><div class="f" style="width:100%"></div><div class="v" style="right:0">$258</div></div></div>
+ <div class="bar"><div class="l">“property management software”<small>the main term, 14,800 searches a month</small></div><div class="t"><div class="f" style="width:74.4%"></div><div class="v" style="left:74.4%">$192</div></div></div>
+ <div class="bar"><div class="l">“appfolio pricing”</div><div class="t"><div class="f" style="width:51.2%"></div><div class="v" style="left:51.2%">$132</div></div></div>
+ <div class="bar"><div class="l">“online rent collection”</div><div class="t"><div class="f" style="width:37.2%"></div><div class="v" style="left:37.2%">$96</div></div></div>
+ <div class="bar us"><div class="l">Our maintenance and AI lane<small>forecast average</small></div><div class="t"><div class="f" style="width:5.8%"></div><div class="v" style="left:5.8%">about $15</div></div></div>
+ <div class="bar us"><div class="l">Our rent collection lane<small>forecast average</small></div><div class="t"><div class="f" style="width:3.3%"></div><div class="v" style="left:3.3%">about $8</div></div></div>
+ <div class="bar us"><div class="l">Our category lane, state by state<small>forecast average, $5.70 to $8.47</small></div><div class="t"><div class="f" style="width:3.3%"></div><div class="v" style="left:3.3%">about $8</div></div></div>
+</div>
+<p class="note">Source: Google Keyword Planner, 22 Dec 2026. Top-of-range prices are what the most aggressive advertisers have paid. Our figures assume a $30 maximum bid with exact and phrase match.</p>
+
+<h3>Cost per click on the real terms</h3>
+<p class="h">United States, average monthly searches and Google's low to high range for a top-of-page click.</p>
+<table>
+<thead><tr><th>Search term</th><th class="n">Searches a month</th><th class="n">Top-of-page price</th></tr></thead>
+<tbody><tr><td><b>property management software</b></td><td class='n' data-l='Searches a month'>14,800</td><td class='n' data-l='Top-of-page price'>$19 to $192</td></tr><tr><td><b>best property management software</b></td><td class='n' data-l='Searches a month'>1,000</td><td class='n' data-l='Top-of-page price'>$25 to $258</td></tr><tr><td><b>rental property management software</b></td><td class='n' data-l='Searches a month'>1,000</td><td class='n' data-l='Top-of-page price'>$17 to $113</td></tr><tr><td><b>property management app</b></td><td class='n' data-l='Searches a month'>1,900</td><td class='n' data-l='Top-of-page price'>$13 to $94</td></tr><tr><td><b>property management accounting software</b></td><td class='n' data-l='Searches a month'>880</td><td class='n' data-l='Top-of-page price'>$25 to $150</td></tr><tr><td><b>property management software for small landlords</b></td><td class='n' data-l='Searches a month'>720</td><td class='n' data-l='Top-of-page price'>$19 to $165</td></tr><tr><td><b>landlord software</b></td><td class='n' data-l='Searches a month'>590</td><td class='n' data-l='Top-of-page price'>$13 to $102</td></tr><tr><td><b>appfolio pricing</b></td><td class='n' data-l='Searches a month'>880</td><td class='n' data-l='Top-of-page price'>$20 to $132</td></tr><tr><td><b>buildium pricing</b></td><td class='n' data-l='Searches a month'>390</td><td class='n' data-l='Top-of-page price'>$10 to $98</td></tr><tr><td><b>appfolio vs buildium</b></td><td class='n' data-l='Searches a month'>260</td><td class='n' data-l='Top-of-page price'>$25 to $197</td></tr><tr><td><b>online rent collection</b></td><td class='n' data-l='Searches a month'>390</td><td class='n' data-l='Top-of-page price'>$17 to $96</td></tr><tr><td><b>rent collection software</b></td><td class='n' data-l='Searches a month'>260</td><td class='n' data-l='Top-of-page price'>$17 to $92</td></tr><tr><td><b>property management maintenance software</b></td><td class='n' data-l='Searches a month'>210</td><td class='n' data-l='Top-of-page price'>$22 to $181</td></tr><tr><td><b>maintenance work order software</b></td><td class='n' data-l='Searches a month'>170</td><td class='n' data-l='Top-of-page price'>$25 to $139</td></tr><tr><td><b>ai property management</b></td><td class='n' data-l='Searches a month'>320</td><td class='n' data-l='Top-of-page price'>$8 to $45</td></tr><tr><td><b>ai property management software</b></td><td class='n' data-l='Searches a month'>170</td><td class='n' data-l='Top-of-page price'>$11 to $82</td></tr></tbody></table>
+<p class="note">Google Keyword Planner, average of Dec 2025 to Nov 2026. Rival brand names (AppFolio 135,000 searches, Yardi 49,500, Buildium 40,500) and resident terms such as “rent payment app” are left out on purpose: most of that traffic is people logging in or paying rent, not buyers.</p>
+
+<h3>What rivals do</h3>
+<p class="h">Estimated paid search visits a month. Rival spend is not public, so never quote a spend figure.</p>
+<div class="bars">
+ <div class="bar"><div class="l">AppFolio</div><div class="t"><div class="f" style="width:100%"></div><div class="v" style="right:0">115,000</div></div></div>
+ <div class="bar"><div class="l">Buildium</div><div class="t"><div class="f" style="width:28.7%"></div><div class="v" style="left:28.7%">33,000</div></div></div>
+ <div class="bar"><div class="l">DoorLoop</div><div class="t"><div class="f" style="width:27.8%"></div><div class="v" style="left:27.8%">32,000</div></div></div>
+ <div class="bar"><div class="l">RealPage</div><div class="t"><div class="f" style="width:10.4%"></div><div class="v" style="left:10.4%">12,000</div></div></div>
+ <div class="bar"><div class="l">Entrata</div><div class="t"><div class="f" style="width:4.3%"></div><div class="v" style="left:4.3%">5,000</div></div></div>
+ <div class="bar"><div class="l">Rent Manager</div><div class="t"><div class="f" style="width:3.9%"></div><div class="v" style="left:3.9%">4,500</div></div></div>
+ <div class="bar us"><div class="l">ManageGo</div><div class="t"><div class="f" style="width:0.5%"></div><div class="v" style="left:.5%">appears to buy none</div></div></div>
+</div>
+<p class="note">Similarweb estimates, Oct 2026, including clicks on each rival's own brand name.</p>
+
+<h3>The plan in three stages</h3>
+<p class="h">Each stage is released only when the one before it proves itself. All click and cost figures are Google's 30-day forecasts.</p>
+<div class="stages">
+ <div class="stage"><div class="sn">Stage 1</div><h4>Prove</h4><div class="sm">Month 1</div><div class="big">$6,000</div><p><b>About 620 clicks</b> at about $10. Three national lanes plus category terms in New York, the benchmark.</p><p class="gate"><b>Gate:</b> sales verifies lead quality.</p></div>
+ <div class="stage"><div class="sn">Stage 2</div><h4>Expand</h4><div class="sm">Months 2 and 3</div><div class="big">$13,800</div><p><b>About 1,580 clicks</b> a month once all ten states are open. Month 2 adds California, Florida, Texas and New Jersey with the next $4,000 (504 clicks). Month 3 adds five more states.</p><p class="gate"><b>Gate:</b> cost per qualified meeting holds outside New York.</p></div>
+ <div class="stage hot"><div class="sn">Stage 3</div><h4>National</h4><div class="sm">From month 4</div><div class="big">$26,300</div><p><b>About 2,810 clicks</b> a month at about $9. Every lane nationwide (2,090 clicks for $17,400) plus wider software terms (724 clicks for $8,900).</p><p class="gate"><b>Gate:</b> payback proven in stage 2.</p></div>
+</div>
+<p class="note">The ten states alone carry 65% of the national category forecast (940 of 1,453 clicks). Where the plan stops: raising the maximum bid from $30 to $120 adds only about 440 clicks a month and costs about $31,500 more, so stage 3 holds the $30 bid.</p>
+
+<h3>Year one, if every gate is passed</h3>
+<p class="h">Twelve months on the staged path, using Google's forecasts and the same three planning assumptions.</p>
+<div class="funnel">
+ <div class="fs"><div class="blk"><b>28,700</b><span>clicks</span></div><div class="meta"><b>About $267,000 in media</b><span>month 1, the two expansion months, then nine national months</span></div></div>
+ <div class="fs"><div class="blk"><b>860</b><span>leads</span></div><div class="meta"><b>3% of clicks</b><span>ask for a demo</span></div></div>
+ <div class="fs"><div class="blk"><b>340</b><span>qualified meetings</span></div><div class="meta"><b>40% of leads</b><span>fit the portfolio size</span></div></div>
+ <div class="fs"><div class="blk"><b>69</b><span>new accounts</span></div><div class="meta"><b>About $3,880 each</b><span>if 20% of meetings buy</span></div></div>
+</div>
+<div class="grid2" style="margin-top:30px">
+ <div class="card"><div class="big">$1.24 million a year</div><p>What 69 accounts are worth at list price if the average account has 1,000 units ($18,000 a year each).</p></div>
+ <div class="card"><div class="big">$279,000 a year</div><p>The same 69 accounts at the break-even size of 225 units. Account size decides the return, which is why leads are qualified by portfolio.</p></div>
+</div>
+<p class="note">Arithmetic on Google's forecasts, not a forecast of results. The 3%, 40% and 20% rates are planning assumptions, replaced with ManageGo's own numbers after 30 days. Subscription value excludes payment fees and discounts.</p>
+
+<h3>Month one in detail</h3>
+<table>
+<thead><tr><th>Lane</th><th>Why ManageGo can win it</th><th class="n">Google forecast, 30 days</th><th class="n">Budget</th></tr></thead>
+<tbody>
+<tr class="hi"><td><b>Rent collection, national</b></td><td data-l="Why">Payments can be added without replacing a system.</td><td class="n" data-l="Forecast">461 clicks at $8</td><td class="n" data-l="Budget"><b class="m">$3,500</b></td></tr>
+<tr><td><b>Maintenance and AI terms, national</b></td><td data-l="Why">They match the promise: automate the next step.</td><td class="n" data-l="Forecast">168 clicks at $15</td><td class="n" data-l="Budget"><b class="m">$1,000</b></td></tr>
+<tr><td><b>Rival pricing and comparisons, national</b></td><td data-l="Why">These buyers are choosing now. Show the price.</td><td class="n" data-l="Forecast">9 to 25 clicks</td><td class="n" data-l="Budget"><b class="m">$400</b></td></tr>
+<tr><td><b>Category terms, New York</b></td><td data-l="Why">The home benchmark. Every new state is measured against it.</td><td class="n" data-l="Forecast">127 clicks at $8</td><td class="n" data-l="Budget"><b class="m">$1,100</b></td></tr>
+<tr class="hi"><td><b>Category terms, first four states</b></td><td data-l="Why">California, Florida, Texas, New Jersey: the largest demand outside New York.</td><td class="n" data-l="Forecast">504 clicks at $8</td><td class="n" data-l="Budget"><b class="m">Next $4,000</b></td></tr>
+<tr><td><b>Category terms, next five states</b></td><td data-l="Why">Illinois, Georgia, Ohio, North Carolina, Pennsylvania.</td><td class="n" data-l="Forecast">311 clicks for $2,140</td><td class="n" data-l="Budget">Stage 2</td></tr>
+<tr class="dim"><td>Yardi, Rent Manager integrations</td><td data-l="Why">340 searches a month. Too small for ads. Answer it on the site and in AI.</td><td class="n" data-l="Forecast">1 click a month</td><td class="n" data-l="Budget">$0</td></tr>
+<tr class="dim"><td>Main category term, national</td><td data-l="Why">Most expensive and mostly research. It fell from 22,200 searches in March to 6,600 in November. Opens in stage 3.</td><td class="n" data-l="Forecast">1,453 clicks at $7</td><td class="n" data-l="Budget">Stage 3</td></tr>
+</tbody></table>
+<p class="note">Month one is $6,000, and $4,900 of it runs nationwide. Forecasts assume a $30 maximum bid and no budget cap; the first $6,000 buys about 620 of the clicks.</p>
+
+<h3>The month-one funnel</h3>
+<p class="h">What the first $6,000 could buy.</p>
+<div class="funnel">
+ <div class="fs"><div class="blk"><b>620</b><span>clicks</span></div><div class="meta"><b>About $10 each</b><span>the lane budgets at Google's forecast prices</span></div></div>
+ <div class="fs"><div class="blk"><b>19</b><span>leads</span></div><div class="meta"><b>About $320 each</b><span>if 3% of clicks ask for a demo</span></div></div>
+ <div class="fs"><div class="blk"><b>7 to 8</b><span>qualified meetings</span></div><div class="meta"><b>About $800 each</b><span>if 40% fit the portfolio size</span></div></div>
+ <div class="fs"><div class="blk"><b>1 to 2</b><span>accounts</span></div><div class="meta"><b>About $4,000 each</b><span>if 20% of meetings buy</span></div></div>
+</div>
+<div class="grid3" style="margin-top:30px">
+ <div class="card"><div class="big">$18,000</div><p>A year from one 1,000-unit account at $1.50 per unit a month, list price.</p></div>
+ <div class="card"><div class="big">225 units</div><p>Break-even. An account that size repays about $4,000 in year one. An account on the $200 minimum takes 20 months.</p></div>
+ <div class="card"><div class="big">3 numbers</div><p>to replace with ManageGo's own after 30 days: demo rate, qualified rate, close rate.</p></div>
+</div>
+
+<h3>Two searches, two ads</h3>
+<div class="grid2">
+ <div class="card"><h4>Lead ad: rent collection</h4><p><b>Online rent collection | From $1 per unit a month.</b> No onboarding fee. Free training online or in person. $200 monthly minimum.</p></div>
+ <div class="card"><h4>Comparison ad: price</h4><p>A buyer researching a rival's price sees ManageGo's published price. The rival's name appears only in the search, never in the ad.</p></div>
+</div>
+<p class="note">Ad concepts, not active ads. <a href="../final/files/ManageGo-Search-Preview.pdf">Open the eight desktop and mobile previews</a>.</p>
+</div></section>
+
+<section id="cmo"><div class="wrap">
+<div class="chap"><div class="no">04</div><h2 class="ser">External CMO: <i class="a">what we would run.</i></h2></div>
+<p class="sub">One owner for brand, demand and the handoff to sales, with spending released only against proof.</p>
+
+<h3>The first 90 days</h3>
+<div class="plan">
+ <div class="hd">Workstream</div><div class="hd">Days 1 to 30</div><div class="hd">By day 90</div>
+ <div class="w">Brand and website</div><div class="d1"><p>Test the two buying paths with operators. Publish three verified proof pages.</p></div><div class="d2"><p>Test the new site against the old one by buyer type. Compare qualified demo rates.</p></div>
+ <div class="w">Sales and marketing</div><div class="d1"><p>Open four search lanes with $6,000, three of them national. Test outreach to 20 new portfolios.</p></div><div class="d2"><p>Open all ten focus states, about $13,800 a month, once sales verifies lead quality. Track deal quality too.</p></div>
+ <div class="w">Product and AI</div><div class="d1"><p>Map paid usage. Validate permissions in a sandbox.</p></div><div class="d2"><p>Aim to cut lookup time to one-fifth of the manual time, with zero access errors.</p></div>
+</div>
+
+<h3>Growth inside today's accounts</h3>
+<div class="grid2">
+ <div class="card"><div class="big">500,000 units</div><p>Reported by ManageGo. First establish how many are active, billed and eligible for an upgrade.</p>
+  <ul class="pts" style="margin-top:18px"><li><b>Paid for but unused:</b> train the team. Measure renewal, not new revenue.</li><li><b>Used in one building:</b> offer the same workflow to the rest of the portfolio.</li><li><b>Another job still done by hand:</b> test a second paid module against the cost of serving it.</li></ul></div>
+ <div class="card"><div class="big">2.5 × 2 × 2 = 10×</div><p>Paying accounts, billed units per account, revenue per unit. One possible combination, not a forecast.</p><p style="margin-top:14px">At list prices, Basic to Premium doubles the fee per unit. Even that would leave ManageGo needing five times as many billed units.</p></div>
+</div>
+
+<h3>AI: stay reachable</h3>
+<div class="grid3">
+ <div class="card"><h4>The risk</h4><p>Six rivals already offer AI connectors: AppFolio, Yardi, DoorLoop, Rentvine, Rent Manager and RealPage.</p></div>
+ <div class="card"><h4>AI search</h4><p>Publish supported editions, sync limits and one worked example, so assistants have a correct answer to cite.</p></div>
+ <div class="card"><h4>The pilot</h4><p>One read-only connector in Claude and Perplexity, with access checked per building. Tested locally on synthetic records only.</p></div>
+</div>
+
+<h3>What we need from ManageGo</h3>
+<ul class="pts">
+ <li><b>Billing and usage data</b> to map the 500,000 units: active, billed, eligible.</li>
+ <li><b>Website analytics that separate</b> resident logins and support visits from buyers.</li>
+ <li><b>One commercial lead</b> to verify lead quality before the next $4,000 is released.</li>
+ <li><b>One product owner and three customers</b> willing to test the work.</li>
+</ul>
+
+<h3>If he pushes back</h3>
+<div class="qa">
+ <details open><summary>“We want to grow outside New York.”</summary><p>So does the plan. $4,900 of the first $6,000 runs nationwide and about 90% of category searches are outside New York. Ten focus states hold 56% of America's renter homes and 59% of its residential property manager offices. Month two opens California, Florida, Texas and New Jersey; month three opens five more. New York is only the benchmark we measure them against.</p></details>
+ <details><summary>“These numbers are too small.”</summary><p>Month one is the proof, not the plan. Stage 2 is about $13,800 a month for about 1,580 clicks across ten states. Stage 3 is about $26,300 a month for about 2,810 clicks nationwide. Over twelve months that is about 28,700 clicks and, on the planning rates, about 69 new accounts. Each stage opens only when the one before it pays back.</p></details>
+ <details><summary>“Are these results?”</summary><p>No. Click numbers are Google's forecasts. The 3%, 40% and 20% conversion rates are planning assumptions until ManageGo's own numbers replace them.</p></details>
+ <details><summary>“Why not go after the main keyword?”</summary><p>It is the most expensive, it is shrinking, and most of it is research. It waits until the cheaper lanes prove payback.</p></details>
+ <details><summary>“Why not outspend AppFolio?”</summary><p>We would pay up to $192 a click for research traffic. We win the specific searches they treat as an afterthought.</p></details>
+ <details><summary>“Is 10× a forecast?”</summary><p>No. It is one possible combination, shown to make clear that pricing alone cannot get there.</p></details>
+ <details><summary>“Is the AI connector real?”</summary><p>It is a local test on synthetic records. It returned six repairs, four repairs and “access denied” for three permission levels.</p></details>
+</div>
+
+<h3>Words to hold to</h3>
+<div class="grid2">
+ <div class="card"><h4>Say</h4><ul class="pts"><li>Forecast, estimate, proposed, concept.</li><li>“Google forecasts”, “Similarweb estimates”, “ManageGo reports”.</li><li>“Appears to buy none.”</li></ul></div>
+ <div class="dont"><div class="card"><h4>Never say</h4><ul class="pts"><li>That any campaign, integration or result is live.</li><li>What a rival spends.</li><li>“The only one in the market.”</li></ul></div></div>
+</div>
+<p style="margin-top:34px"><a class="btn" href="../final/">Open the 25-slide deck and film</a><a class="btn l" href="../final/files/ManageGo-Strategy.pdf">Deck as PDF</a><a class="btn l" href="../final/data.html">All Google data</a></p>
+</div></section>
+
+<section id="goodies"><div class="wrap">
+<div class="chap"><div class="no">05</div><h2 class="ser">Creative <i class="a">goodies.</i></h2></div>
+<p class="sub">The Creative VP review and campaign pitch, exactly as built, with all seven reference films. Use the arrows inside the deck, or open it full screen.</p>
+<div class="frame"><iframe src="../11-creative-vp/" title="ManageGo Creative VP review and campaign pitch" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+<p style="margin-top:18px"><a class="btn" href="../11-creative-vp/#slide-1">Open the deck full screen</a></p>
+<h3>The seven films</h3>
+<p class="h">Reference work from other brands, shown in the deck as the creative standard. They play here with sound.</p>
+<div class="films">
+ <figure><video controls preload="none" playsinline poster="../11-creative-vp/posters/01_coinbase_your_way_out.jpg" src="../11-creative-vp/videos/01_coinbase_your_way_out.mp4"></video><figcaption>“Your Way Out”<span>Coinbase</span></figcaption></figure>
+ <figure><video controls preload="none" playsinline poster="../11-creative-vp/posters/02_axa_three_words.jpg" src="../11-creative-vp/videos/02_axa_three_words.mp4"></video><figcaption>“Three Words”<span>AXA</span></figcaption></figure>
+ <figure><video controls preload="none" playsinline poster="../11-creative-vp/posters/03_jcdecaux_marina_prieto.jpg" src="../11-creative-vp/videos/03_jcdecaux_marina_prieto.mp4"></video><figcaption>“Meet Marina Prieto”<span>JCDecaux</span></figcaption></figure>
+ <figure><video controls preload="none" playsinline poster="../11-creative-vp/posters/05_bcp_sos_pos.jpg" src="../11-creative-vp/videos/05_bcp_sos_pos.mp4"></video><figcaption>“SOS POS”<span>BCP</span></figcaption></figure>
+ <figure><video controls preload="none" playsinline poster="../11-creative-vp/posters/01_sammakorn.jpg" src="../11-creative-vp/videos/01_sammakorn.mp4"></video><figcaption>“Sammakorn NOT Sanpakorn”<span>Sammakorn</span></figcaption></figure>
+ <figure><video controls preload="none" playsinline poster="../11-creative-vp/posters/04_suncorp_haven.jpg" src="../11-creative-vp/videos/04_suncorp_haven.mp4"></video><figcaption>“Haven”<span>Suncorp</span></figcaption></figure>
+ <figure><video controls preload="none" playsinline poster="../11-creative-vp/posters/05_streeteasy_media.jpg" src="../11-creative-vp/videos/05_streeteasy_media.mp4"></video><figcaption>“1-833-I-MISS-NYC”<span>StreetEasy</span></figcaption></figure>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<h3 class="ser">Sources</h3>
+<p><a href="https://ads.google.com/home/tools/keyword-planner/">Google Keyword Planner</a> (searches, prices, forecasts, by-state demand, pulled 22 Dec 2026). <a href="https://www.managego.com/pricing">ManageGo pricing</a> and <a href="https://www.managego.com/faq">ManageGo FAQ</a> (plans, fees, training, integrations). <a href="../08-data-similarweb-google-ads/README.md">Similarweb snapshot</a> (visits and paid search estimates, Oct 2026). US Census Bureau: <a href="https://data.census.gov/table/ACSDT1Y2025.B25003">renter homes</a>, <a href="https://data.census.gov/table/ACSDT1Y2025.B25032">building size</a>, <a href="https://data.census.gov/table/ACSDT1Y2025.B25064">median rent</a> (American Community Survey 2025) and <a href="https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html">residential property manager offices</a> (County Business Patterns 2023). Map: OpenStreetMap, OpenFreeMap. Positioning counts from vendor pages: <a href="https://www.gozego.com/integrations/">Zego</a>, <a href="https://propertymeld.com/property-meld-integration-partners/">Property Meld</a>, <a href="https://www.realpage.com/solutions/online-payments/">RealPage</a>, <a href="https://eliseai.com/blog/deep-dive-eliseai">EliseAI</a>.</p>
+<p>Prepared by GiTA Agency, 22 Dec 2026. Forecasts and estimates are not results. Product screens and ads are proposed concepts with sample data.</p>
+</div></footer>
+<script src="usmap-data.js"></script>
+<script src="usmap.js" defer></script>
+<script>
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&io.observe(s));
+document.querySelectorAll('.films video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.films video').forEach(o=>{if(o!==v)o.pause()})));
+</script>
+</body>
+</html>
