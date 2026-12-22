@@ -608,9 +608,9 @@
 .ms-root .ms-tab-all-cue b{font-size:30px;color:#A9C2FF}
 .ms-root.ms-compact .ms-stage{height:min(88vh,860px);min-height:660px;max-height:none;border-color:rgba(169,194,255,.3)}
 .ms-root .ms-map{background:#04050C}
-.ms-root .ms-marker-label{opacity:1;transform:translate(-50%,0);font-size:15px;font-weight:700;border-radius:8px;padding:5px 10px;max-width:none;background:rgba(5,6,10,.9);border-color:rgba(169,194,255,.5);letter-spacing:0}
+.ms-root .ms-marker-label{opacity:1;transform:translate(-50%,0);font-size:16px;font-weight:700;border-radius:8px;padding:5px 10px;max-width:none;background:rgba(5,6,10,.9);border-color:rgba(169,194,255,.5);letter-spacing:0}
 .ms-root .ms-marker-pin{width:13px;height:13px}
-.ms-root .ms-legend-txt{font-size:16px}.ms-root .ms-legend-hint,.ms-root .ms-legend-sub{font-size:15px}
+.ms-root .ms-legend-txt{font-size:16px}.ms-root .ms-legend-hint,.ms-root .ms-legend-sub{font-size:16px}
 .ms-root .ms-panel{width:430px;border-radius:20px}
 .ms-root .ms-panel-step,.ms-root .ms-unit-num{color:#2F54EB}
 .ms-root .ms-panel-city{font-size:42px;line-height:1}.ms-root .ms-panel{padding:20px 22px 20px}.ms-root .ms-panel-units{margin:12px 0 14px}.ms-root .ms-unit{padding-top:0;padding-bottom:0;margin-bottom:12px}
@@ -631,4 +631,6 @@
 .ms-root .ms-marker.ms-lp-top .ms-marker-label{top:auto;bottom:calc(100% + 9px)}
 .ms-root .ms-marker.ms-lp-right .ms-marker-label{top:50%;left:calc(100% + 9px);transform:translate(0,-50%)}
 .ms-root .ms-marker.ms-lp-left .ms-marker-label{top:50%;left:auto;right:calc(100% + 9px);transform:translate(0,-50%)}
-@media(max-width:760px){.ms-root.ms-compact .ms-stage{height:76vh;min-height:560px}.ms-root .ms-marker-label{display:block !important}.ms-l-full{display:none}.ms-l-abbr{display:inline}.ms-root .ms-panel{width:auto}.ms-root .ms-photo-pop{display:none}.ms-root .ms-marker-label{font-size:13px;padding:3px 7px}.ms-root .ms-tab-name{font-size:25px}}
+@media(max-width:760px){.ms-root.ms-compact .ms-stage{height:76vh;min-height:560px}.ms-root .ms-marker-label{display:block !important}.ms-l-full{display:none}.ms-l-abbr{display:inline}.ms-root .ms-panel{width:auto}.ms-root .ms-photo-pop{display:none}.ms-root .ms-marker-label{font-size:16px;padding:2px 6px}.ms-root .ms-tab-name{font-size:25px}}
+
+.ms-root .ms-map{background:#04050C url(map-poster.jpg) center/cover no-repeat}

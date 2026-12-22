@@ -64,11 +64,18 @@
       buildLegend(ALL_COURSE); tabs.children[0].classList.add('active');
       return { root: root };
     }
+    try {
     map = new maplibregl.Map({
       container: mapEl.id, style: 'https://tiles.openfreemap.org/styles/dark',
       center: US_CENTER, zoom: narrow() ? 2.35 : US_ZOOM, pitch: narrow() ? 30 : MAP_PITCH, bearing: narrow() ? 0 : MAP_BEARING,
       minZoom: 1.2, maxZoom: 9, maxPitch: 70, attributionControl: false, cooperativeGestures: true, dragRotate: true, pitchWithRotate: true
     });
+    } catch (err) {
+      stage.classList.add('ms-noscript'); root.setAttribute('data-map-live', 'static');
+      buildLegend(ALL_COURSE); tabs.children[0].classList.add('active');
+      Array.prototype.forEach.call(tabs.children, function (t) { t.addEventListener('click', function () { location.hash = '#state-cards'; }); });
+      return { root: root };
+    }
     map.on('style.load', function () {
       try {
         map.setPaintProperty('background', 'background-color', '#04050C');
