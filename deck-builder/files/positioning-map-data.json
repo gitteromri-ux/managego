@@ -1,0 +1,341 @@
+[
+ {
+  "slug": "managego",
+  "name": "ManageGo",
+  "jobs": {
+   "payments": true,
+   "maintenance": true,
+   "accounting": true,
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 5,
+  "core_system_of_record": false,
+  "integrates_with": [
+   "Yardi",
+   "Rent Manager",
+   "MRI",
+   "Remote Landlord",
+   "MDS",
+   "Academy / Rent Riter",
+   "Leasehold",
+   "Skyline"
+  ],
+  "sells_single_module_alongside": true,
+  "urls": [
+   "https://www.managego.com/faq",
+   "https://www.managego.com/complete-feature-list",
+   "https://www.managego.com/pricing",
+   "https://www.managego.com/solutions/payments"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/managego.png",
+  "logo_px": "512x512",
+  "note": "Feature list shows Online Payments, Maintenance Management, Leasing, Resident Experience; pricing lists \"Robust Accounting System\" (ManageGo Books). FAQ lists integration partners (Yardi, Rent Manager, MRI, etc.) and says features can be mixed and matched (\"Build Your Own System\"). Payments page: integrations let companies \"improve payment processing while retaining other technology they already use\"; functionality \"depends on the specific system and integration\". ManageGo can also act as the ledger (Books) but does not require it. All three preset bundles ($1/$1.5/$2 per unit, $200 monthly minimum) include the accounting system; payments-only is via BYOS custom quote. FAQ list also names non-PMS partners (MoneyGram, PurchasePro, Plaid, Lvble, Weimark Credit), excluded from integrates_with."
+ },
+ {
+  "slug": "yardi",
+  "name": "Yardi",
+  "jobs": {
+   "payments": true,
+   "maintenance": true,
+   "accounting": true,
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 5,
+  "core_system_of_record": true,
+  "integrates_with": [],
+  "sells_single_module_alongside": "unclear",
+  "urls": [
+   "https://www.yardibreeze.com/",
+   "https://www.yardibreeze.com/residential-features/",
+   "https://www.yardi.com/market/multifamily/",
+   "https://www.yardi.com/product/voyager-residential/",
+   "https://www.yardi.com/product/rentcafe-resident-portal/"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/yardi.png",
+  "logo_px": "152x152",
+  "note": "Voyager/Breeze is the core accounting and property management platform; RentCafe portal posts payments to the Voyager ledger. No documented integration with another vendor's core PMS found on Yardi pages. yardi.com blocks direct download (Cloudflare); facts taken from fetched page text/search excerpts of yardi.com pages."
+ },
+ {
+  "slug": "appfolio",
+  "name": "AppFolio",
+  "jobs": {
+   "payments": true,
+   "maintenance": true,
+   "accounting": true,
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 5,
+  "core_system_of_record": true,
+  "integrates_with": [],
+  "sells_single_module_alongside": "unclear",
+  "urls": [
+   "https://www.appfolio.com/",
+   "https://www.appfolio.com/performance-platform",
+   "https://www.appfolio.com/stack"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/appfolio.png",
+  "logo_px": "180x180",
+  "note": "Platform page lists Property Accounting & Reports, End-to-End Marketing & Leasing, Work Order Management, Portals & Communication. AppFolio Stack is a marketplace of partner apps that plug into AppFolio; no integration with a competing core PMS documented. \"Online Payments\" appears in the plan feature list embedded in the performance-platform page data; no dedicated payments page was read."
+ },
+ {
+  "slug": "buildium",
+  "name": "Buildium",
+  "jobs": {
+   "payments": true,
+   "maintenance": true,
+   "accounting": true,
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 5,
+  "core_system_of_record": true,
+  "integrates_with": [],
+  "sells_single_module_alongside": "unclear",
+  "urls": [
+   "https://www.buildium.com/features/",
+   "https://www.buildium.com/marketplace/"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/buildium.png",
+  "logo_px": "375x375",
+  "note": "Features page lists Property Accounting, Online Payments, Maintenance Requests, Online Leasing, Tenant Screening. Marketplace is apps added to Buildium; no competing core PMS integration documented. Logo: icon mark cropped from the official SVG wordmark on buildium.com (wp-content/uploads/2023/08/buildium-logo-1.svg) because the site favicon is only 70x70 (kept as buildium_favicon70.png)."
+ },
+ {
+  "slug": "doorloop",
+  "name": "DoorLoop",
+  "jobs": {
+   "payments": true,
+   "maintenance": true,
+   "accounting": true,
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 5,
+  "core_system_of_record": true,
+  "integrates_with": [
+   "QuickBooks Online"
+  ],
+  "sells_single_module_alongside": "unclear",
+  "urls": [
+   "https://www.doorloop.com/features",
+   "https://www.doorloop.com/integrations"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/doorloop.png",
+  "logo_px": "256x256",
+  "note": "Features: Rent Collection, Accounting, Maintenance, Leasing, Tenant Screening, Communication Tools. Integrations page lists QuickBooks Online (general accounting, not a PMS), Zapier and an open API; no competing PMS integration documented."
+ },
+ {
+  "slug": "rentmanager",
+  "name": "Rent Manager",
+  "jobs": {
+   "payments": true,
+   "maintenance": true,
+   "accounting": true,
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 5,
+  "core_system_of_record": true,
+  "integrates_with": [],
+  "sells_single_module_alongside": "unclear",
+  "urls": [
+   "https://www.rentmanager.com/",
+   "https://www.rentmanager.com/integrations/"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/rentmanager.png",
+  "logo_px": "512x512",
+  "note": "Site navigation lists Accounting, Payments, Marketing & Leasing, Resident Screening, Prospect & Tenant Portal, Communication Tools, Maintenance / Work Orders. Integrations page is third-party add-ons into Rent Manager; no competing core PMS integration documented."
+ },
+ {
+  "slug": "entrata",
+  "name": "Entrata",
+  "jobs": {
+   "payments": true,
+   "maintenance": true,
+   "accounting": true,
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 5,
+  "core_system_of_record": true,
+  "integrates_with": [],
+  "sells_single_module_alongside": "unclear",
+  "urls": [
+   "https://www.entrata.com/",
+   "https://www.entrata.com/partners"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/entrata.png",
+  "logo_px": "256x256",
+  "note": "Homepage lists Accounting, Leasing Center, ResidentPortal, Message Center, Payments, Maintenance inside \"one unified OS\". Partners page describes API access into Entrata. Whether Entrata modules are sold on top of another vendor's core PMS: unverified. Logo file is 256x256 but the source favicon is visibly low-resolution (pixelated edges)."
+ },
+ {
+  "slug": "realpage",
+  "name": "RealPage",
+  "jobs": {
+   "payments": true,
+   "maintenance": true,
+   "accounting": true,
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 5,
+  "core_system_of_record": true,
+  "integrates_with": [
+   "Yardi",
+   "MRI",
+   "Entrata"
+  ],
+  "sells_single_module_alongside": true,
+  "urls": [
+   "https://www.realpage.com/solutions/property-management-software/",
+   "https://www.realpage.com/solutions/online-payments/",
+   "https://www.realpage.com/solutions/property-management-software/maintenance-management/",
+   "https://www.realpage.com/blog/6-ways-to-control-multifamily-expenses/",
+   "https://www.realpage.com/multifamily/"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/realpage.png",
+  "logo_px": "180x180",
+  "note": "OneSite is RealPage's own property management system (core). Payments page states its online payment solutions \"fully integrate with most major property management software systems, including Yardi, MRI and our own OneSite\". Source to Pay blog says it integrates with Yardi, MRI, Entrata. So RealPage is both a core system and a seller of modules that sit on other cores. Site brand mark now reads \"Rlpg\"."
+ },
+ {
+  "slug": "mri",
+  "name": "MRI Software",
+  "jobs": {
+   "payments": true,
+   "maintenance": true,
+   "accounting": true,
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 5,
+  "core_system_of_record": true,
+  "integrates_with": [],
+  "sells_single_module_alongside": "unclear",
+  "urls": [
+   "https://www.mrisoftware.com/multifamily/",
+   "https://www.mrisoftware.com/partners/"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/mri.png",
+  "logo_px": "180x180",
+  "note": "Multifamily page lists Property Accounting, Rent Payments, Leasing & Resident Portal, Resident Screening, resident maintenance requests via portal, two-way resident communications. Partners page is third parties connecting into MRI; integration with another vendor's core PMS unverified."
+ },
+ {
+  "slug": "zego",
+  "name": "Zego",
+  "jobs": {
+   "payments": true,
+   "maintenance": true,
+   "accounting": false,
+   "leasing": "unverified",
+   "communication": true
+  },
+  "jobs_count": 3,
+  "core_system_of_record": false,
+  "integrates_with": [
+   "Yardi",
+   "RealPage",
+   "MRI",
+   "AppFolio",
+   "Rent Manager",
+   "ResMan",
+   "Enumerate"
+  ],
+  "sells_single_module_alongside": true,
+  "urls": [
+   "https://www.gozego.com/",
+   "https://www.gozego.com/integrations/",
+   "https://www.gozego.com/integrations/embedded-payments-and-api/"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/zego.png",
+  "logo_px": "180x180",
+  "note": "Homepage: \"Property management software for payments and utilities\"; nav lists Rent & Dues Payments and Maintenance & Work Orders; resident app/communication tools. States \"seamless integration with your existing accounting system\" (no own ledger). Leasing: only lease-renewal workflow text found, application/screening unverified."
+ },
+ {
+  "slug": "eliseai",
+  "name": "EliseAI",
+  "jobs": {
+   "payments": "unverified",
+   "maintenance": true,
+   "accounting": false,
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 3,
+  "core_system_of_record": false,
+  "integrates_with": [
+   "Yardi",
+   "Entrata",
+   "RealPage",
+   "ResMan",
+   "AppFolio"
+  ],
+  "sells_single_module_alongside": true,
+  "urls": [
+   "https://eliseai.com/",
+   "https://eliseai.com/blog/maintenance-operations-retooled-introducing-eliseais-maintenance-app",
+   "https://eliseai.com/blog/what-to-look-for-in-a-multifamily-crm-when-centralizing-your-property-management-model",
+   "https://eliseai.com/blog/deep-dive-eliseai",
+   "https://eliseai.com/ads/yardi",
+   "https://eliseai.com/ads/appfolio"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/eliseai.png",
+  "logo_px": "512x512",
+  "note": "Products: LeasingAI, ResidentAI, EliseCRM, Maintenance Suite, Delinquency, Renewals. Maintenance app blog names Yardi, Entrata, RealPage, ResMan. Deep-dive blog quotes the company: \"the PMS is the source of truth for our customers\". Payments: a Delinquency product is listed, but payment processing is unverified. AppFolio integration rests on a vendor landing page (eliseai.com/ads/appfolio) seen in the sitemap, not read in full. Homepage footnote: \"Not all products available for all integrations\". CRM blog says EliseCRM is only sold bundled with ResidentAI or LeasingAI."
+ },
+ {
+  "slug": "propertymeld",
+  "name": "Property Meld",
+  "jobs": {
+   "payments": false,
+   "maintenance": true,
+   "accounting": false,
+   "leasing": false,
+   "communication": true
+  },
+  "jobs_count": 2,
+  "core_system_of_record": false,
+  "integrates_with": [
+   "AppFolio",
+   "Buildium",
+   "Rent Manager",
+   "Propertyware",
+   "Yardi",
+   "Rentvine"
+  ],
+  "sells_single_module_alongside": true,
+  "urls": [
+   "https://propertymeld.com/",
+   "https://propertymeld.com/property-meld-integration-partners/"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/propertymeld.png",
+  "logo_px": "575x562",
+  "note": "Maintenance-only product. Integration page lists accounting integrations with AppFolio, Buildium, Rent Manager, Propertyware, Yardi, Rentvine. Homepage: \"Accounting software runs your books ... Don't run your maintenance on your accounting software.\" Communication counted as true but it is maintenance-related communication only, not a general resident portal."
+ },
+ {
+  "slug": "aialex",
+  "name": "aiAlex",
+  "jobs": {
+   "payments": "unverified",
+   "maintenance": true,
+   "accounting": "unverified",
+   "leasing": true,
+   "communication": true
+  },
+  "jobs_count": 3,
+  "core_system_of_record": false,
+  "integrates_with": [
+   "AppFolio",
+   "Buildium",
+   "Yardi"
+  ],
+  "sells_single_module_alongside": "unclear",
+  "urls": [
+   "https://aialex.app/"
+  ],
+  "logo_path": "/home/user/workspace/posmap/logos/aialex.png",
+  "logo_px": "329x329",
+  "note": "Single landing page. Claims to do Leasing, Maintenance, Rent delinquency (reminders, payment plans), Accounting (rent rolls, reconciliations, owner statements), by being added as a user to the operator's PMS (\"No migration ... AppFolio / Buildium / Yardi\"). It has no stated ledger or payment processing of its own, so payments and accounting are marked unverified as product-owned jobs. PMS names appear in a UI graphic, not an integration document. One price ($2/unit/month), no modules. Page title reads \"Alex.ai\"; claims (80K+ units, SOC 2, a16z speedrun) are unverified vendor statements."
+ }
+]
