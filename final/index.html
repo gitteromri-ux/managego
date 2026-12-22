@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ManageGo | Win the account before the switch</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D1311;--paper:#F7F7EF;--pine:#00583D;--mint:#95F3C9;--apr:#FFB278;--mut:#4A5953;--line:#D9DFD6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:18px/1.5 Geist,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;padding-bottom:110px}
+.ser{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.hero{position:relative;min-height:min(92vh,900px);background:#070B0A url(hero.jpg) center/cover no-repeat;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vw,56px)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,10,.92) 0,rgba(7,11,10,.72) 34%,rgba(7,11,10,0) 62%)}
+.hero>*{position:relative}.wm{font-weight:700;font-size:30px;letter-spacing:-.04em;display:flex;align-items:baseline}
+.wm i{display:inline-block;width:.86em;height:.72em;border:.17em solid currentColor;border-bottom:0;position:relative;margin-right:.04em}.wm i:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:.17em;margin-left:-.085em;background:currentColor}
+.hero h1{font-size:clamp(46px,6.1vw,100px);line-height:.98;margin:0}.hero h1 span{display:block;white-space:nowrap}.hero h1 em{color:var(--mint)}
+.hero p{font-size:clamp(19px,1.6vw,23px);max-width:21em;margin:26px 0 0;color:#E4ECE6}
+.jump{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;align-items:center;height:58px;padding:0 26px;border-radius:12px;font:700 18px Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--mint);color:var(--ink)}.btn.dark{background:var(--ink);color:#fff}.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.foot{font-size:16px;color:#C9D4CD}
+section{max-width:1480px;margin:0 auto;padding:clamp(56px,8vw,112px) clamp(18px,4vw,48px) 0}
+h2.big{font-size:clamp(44px,6vw,88px);line-height:1;margin:0 0 18px}.lede{font-size:clamp(19px,1.6vw,23px);max-width:34em;color:var(--mut);margin:0 0 34px}
+.film{background:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(13,19,17,.55)}.film video{display:block;width:100%;height:auto}
+h2.chapter{font:400 clamp(38px,4.6vw,64px)/1 "Instrument Serif",serif;margin:clamp(70px,9vw,120px) 0 26px;padding-top:26px;border-top:2px solid var(--ink)}
+.slide{margin:0 0 64px;scroll-margin-top:24px}.slide img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 30px 70px -34px rgba(13,19,17,.6),0 0 0 1px rgba(13,19,17,.08);background:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:22px 0 14px}.meta{display:flex;align-items:baseline;gap:18px;min-width:0}
+.num{font:400 44px/1 "Instrument Serif",serif;color:var(--pine)}.meta h3{font-size:clamp(21px,2vw,28px);line-height:1.2;margin:0;letter-spacing:-.02em}
+.ok{display:flex;align-items:center;gap:14px;font-weight:700;font-size:19px;cursor:pointer;user-select:none}.ok input{position:absolute;opacity:0}
+.box{width:34px;height:34px;border-radius:8px;border:2.5px solid var(--ink);background:#fff;display:inline-block;position:relative;flex:none;transition:.15s}
+.ok input:checked+.box{background:var(--pine);border-color:var(--pine)}.ok input:checked+.box:after{content:"";position:absolute;left:10px;top:3px;width:9px;height:18px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:rotate(45deg)}
+.ok input:focus-visible+.box{outline:3px solid var(--mint);outline-offset:3px}.slide.done img{box-shadow:0 30px 70px -34px rgba(0,88,61,.7),0 0 0 4px var(--pine)}
+textarea{width:100%;font:18px/1.45 Geist,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:16px 18px;resize:vertical;min-height:74px}textarea:focus{outline:0;border-color:var(--pine)}textarea.has{border-color:var(--apr);background:#FFF8F1}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;font-size:17px;color:var(--pine)}details p{font-size:18px;max-width:52em;color:var(--mut);margin:10px 0 0}
+.more{display:grid;gap:0;border-top:2px solid var(--ink)}.more a{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.more a b{font:400 clamp(28px,3.4vw,46px)/1.05 "Instrument Serif",serif}.more a span{font-size:18px;color:var(--mut);text-align:right;flex:none}.more a:hover b{color:var(--pine)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px clamp(14px,3vw,36px);z-index:9;flex-wrap:wrap}
+.bar strong{font-size:20px}.bar small{font-size:16px;color:#C9D4CD;margin-left:12px}.bar div{display:flex;gap:10px;flex-wrap:wrap}.bar .btn{height:50px;font-size:17px;padding:0 20px}.prog{position:absolute;left:0;top:0;height:4px;background:var(--mint);width:0;transition:width .3s}
+.note{font-size:16px;color:var(--mut);margin:40px 0 0;max-width:60em}
+@media(max-width:700px){body{padding-bottom:128px}.bar{gap:8px;padding:10px 14px}.bar small{display:none}.bar .btn{height:44px;font-size:15px;padding:0 14px}.jump .btn{height:52px}.hero:before{background:rgba(7,11,10,.72)}.more a{flex-direction:column;gap:6px}.more a span{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="wm"><i></i>anageGo</div>
+<div><h1 class="ser"><span>Win the account</span><span><em><i>before the switch.</i></em></span></h1><p>The growth plan for ManageGo in 25 slides: positioning, brand, website, Google, AI and the first 90 days.</p>
+<div class="jump"><a class="btn" href="#s1">Review the 25 slides</a><a class="btn line" href="#film">Watch the product film</a><a class="btn line" href="files/ManageGo-Strategy.pdf">Open the PDF</a></div></div>
+<div class="foot">GiTA Agency · 22 December 2026 · Proposed designs with sample data</div></header>
+<section id="film"><h2 class="big ser">Keep what works. <i style="color:var(--pine)">Automate the next step.</i></h2><p class="lede">A short product film. A resident reports a leak, AI suggests a trade, a manager decides, and the resident hears back.</p>
+<div class="film"><video src="files/ManageGo-Product-Film.mp4" poster="poster.jpg" controls muted loop playsinline preload="metadata"></video></div></section>
+<section id="deck"><h2 class="big ser">The deck</h2><p class="lede">Tick a slide to accept it, or write what to change underneath. Your notes save in this browser. One button sends them all.</p>
+<h2 class="chapter">The opportunity</h2><article class="slide" id="s1" data-n="1" data-t="Win the account before the switch">
+<img src="slides/s01.jpg" alt="Slide 1: Win the account before the switch" loading="eager" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">01</span><h3>Win the account before the switch</h3></div>
+<label class="ok"><input type="checkbox" data-ok="1"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="1" rows="2" placeholder="My comments on slide 1"></textarea>
+<details><summary>What to say on this slide</summary><p>“We like our current system.” Most software pitches end there. For ManageGo, that is where the most interesting conversation should begin. Ask: which job is your team still doing by hand? Today we will show how that question changes the brand, the website, how we buy demand and what the product must do inside AI. Image: https://claude.ai/artifact/NwPJ3VBQnLNczGNK5uMBDB</p></details></article>
+<article class="slide" id="s2" data-n="2" data-t="Sell one improvement before a full switch">
+<img src="slides/s02.jpg" alt="Slide 2: Sell one improvement before a full switch" loading="eager" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">02</span><h3>Sell one improvement before a full switch</h3></div>
+<label class="ok"><input type="checkbox" data-ok="2"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="2" rows="2" placeholder="My comments on slide 2"></textarea>
+<details><summary>What to say on this slide</summary><p>ManageGo already markets a full suite and an add-on option. We are changing the buying process, not inventing a capability. Ask for a 90-day comparison of three growth routes with conditional funding. The criterion is qualified, profitable adoption rather than the volume of demos.</p></details></article>
+<article class="slide" id="s3" data-n="3" data-t="The website is busy. Who is buying?">
+<img src="slides/s03.jpg" alt="Slide 3: The website is busy. Who is buying?" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">03</span><h3>The website is busy. Who is buying?</h3></div>
+<label class="ok"><input type="checkbox" data-ok="3"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="3" rows="2" placeholder="My comments on slide 3"></textarea>
+<details><summary>What to say on this slide</summary><p>These are estimated shares of each domain’s visits, not market share. ManageGo direct traffic was 83.25% and estimated paid search was zero, which does not establish actual ad spend. First-party analytics should separate login, support, unknown and buyer visits. Report sales-accepted opportunities per 1,000 operator sessions.</p></details></article>
+<article class="slide" id="s4" data-n="4" data-t="ManageGo sits in a corner rivals left open">
+<img src="slides/s04.jpg" alt="Slide 4: ManageGo sits in a corner rivals left open" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">04</span><h3>ManageGo sits in a corner rivals left open</h3></div>
+<label class="ok"><input type="checkbox" data-ok="4"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="4" rows="2" placeholder="My comments on slide 4"></textarea>
+<details><summary>What to say on this slide</summary><p>The two axes are the two halves of the brand line. Keep what works: how many other vendors’ core property or accounting systems the product documents an integration with. Automate the next step: how many of five jobs it covers: rent payments, maintenance, accounting, leasing and resident communication. Scores are counts from vendor pages on 22 December 2026, not opinions. Seven suites share one score and are grouped. RealPage’s three integrations apply to its payments product. ManageGo’s preset bundles include accounting; a single module is a custom quote, and integration depth depends on the system. aiAlex systems come from a product graphic, not documentation. No documented integration is not proof that none exists. EliseAI: https://eliseai.com/blog/deep-dive-eliseai</p></details></article>
+<h2 class="chapter">Brand and positioning</h2><article class="slide" id="s5" data-n="5" data-t="The homepage buries the choice buyers need">
+<img src="slides/s05.jpg" alt="Slide 5: The homepage buries the choice buyers need" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">05</span><h3>The homepage buries the choice buyers need</h3></div>
+<label class="ok"><input type="checkbox" data-ok="5"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="5" rows="2" placeholder="My comments on slide 5"></textarea>
+<details><summary>What to say on this slide</summary><p>This is the actual homepage captured for the meeting. It already shows a product demo and offers both a complete suite and a modular option further down. The issue is the order: buyers see the category promise before they learn how much change is required.</p></details></article>
+<article class="slide" id="s6" data-n="6" data-t="AI brands lead with the work that gets done">
+<img src="slides/s06.jpg" alt="Slide 6: AI brands lead with the work that gets done" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">06</span><h3>AI brands lead with the work that gets done</h3></div>
+<label class="ok"><input type="checkbox" data-ok="6"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="6" rows="2" placeholder="My comments on slide 6"></textarea>
+<details><summary>What to say on this slide</summary><p>These are brand references. The lesson is not to copy a palette or a logo. Make an operational result visible in seconds. The large suites remain competitors, not the creative brief.</p></details></article>
+<article class="slide" id="s7" data-n="7" data-t="Keep what works. Automate the next step.">
+<img src="slides/s07.jpg" alt="Slide 7: Keep what works. Automate the next step." loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">07</span><h3>Keep what works. Automate the next step.</h3></div>
+<label class="ok"><input type="checkbox" data-ok="7"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="7" rows="2" placeholder="My comments on slide 7"></textarea>
+<details><summary>What to say on this slide</summary><p>The audience is the property operator who cannot disrupt service to modernize. Own the combination of modular adoption and accountable automation. Do not imply autonomous decision-making or AI functions where they are not verified.</p></details></article>
+<article class="slide" id="s8" data-n="8" data-t="Give buyers reasons to believe the promise">
+<img src="slides/s08.jpg" alt="Slide 8: Give buyers reasons to believe the promise" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">08</span><h3>Give buyers reasons to believe the promise</h3></div>
+<label class="ok"><input type="checkbox" data-ok="8"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="8" rows="2" placeholder="My comments on slide 8"></textarea>
+<details><summary>What to say on this slide</summary><p>Reasons to believe, not claims of market exclusivity. Confirm terms for every quote, including minimums and processing fees. Speak like a calm operator. State the result, identify uncertainty and offer the next step. In the product, accountability means showing an owner and a way to correct an AI suggestion.</p></details></article>
+<article class="slide" id="s9" data-n="9" data-t="A software brand, from the logo to the screen">
+<img src="slides/s09.jpg" alt="Slide 9: A software brand, from the logo to the screen" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">09</span><h3>A software brand, from the logo to the screen</h3></div>
+<label class="ok"><input type="checkbox" data-ok="9"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="9" rows="2" placeholder="My comments on slide 9"></textarea>
+<details><summary>What to say on this slide</summary><p>The visual grammar: product-shaped mark, editorial Instrument Serif for human questions, Geist for decisions, and a color rail that follows each module. Photograph actual staff for support; use the interface for proof. The board is a design proposal with sample content.</p></details></article>
+<h2 class="chapter">Website and product</h2><article class="slide" id="s10" data-n="10" data-t="Build a buying path, not just a homepage">
+<img src="slides/s10.jpg" alt="Slide 10: Build a buying path, not just a homepage" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">10</span><h3>Build a buying path, not just a homepage</h3></div>
+<label class="ok"><input type="checkbox" data-ok="10"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="10" rows="2" placeholder="My comments on slide 10"></textarea>
+<details><summary>What to say on this slide</summary><p>Open the linked walkthrough. It includes the full scrolling homepage and 13 other screens. The site needs segmented entry, proof pages, a technical fit path, an implementation plan, transparent pricing and task-specific demo agendas. The walkthrough is a clickable design prototype only.</p></details></article>
+<article class="slide" id="s11" data-n="11" data-t="Check Yardi compatibility before booking a call">
+<img src="slides/s11.jpg" alt="Slide 11: Check Yardi compatibility before booking a call" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">11</span><h3>Check Yardi compatibility before booking a call</h3></div>
+<label class="ok"><input type="checkbox" data-ok="11"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="11" rows="2" placeholder="My comments on slide 11"></textarea>
+<details><summary>What to say on this slide</summary><p>The button must first return a product-verified compatibility result by edition, sync direction, timing and exceptions. Unknown configurations go to a specialist rather than receiving an automatic yes. Route qualified buyers to an integration demo. Capture software, portfolio size, click ID and sales outcome, never resident details.</p></details></article>
+<article class="slide" id="s12" data-n="12" data-t="Make AI suggestions visible and reversible">
+<img src="slides/s12.jpg" alt="Slide 12: Make AI suggestions visible and reversible" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">12</span><h3>Make AI suggestions visible and reversible</h3></div>
+<label class="ok"><input type="checkbox" data-ok="12"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="12" rows="2" placeholder="My comments on slide 12"></textarea>
+<details><summary>What to say on this slide</summary><p>Feature design proposal, not a shipped dispatch flow. Verify actual permissions and emergency escalation with product. An unavailable service must show an error rather than an empty queue. Test corrections and confirm actual records before measuring time saved.</p></details></article>
+<h2 class="chapter">Google</h2><article class="slide" id="s13" data-n="13" data-t="The big search term costs up to $192 a click">
+<img src="slides/s13.jpg" alt="Slide 13: The big search term costs up to $192 a click" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">13</span><h3>The big search term costs up to $192 a click</h3></div>
+<label class="ok"><input type="checkbox" data-ok="13"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="13" rows="2" placeholder="My comments on slide 13"></textarea>
+<details><summary>What to say on this slide</summary><p>Start with the size of the market, in searches, not opinions. One term carries the category: 14,800 United States searches a month on average, and Google reports advertisers pay $19 to $192 to reach the top of the page. Everything else is smaller. The integration terms we planned to lead with total 340 searches a month, so they cannot carry a budget. Monthly figures for the head term: 22,200 in March 2026, 6,600 in November 2026. Twelve months cannot separate seasonality from decline; watch it. Lanes group 40 keywords; near-duplicate terms are counted once. Prices are Google’s low and high top-of-page bid range.</p></details></article>
+<article class="slide" id="s14" data-n="14" data-t="Rivals buy the clicks. ManageGo buys none.">
+<img src="slides/s14.jpg" alt="Slide 14: Rivals buy the clicks. ManageGo buys none." loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">14</span><h3>Rivals buy the clicks. ManageGo buys none.</h3></div>
+<label class="ok"><input type="checkbox" data-ok="14"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="14" rows="2" placeholder="My comments on slide 14"></textarea>
+<details><summary>What to say on this slide</summary><p>Three rivals account for most paid search visits in this set: AppFolio about 115,000 a month, Buildium 33,000 and DoorLoop 32,000. These are Similarweb estimates for October 2026, calculated from total visits and paid search share, and include clicks on their own brand names. ManageGo shows no paid search visits. Google’s Ads Transparency Center lists about 500 ads for Buildium and about 300 for DoorLoop. The prices on the right are the high end of Google’s top-of-page range: what the most aggressive advertisers have paid for one click. Rival spend is not public, so no spend figure is shown.</p></details></article>
+<article class="slide" id="s15" data-n="15" data-t="Start where a click costs $8, not $192">
+<img src="slides/s15.jpg" alt="Slide 15: Start where a click costs $8, not $192" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">15</span><h3>Start where a click costs $8, not $192</h3></div>
+<label class="ok"><input type="checkbox" data-ok="15"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="15" rows="2" placeholder="My comments on slide 15"></textarea>
+<details><summary>What to say on this slide</summary><p>Where we win, in one sentence: buy the cheap, specific searches rivals treat as an afterthought, in the product where ManageGo is strongest, and stay out of the $192 auction until the numbers earn it. Forecasts are Google Keyword Planner estimates for 4 January to 2 February 2027 with exact and phrase match and a $30 maximum bid; cost per click is the forecast average. Rent collection: 461 clicks for $3,884. New York category terms: 127 clicks for $1,074. Maintenance and AI: 168 clicks for $2,499. Comparisons: 9 clicks for $164, rising to 25 clicks at a $120 bid. Integrations: about one click a month. National category terms: 1,453 clicks for $10,842; Semrush classes 59% of that search as informational. Budgets total $6,000; $4,000 stays in reserve. Forecasts are not results. Exclude resident, login and job searches.</p></details></article>
+<article class="slide" id="s16" data-n="16" data-t="$6,000 a month buys one or two new accounts">
+<img src="slides/s16.jpg" alt="Slide 16: $6,000 a month buys one or two new accounts" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">16</span><h3>$6,000 a month buys one or two new accounts</h3></div>
+<label class="ok"><input type="checkbox" data-ok="16"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="16" rows="2" placeholder="My comments on slide 16"></textarea>
+<details><summary>What to say on this slide</summary><p>Walk the funnel left to right. $6,000 across the four lanes buys about 620 clicks at Google’s forecast prices, roughly $10 each. The three conversion rates are planning assumptions to be replaced with ManageGo’s own numbers after 30 days: 3% of clicks become leads, 40% of leads are qualified by portfolio size, 20% of qualified meetings buy. That gives 19 leads at about $320, seven qualified meetings at about $800 and one to two accounts at about $4,000. Value: 1,000 units at $1.50 per unit per month is $18,000 a year at list price, before payment fees and discounts. 225 units at $1.50 is $4,050 a year. Ceiling: at a $120 maximum bid Google forecasts about 2,530 clicks for $48,900 a month across every lane including national category terms; the same rates give about six accounts a month. Search is a steady source of accounts, not the 10×. That is why expansion and AI follow.</p></details></article>
+<article class="slide" id="s17" data-n="17" data-t="Two Google searches need two different ads">
+<img src="slides/s17.jpg" alt="Slide 17: Two Google searches need two different ads" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">17</span><h3>Two Google searches need two different ads</h3></div>
+<label class="ok"><input type="checkbox" data-ok="17"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="17" rows="2" placeholder="My comments on slide 17"></textarea>
+<details><summary>What to say on this slide</summary><p>Prepared ad concepts, not screenshots of active ads. Left: the lead lane, rent collection. Right: a buyer comparing a rival’s price sees ManageGo’s published price; the rival’s name appears only in the search, never in the ad. A creative hook to test in the rent collection lane: Where did the $1,575 go? Keep resident support, jobs and login searches out. Verify trademark policy and final landing pages before launch.</p></details></article>
+<h2 class="chapter">Growth and AI</h2><article class="slide" id="s18" data-n="18" data-t="Find the next sale inside today’s accounts">
+<img src="slides/s18.jpg" alt="Slide 18: Find the next sale inside today’s accounts" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">18</span><h3>Find the next sale inside today’s accounts</h3></div>
+<label class="ok"><input type="checkbox" data-ok="18"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="18" rows="2" placeholder="My comments on slide 18"></textarea>
+<details><summary>What to say on this slide</summary><p>Do not equate reported footprint with billable inventory. Join billing, entitlements, properties and actual activity. Deduplicate units. Compare incremental contribution and retention between invitations and similar holdout accounts. If existing clients are fully penetrated, favor acquisition.</p></details></article>
+<article class="slide" id="s19" data-n="19" data-t="What would 10× recurring revenue require?">
+<img src="slides/s19.jpg" alt="Slide 19: What would 10× recurring revenue require?" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">19</span><h3>What would 10× recurring revenue require?</h3></div>
+<label class="ok"><input type="checkbox" data-ok="19"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="19" rows="2" placeholder="My comments on slide 19"></textarea>
+<details><summary>What to say on this slide</summary><p>Subscription revenue equals paying accounts × billed units per account × realized revenue per unit. 2.5 × 2 × 2 = 10. The $1 to $2 example is not a claim that every customer is on Basic or can upgrade. Exclude payment fees and adjust for discounts and minimums. Ask for baseline, timeframe and retention before setting targets.</p></details></article>
+<article class="slide" id="s20" data-n="20" data-t="Six rivals already offer AI connectors">
+<img src="slides/s20.jpg" alt="Slide 20: Six rivals already offer AI connectors" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">20</span><h3>Six rivals already offer AI connectors</h3></div>
+<label class="ok"><input type="checkbox" data-ok="20"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="20" rows="2" placeholder="My comments on slide 20"></textarea>
+<details><summary>What to say on this slide</summary><p>Do not pitch first to market. No official ManageGo listing was confirmed. The 14-product guide distinguishes vendor tools, third-party bridges and unverified availability. An API or a custom MCP connection is not a public listing, and Claude availability does not establish Perplexity availability.</p></details></article>
+<article class="slide" id="s21" data-n="21" data-t="Give AI search a better answer to cite">
+<img src="slides/s21.jpg" alt="Slide 21: Give AI search a better answer to cite" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">21</span><h3>Give AI search a better answer to cite</h3></div>
+<label class="ok"><input type="checkbox" data-ok="21"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="21" rows="2" placeholder="My comments on slide 21"></textarea>
+<details><summary>What to say on this slide</summary><p>Baseline: three unbranded questions plus one branded accuracy check, five surfaces and three fresh sessions each. That is 60 observations, not 60 buyers. Repeat after indexing and four weeks later. No-overview results are distinct from missing citations. Publish integration, payment-failure and maintenance evidence, not special AI markup.</p></details></article>
+<article class="slide" id="s22" data-n="22" data-t="Pilot one connector in Claude and Perplexity">
+<img src="slides/s22.jpg" alt="Slide 22: Pilot one connector in Claude and Perplexity" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">22</span><h3>Pilot one connector in Claude and Perplexity</h3></div>
+<label class="ok"><input type="checkbox" data-ok="22"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="22" rows="2" placeholder="My comments on slide 22"></textarea>
+<details><summary>What to say on this slide</summary><p>All four synthetic cases passed in a local MCP client and server, not in Claude or Perplexity. Build one read-only remote Model Context Protocol service, enforce per-user property permissions server-side and return counts, timestamp and source link. Test each client separately. Start Claude privately and pursue directory review after repeat use. A Perplexity custom installation is not a native listing. Test a 5× time target on paired tasks; no speedup has been measured.</p></details></article>
+<h2 class="chapter">Plan and decisions</h2><article class="slide" id="s23" data-n="23" data-t="The first 90 days decide what scales">
+<img src="slides/s23.jpg" alt="Slide 23: The first 90 days decide what scales" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">23</span><h3>The first 90 days decide what scales</h3></div>
+<label class="ok"><input type="checkbox" data-ok="23"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="23" rows="2" placeholder="My comments on slide 23"></textarea>
+<details><summary>What to say on this slide</summary><p>Days 31 to 60: compare account expansion cohorts, inspect actual search queries, test the two page paths, and run approved AI trials. Stop an AI pilot for any unauthorized disclosure. At day 90 use realized sales where available. Never report an open opportunity as revenue. The 5× speed target is illustrative, not a measured result.</p></details></article>
+<article class="slide" id="s24" data-n="24" data-t="Three decisions today">
+<img src="slides/s24.jpg" alt="Slide 24: Three decisions today" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">24</span><h3>Three decisions today</h3></div>
+<label class="ok"><input type="checkbox" data-ok="24"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="24" rows="2" placeholder="My comments on slide 24"></textarea>
+<details><summary>What to say on this slide</summary><p>“A buyer who likes their current system used to be a reason to end the call. Give us 90 days to test whether it is a reason to start one.” Confirm who owns the data and the first three customer introductions. No spend, publication or production authorization is assumed.</p></details></article>
+<article class="slide" id="s25" data-n="25" data-t="Explore the work behind the plan">
+<img src="slides/s25.jpg" alt="Slide 25: Explore the work behind the plan" loading="lazy" width="1920" height="1080">
+<div class="row"><div class="meta"><span class="num">25</span><h3>Explore the work behind the plan</h3></div>
+<label class="ok"><input type="checkbox" data-ok="25"><span class="box"></span><span>I accept this slide</span></label></div>
+<textarea data-c="25" rows="2" placeholder="My comments on slide 25"></textarea>
+<details><summary>What to say on this slide</summary><p>Slides 9 to 12 and 17 show proposed designs with sample data, not published pages, shipped features or active ads. The film is a concept animation. Use the English book for revised advertising copy. Keep slide 24 open for the decision.</p></details></article>
+<article class="slide" id="overall"><div class="row"><div class="meta"><h3>Anything else</h3></div></div><textarea data-c="0" rows="3" placeholder="My overall comments"></textarea></article></section>
+<section id="more"><h2 class="big ser">Everything behind the plan</h2><p class="lede">Six files. Nothing else to hunt for.</p>
+<div class="more"><a href="files/ManageGo-Strategy.pptx"><b>Editable PowerPoint</b><span>25 slides with speaker notes</span></a>
+<a href="files/ManageGo-Strategy.pdf"><b>Presentation PDF</b><span>The copy to present from</span></a>
+<a href="files/ManageGo-Brand-and-Web.pdf"><b>Brand, product and website book</b><span>Purpose, promise, voice, design language</span></a>
+<a href="files/ManageGo-Website-Walkthrough.pdf"><b>Website walkthrough</b><span>14 linked screens</span></a>
+<a href="data.html"><b>Google and positioning data</b><span>79 keywords, forecasts, vendor scores</span></a>
+<a href="ai.html"><b>AI field guide</b><span>Connectors and AI search, by rival</span></a></div>
+<p class="note">Mockups are proposals with sample data. Google figures are Keyword Planner averages and forecasts pulled 22 December 2026, not campaign results. Conversion rates are planning assumptions.</p></section>
+<div class="bar"><span class="prog" id="prog"></span><span><strong id="count">0 of 25 accepted</strong><small id="cc">No comments yet</small></span>
+<div><button class="btn" id="copy">Copy my comments</button><a class="btn line" id="mail" href="#">Email my comments</a></div></div>
+<script>
+const K='mg-final-v1',S=JSON.parse(localStorage.getItem(K)||'{}'),q=s=>[...document.querySelectorAll(s)];
+function save(){localStorage.setItem(K,JSON.stringify(S));paint()}
+function paint(){let ok=0,c=0;q('.slide[data-n]').forEach(a=>{const n=a.dataset.n,v=S[n]||{};a.classList.toggle('done',!!v.ok);if(v.ok)ok++;if((v.c||'').trim())c++});
+if(((S[0]||{}).c||'').trim())c++;count.textContent=ok+' of 25 accepted';cc.textContent=c?c+(c>1?' comments':' comment'):'No comments yet';prog.style.width=(ok/25*100)+'%';
+q('textarea').forEach(t=>t.classList.toggle('has',!!t.value.trim()))}
+q('[data-ok]').forEach(i=>{const n=i.dataset.ok;i.checked=!!(S[n]||{}).ok;i.onchange=()=>{(S[n]=S[n]||{}).ok=i.checked;save()}});
+q('[data-c]').forEach(t=>{const n=t.dataset.c;t.value=(S[n]||{}).c||'';t.oninput=()=>{(S[n]=S[n]||{}).c=t.value;save()}});
+function report(){const A=[],N=[],C=[];q('.slide[data-n]').forEach(a=>{const n=a.dataset.n,v=S[n]||{};(v.ok?A:N).push(n);if((v.c||'').trim())C.push('Slide '+n+' · '+a.dataset.t+':\n'+v.c.trim())});
+let o='ManageGo deck review\nAccepted: '+(A.join(', ')||'none')+'\nNot yet accepted: '+(N.join(', ')||'none')+'\n\n'+(C.join('\n\n')||'No slide comments.');if(((S[0]||{}).c||'').trim())o+='\n\nOverall:\n'+S[0].c.trim();return o}
+copy.onclick=async()=>{const t=report();try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}copy.textContent='Copied. Paste it to GiTA';setTimeout(()=>copy.textContent='Copy my comments',2600)};
+mail.onclick=e=>{e.preventDefault();const t=report();navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});location.href='mailto:gitter.omri@gita-agency.com?subject='+encodeURIComponent('ManageGo deck review')+'&body='+encodeURIComponent(t.length>1700?t.slice(0,1700)+'\n\n[Full comments are on the clipboard. Paste here.]':t)};
+paint();
+</script></body></html>
